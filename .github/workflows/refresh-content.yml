@@ -1,17 +1,24 @@
 name: Refresh prerendered content
 
-# Re-runs the prerender + sitemap generators against live Supabase data and
-# commits any change, so a blog post or product published/edited in Supabase
-# goes live on GitHub Pages (and into sitemap.xml) without a manual
-# scripts/deploy.ps1 run.
+# Hourly content pipeline:
 #
-# No secrets required: tools/prerender.mjs and tools/generate-sitemap.mjs fall
-# back to the public anon key committed in js/config.js — the same access the
-# browser already has (only published rows are anon-readable under RLS).
+#   1. Blog autopilot — tools/blog-autopilot.mjs publishes up to
+#      BLOG_POSTS_PER_DAY posts a day (default 8, spread across the UTC day) by
+#      calling the daily-content Edge Function when the blog is behind
+#      schedule. Gated on the repo variable BLOG_AUTOPILOT == 'on'.
+#   2. Prerender blog/ and product/ and regenerate sitemap.xml from live
+#      Supabase data, then commit + push so GitHub Pages redeploys.
+#   3. Auto-index — tools/index-urls.mjs waits for new pages to go live, then
+#      submits every new/changed sitemap URL to the Google Indexing API and
+#      IndexNow, and commits seo/index-state.json (what has been sent).
 #
-# GitHub Pages ("Deploy from a branch") redeploys automatically on the push
-# this job makes. Note: GitHub pauses scheduled workflows after ~60 days with
-# no repo activity — re-enable from the Actions tab if that happens.
+# Secrets: CRON_SECRET (autopilot), GOOGLE_INDEXING_CLIENT_EMAIL,
+# GOOGLE_INDEXING_PRIVATE_KEY, INDEXNOW_KEY (indexing). Each step skips
+# itself cleanly when its secrets are missing. Prerender/sitemap use the public
+# anon key committed in js/config.js (only published rows are anon-readable).
+#
+# Note: GitHub pauses scheduled workflows after ~60 days with no repo activity
+# — the hourly commits keep it active; re-enable from the Actions tab if not.
 
 on:
   schedule:
@@ -20,6 +27,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 concurrency:
   group: refresh-content
@@ -28,14 +36,22 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     env:
       PUBLIC_SITE_URL: https://digistorify.com
+      BLOG_POSTS_PER_DAY: ${{ vars.BLOG_POSTS_PER_DAY || '8' }}
     steps:
       - uses: actions/checkout@v5
 
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
+
+      - name: Blog autopilot (publish a post if one is due)
+        if: vars.BLOG_AUTOPILOT == 'on'
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: node tools/blog-autopilot.mjs
 
       - name: Prerender blog/ and product/ from live data
         run: node tools/prerender.mjs
@@ -44,13 +60,46 @@ jobs:
         run: node tools/generate-sitemap.mjs
 
       - name: Commit & push if anything changed
+        id: content
         run: |
           if [ -z "$(git status --porcelain -- blog product sitemap.xml)" ]; then
             echo "No content changes — nothing to deploy."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add blog product sitemap.xml
-          git commit -m "chore: refresh prerendered content + sitemap [skip ci]"
+          git commit -m "chore: refresh prerendered content + sitemap"
+          git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Request a Pages build
+        if: steps.content.outputs.pushed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent
+
+      - name: Submit new/changed URLs to Google + IndexNow
+        continue-on-error: true
+        env:
+          GOOGLE_INDEXING_CLIENT_EMAIL: ${{ secrets.GOOGLE_INDEXING_CLIENT_EMAIL }}
+          GOOGLE_INDEXING_PRIVATE_KEY: ${{ secrets.GOOGLE_INDEXING_PRIVATE_KEY }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        # After a push, keep re-checking for up to 10 minutes while Pages
+        # deploys; anything still not live is retried on the next run.
+        run: node tools/index-urls.mjs --wait=${{ steps.content.outputs.pushed == 'true' && '600' || '0' }}
+
+      - name: Record what was submitted
+        run: |
+          if [ -z "$(git status --porcelain -- seo)" ]; then
+            echo "Index state unchanged."
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add seo
+          git commit -m "chore: record search-index submissions [skip ci]"
+          git pull --rebase --quiet
           git push
