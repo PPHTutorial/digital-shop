@@ -33,7 +33,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CHECK = process.argv.slice(2).includes('--check');
-const SITE = (process.env.PUBLIC_SITE_URL || 'https://digistore.codeinktechnologies.com').replace(/\/$/, '');
+const SITE = (process.env.PUBLIC_SITE_URL || 'https://digistorify.com').replace(/\/$/, '');
 
 /* ==========================================================================
    Supabase (public REST, anon key — same access the browser has)

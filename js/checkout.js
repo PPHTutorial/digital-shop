@@ -400,7 +400,7 @@ document.querySelector('#checkout-form').addEventListener('submit', async (event
 
   const clientSiteUrl = window.location.origin.includes('localhost') || window.location.origin.includes('127.0.0.1')
     ? window.location.origin
-    : 'https://digistore.codeinktechnologies.com';
+    : 'https://digistorify.com';
 
   const p_items = items.map((it) => ({ product_id: it.product_id, quantity: it.quantity }));
   const p_billing = { name: nameEl.value.trim(), email: emailEl.value.trim(), country: countryEl.value.trim() };

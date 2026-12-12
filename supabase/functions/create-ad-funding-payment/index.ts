@@ -29,7 +29,7 @@ Deno.serve(async (request) => {
     const amount = Number(body.amount);
     const provider = body.provider === 'nowpayments' ? 'nowpayments' : 'flutterwave';
     const payCurrency = body.pay_currency || 'any';
-    const siteUrl = (body.site_url || Deno.env.get('PUBLIC_SITE_URL') || 'https://digistore.codeinktechnologies.com').replace(/\/$/, '');
+    const siteUrl = (body.site_url || Deno.env.get('PUBLIC_SITE_URL') || 'https://digistorify.com').replace(/\/$/, '');
 
     if (!Number.isFinite(amount) || amount < MIN_TOPUP) {
       return json({ error: `The minimum top-up is $${MIN_TOPUP}.` }, { status: 400 });

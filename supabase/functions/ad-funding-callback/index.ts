@@ -79,7 +79,7 @@ Deno.serve(async (request) => {
   const requestUrl = new URL(request.url);
   const siteUrl = (requestUrl.searchParams.get('site_url') ||
     Deno.env.get('PUBLIC_SITE_URL') ||
-    'https://digistore.codeinktechnologies.com').replace(/\/$/, '');
+    'https://digistorify.com').replace(/\/$/, '');
 
   const back = (state: string) => Response.redirect(`${siteUrl}/vendor?funding=${state}#boost`, 302);
 

@@ -104,7 +104,7 @@ export function setButtonLoading(b,loading,label='Please wait…'){if(!b)return;
 export async function getAccount(){const{data:{user}}=await supabase.auth.getUser();if(!user)return{user:null,profile:null};const{data:profile}=await supabase.from('profiles').select('full_name,role,phone,address,country,occupation,age,created_at,admin_tier,account_status,account_status_reason').eq('id',user.id).maybeSingle();return{user,profile}}
 export const icon = (name, size = 18) => `<i data-lucide="${name}" width="${size}" height="${size}"></i>`;
 
-export const SITE_ORIGIN = 'https://digistore.codeinktechnologies.com';
+export const SITE_ORIGIN = 'https://digistorify.com';
 
 /**
  * Point rel=canonical (and og:url) at one specific URL. Blog posts and

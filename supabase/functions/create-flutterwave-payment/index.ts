@@ -21,7 +21,7 @@ Deno.serve(async (request) => {
     const order_id = body_.order_id;
     const paymentOption = body_.payment_option || 'all';
     const chosenCurrency = body_.currency;
-    const clientSiteUrl = (body_.site_url || Deno.env.get('PUBLIC_SITE_URL') || 'https://digistore.codeinktechnologies.com').replace(/\/$/, '');
+    const clientSiteUrl = (body_.site_url || Deno.env.get('PUBLIC_SITE_URL') || 'https://digistorify.com').replace(/\/$/, '');
     if (!order_id) {
       return json({ error: 'order_id is required.' }, { status: 400 });
     }

@@ -1,6 +1,6 @@
 # Northstar Books — Secure Digital Shop Prototype
 
-> The storefront is now branded as **DigiStore**, powered by Codeink Technologies, and should be configured for `https://digistore.codeinktechnologies.com`.
+> The storefront is now branded as **DigiStore**, powered by Codeink Technologies, and should be configured for `https://digistorify.com`.
 
 A static HTML + JavaScript + Tailwind storefront with a Supabase/Postgres backend layer for authentication, CMS, support tickets, payment verification, and protected digital downloads.
 
@@ -70,7 +70,7 @@ values ('WELCOME10', 'percent', 10, '2027-01-01T00:00:00Z');
 
 ## Branded Supabase Auth email
 
-In Supabase Dashboard, open **Authentication → Emails → SMTP Settings** and enable Custom SMTP. Use a verified sender such as `no-reply@codeinktechnologies.com`, set the sender name to `DigiStore`, and enter the SMTP host, port, username, and password supplied by your email provider. Configure SPF, DKIM, and DMARC records for the sending domain. Then use **Authentication → Emails → Email Templates** to set the confirmation and recovery subjects/content to DigiStore, keeping `{{ .ConfirmationURL }}` in the confirmation template. Set **Authentication → URL Configuration** Site URL to `https://digistore.codeinktechnologies.com`, and add `https://digistore.codeinktechnologies.com/auth.html` to Redirect URLs.
+In Supabase Dashboard, open **Authentication → Emails → SMTP Settings** and enable Custom SMTP. Use a verified sender such as `no-reply@codeinktechnologies.com`, set the sender name to `DigiStore`, and enter the SMTP host, port, username, and password supplied by your email provider. Configure SPF, DKIM, and DMARC records for the sending domain. Then use **Authentication → Emails → Email Templates** to set the confirmation and recovery subjects/content to DigiStore, keeping `{{ .ConfirmationURL }}` in the confirmation template. Set **Authentication → URL Configuration** Site URL to `https://digistorify.com`, and add `https://digistorify.com/auth.html` to Redirect URLs.
 
 ## One-command deployment
 

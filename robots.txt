@@ -4,4 +4,4 @@ Disallow: /admin.html
 Disallow: /account.html
 Disallow: /checkout.html
 
-Sitemap: https://digistore.codeinktechnologies.com/sitemap.xml
+Sitemap: https://digistorify.com/sitemap.xml

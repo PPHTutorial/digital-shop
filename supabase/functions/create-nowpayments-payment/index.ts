@@ -45,7 +45,7 @@ Deno.serve(async (request) => {
         `Set SUPABASE_FUNCTIONS_URL to your public functions base URL (e.g. https://<ref>.functions.supabase.co).`
       );
     }
-    const siteUrl = (body_.site_url || Deno.env.get('PUBLIC_SITE_URL') || 'https://digistore.codeinktechnologies.com').replace(/\/$/, '');
+    const siteUrl = (body_.site_url || Deno.env.get('PUBLIC_SITE_URL') || 'https://digistorify.com').replace(/\/$/, '');
 
     const invoiceBody: Record<string, any> = {
       price_amount: amount,

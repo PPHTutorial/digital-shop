@@ -27,7 +27,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_FILE = path.join(ROOT, 'sitemap.xml');
 const CHECK = process.argv.slice(2).includes('--check');
 
-const SITE = (process.env.PUBLIC_SITE_URL || 'https://digistore.codeinktechnologies.com').replace(/\/$/, '');
+const SITE = (process.env.PUBLIC_SITE_URL || 'https://digistorify.com').replace(/\/$/, '');
 
 const STATIC_PATHS = [
   { loc: '/', priority: '1.0', changefreq: 'daily' },

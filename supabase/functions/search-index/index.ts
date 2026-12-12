@@ -16,7 +16,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { corsHeaders, json } from '../_shared/cors.ts';
 
-const SITE_URL = (Deno.env.get('PUBLIC_SITE_URL') || 'https://digistore.codeinktechnologies.com').replace(/\/$/, '');
+const SITE_URL = (Deno.env.get('PUBLIC_SITE_URL') || 'https://digistorify.com').replace(/\/$/, '');
 
 /**
  * Maps a queue row to the public URL a crawler should fetch. Posts and products

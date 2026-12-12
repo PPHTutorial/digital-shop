@@ -86,7 +86,7 @@ export function openAdTopupModal({ onClose } = {}) {
 
     const siteUrl = /localhost|127\.0\.0\.1/.test(window.location.origin)
       ? window.location.origin
-      : 'https://digistore.codeinktechnologies.com';
+      : 'https://digistorify.com';
 
     const { data, error } = await supabase.functions.invoke('create-ad-funding-payment', {
       body: { amount, provider, site_url: siteUrl },

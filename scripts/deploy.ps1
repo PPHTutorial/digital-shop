@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
   [Parameter(Mandatory = $true)] [string] $ProjectRef,
-  [string] $SiteUrl = 'https://digistore.codeinktechnologies.com',
+  [string] $SiteUrl = 'https://digistorify.com',
   [string] $Branch = 'main',
   [switch] $SkipGitHub,
   [switch] $SkipSecrets

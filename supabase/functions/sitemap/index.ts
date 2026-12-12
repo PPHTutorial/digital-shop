@@ -10,7 +10,7 @@ const escape = (value: string) =>
   }[character]!));
 
 Deno.serve(async () => {
-  const base = (Deno.env.get('PUBLIC_SITE_URL') || 'https://digistore.codeinktechnologies.com').replace(/\/$/, '');
+  const base = (Deno.env.get('PUBLIC_SITE_URL') || 'https://digistorify.com').replace(/\/$/, '');
   const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 
   const [{ data: products }, { data: posts }] = await Promise.all([

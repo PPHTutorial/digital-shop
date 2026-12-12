@@ -82,7 +82,7 @@ Deno.serve(async (req) => {
     const status = (u.searchParams.get('status') || '').toLowerCase();
     const ref = u.searchParams.get('tx_ref');
     const paramSite = u.searchParams.get('site_url');
-    const siteUrl = (paramSite || Deno.env.get('PUBLIC_SITE_URL') || 'https://digistore.codeinktechnologies.com').replace(/\/$/, '');
+    const siteUrl = (paramSite || Deno.env.get('PUBLIC_SITE_URL') || 'https://digistorify.com').replace(/\/$/, '');
 
     // Handle user cancellation
     if (status === 'cancelled' || status === 'canceled') {
@@ -136,7 +136,7 @@ Deno.serve(async (req) => {
 
     return Response.redirect(`${siteUrl}/success?token=${encodeURIComponent(rawToken)}&order_id=${encodeURIComponent(o.id)}`, 302);
   } catch (e) {
-    const siteUrl = (Deno.env.get('PUBLIC_SITE_URL') || 'https://digistore.codeinktechnologies.com').replace(/\/$/, '');
+    const siteUrl = (Deno.env.get('PUBLIC_SITE_URL') || 'https://digistorify.com').replace(/\/$/, '');
     return Response.redirect(`${siteUrl}/success?status=error`, 302);
   }
 });
