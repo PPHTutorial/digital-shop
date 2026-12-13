@@ -86,6 +86,7 @@ const SCREEN_TITLES = {
   overview: 'Overview',
   products: 'My products',
   sales: 'Sales & earnings',
+  analytics: 'Analytics',
   payouts: 'Payouts',
   boost: 'Boost & ads',
   wallet: 'Ad wallet',
@@ -102,6 +103,7 @@ function activateScreen() {
   document.querySelectorAll('[data-vnd-link]').forEach((link) => {
     link.classList.toggle('is-active', link.dataset.vndLink === valid);
   });
+  if (valid === 'analytics' && analyticsEnabled) loadAnalytics(analyticsDays);
   window.scrollTo(0, 0);
 }
 
@@ -316,7 +318,7 @@ function paintProductsTable() {
       },
       { key: 'price', label: 'Price', render: (p) => `<strong>${money(p.price, p.currency)}</strong>` },
       { key: 'purchase_count', label: 'Sales', render: (p) => p.purchase_count ?? 0 },
-      { key: 'rating', label: 'Rating', render: (p) => p.rating_count ? `${(p.rating_sum / p.rating_count).toFixed(1)} ★ (${p.rating_count})` : '—' },
+      { key: 'rating', label: 'Rating', render: (p) => p.rating_count ? `${(p.rating_sum / p.rating_count).toFixed(1)} / 5 (${p.rating_count})` : '—' },
       { key: 'status', label: 'Status', render: (p) => statusBadge(p.is_published ? 'published' : 'draft') },
     ],
     rows: pageRows,
@@ -331,6 +333,65 @@ function paintProductsTable() {
         : ''}
       <button class="button !min-h-8 !px-3 text-xs button-danger" type="button" data-delete="${p.id}">Delete</button>`,
     emptyMessage: 'You have not added a product yet.',
+  });
+}
+
+/* --- Claim first-party products (store operator only) -------------------- */
+
+let claimable = [];
+let claimablePage = 1;
+
+async function loadClaimable() {
+  const panel = document.querySelector('#vendor-claim-panel');
+  if (!panel) return;
+  // Gated to the store operator both here and in claim_first_party_product().
+  if (account?.profile?.role !== 'admin') { panel.style.display = 'none'; return; }
+
+  const { data, error } = await supabase
+    .from('products')
+    .select('id,title,category,price,currency,cover_url,is_published,created_at')
+    .is('vendor_id', null)
+    .eq('is_ad', false)
+    .order('created_at', { ascending: false })
+    .limit(200);
+
+  if (error || !(data && data.length)) { panel.style.display = 'none'; return; }
+
+  claimable = data;
+  claimablePage = 1;
+  panel.style.display = '';
+  paintClaimableTable();
+}
+
+function paintClaimableTable() {
+  const host = document.querySelector('#vendor-claimable-table');
+  if (!host) return;
+  const start = (claimablePage - 1) * PRODUCTS_PAGE_SIZE;
+
+  renderDataTable(host, {
+    columns: [
+      {
+        key: 'title', label: 'Product', render: (p) => `
+          <div class="flex items-center gap-3">
+            ${p.cover_url
+            ? `<img src="${escapeHtml(p.cover_url)}" alt="" style="width:52px;height:38px;border-radius:6px;object-fit:cover">`
+            : `<span style="display:grid;place-items:center;width:52px;height:38px;border-radius:6px;background:var(--surface-sunken);font-size:9px;color:var(--text-soft)">No image</span>`}
+            <span class="min-w-0">
+              <strong style="display:block;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px">${escapeHtml(p.title)}</strong>
+              <span style="font-size:.72rem;color:var(--text-muted)">${escapeHtml(p.category || 'General')}</span>
+            </span>
+          </div>`,
+      },
+      { key: 'price', label: 'Price', render: (p) => `<strong>${money(p.price, p.currency)}</strong>` },
+      { key: 'status', label: 'Status', render: (p) => statusBadge(p.is_published ? 'published' : 'draft') },
+    ],
+    rows: claimable.slice(start, start + PRODUCTS_PAGE_SIZE),
+    page: claimablePage,
+    pageSize: PRODUCTS_PAGE_SIZE,
+    total: claimable.length,
+    onPage: (p) => { claimablePage = p; paintClaimableTable(); },
+    rowActions: (p) => `<button class="button button-primary !min-h-8 !px-3 text-xs" type="button" data-claim="${p.id}">Claim</button>`,
+    emptyMessage: 'Nothing to claim.',
   });
 }
 
@@ -854,7 +915,7 @@ async function uploadTo(bucket, kind, file, statusEl) {
     return null;
   }
   if (statusEl) {
-    statusEl.textContent = `✓ ${file.name}`;
+    statusEl.textContent = `Attached: ${file.name}`;
     statusEl.className = 'help';
     statusEl.style.color = '#2dab66';
   }
@@ -1438,7 +1499,7 @@ document.querySelector('#vendor-settings-form')?.addEventListener('submit', asyn
   }).eq('id', vendor.id);
   setBusy(button, false);
 
-  feedback.textContent = error ? error.message : '✓ Saved.';
+  feedback.textContent = error ? error.message : 'Saved.';
   feedback.className = `status-line text-xs my-0 ${error ? 'error' : 'success'}`;
   if (!error) {
     toast('Store settings saved.');
@@ -1650,8 +1711,26 @@ function setBusy(button, busy, label) {
 
 function wireDelegates() {
   document.addEventListener('click', async (event) => {
-    const target = event.target.closest('[data-edit],[data-delete],[data-remove-ad],[data-delete-account],[data-toggle-campaign]');
+    const target = event.target.closest('[data-edit],[data-delete],[data-remove-ad],[data-delete-account],[data-toggle-campaign],[data-claim]');
     if (!target) return;
+
+    if (target.dataset.claim) {
+      const ok = await confirmDialog({
+        title: 'Claim this product?',
+        body: 'It moves into your storefront and counts as one of your listings. Sales from the next paid order on are credited to your earnings; first-party sales already recorded are unaffected.',
+        confirmLabel: 'Claim product',
+      });
+      if (!ok) return;
+      setBusy(target, true, 'Claiming…');
+      const { data, error } = await supabase.rpc('claim_first_party_product', { p_product_id: target.dataset.claim });
+      setBusy(target, false);
+      toast(error ? error.message : `“${data?.title || 'Product'}” claimed.`, error ? 'error' : 'success');
+      if (!error) {
+        await Promise.all([loadProducts(), loadClaimable()]);
+        await refreshDashboard();
+      }
+      return;
+    }
 
     if (target.dataset.edit) {
       const { data } = await supabase.from('products').select('*').eq('id', target.dataset.edit).single();
@@ -1745,6 +1824,122 @@ function wireDelegates() {
   });
 
 }
+
+/* ==========================================================================
+   Analytics — vendor_analytics() does all the arithmetic; this only paints it.
+   ========================================================================== */
+
+let analyticsEnabled = false;
+let analyticsDays = 30;
+const analyticsCache = new Map();
+
+function deltaHtml(cur, prev, { invert = false, suffix = '%' } = {}) {
+  if (cur == null || prev == null) return '<small>No earlier data</small>';
+  const c = Number(cur);
+  const p = Number(prev);
+  if (p === 0) return c === 0 ? '<small>No change</small>' : '<small class="vna-delta vna-delta--up">New this period</small>';
+  const pct = ((c - p) / Math.abs(p)) * 100;
+  if (Math.abs(pct) < 0.5) return '<small>No change vs previous</small>';
+  const good = invert ? pct < 0 : pct > 0;
+  return `<small class="vna-delta ${good ? 'vna-delta--up' : 'vna-delta--down'}">${pct > 0 ? '▲' : '▼'} ${Math.abs(pct).toFixed(pct > -10 && pct < 10 ? 1 : 0)}${suffix} vs previous</small>`;
+}
+
+function paintAnalyticsChart(daily, currency) {
+  const host = document.querySelector('#vna-chart');
+  if (!daily.length || daily.every((d) => !Number(d.net) && !Number(d.views))) {
+    host.innerHTML = '<div class="vnd-chart-empty">Views and revenue will chart here once shoppers find your products.</div>';
+    return;
+  }
+  const W = 720;
+  const H = 200;
+  const pad = { t: 10, r: 8, b: 22, l: 8 };
+  const iw = W - pad.l - pad.r;
+  const ih = H - pad.t - pad.b;
+  const maxNet = Math.max(...daily.map((d) => Number(d.net)), 1);
+  const maxViews = Math.max(...daily.map((d) => Number(d.views)), 1);
+  const slot = iw / daily.length;
+  const bw = Math.max(1, slot * 0.66);
+  const bars = daily.map((d, i) => {
+    const h = (Number(d.net) / maxNet) * ih;
+    const x = pad.l + i * slot + (slot - bw) / 2;
+    return `<rect class="vna-bar" x="${x.toFixed(1)}" y="${(pad.t + ih - h).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0, h).toFixed(1)}" rx="2"><title>${escapeHtml(shortDate(d.day))}: ${money(d.net, currency)} · ${Number(d.views)} views · ${Number(d.sales)} sales</title></rect>`;
+  }).join('');
+  const pts = daily.map((d, i) => `${(pad.l + i * slot + slot / 2).toFixed(1)},${(pad.t + ih - (Number(d.views) / maxViews) * ih).toFixed(1)}`).join(' ');
+  const step = Math.ceil(daily.length / 8);
+  const labels = daily.map((d, i) => (i % step === 0 || i === daily.length - 1)
+    ? `<text class="vna-axis" x="${(pad.l + i * slot + slot / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle">${escapeHtml(new Date(d.day).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }))}</text>`
+    : '').join('');
+  host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Daily net revenue (bars) and product views (line)">
+    <line class="vna-base" x1="${pad.l}" x2="${W - pad.r}" y1="${pad.t + ih}" y2="${pad.t + ih}"></line>
+    ${bars}<polyline class="vna-line" points="${pts}"></polyline>${labels}</svg>`;
+}
+
+function paintAnalytics(data) {
+  const cur = data.current || {};
+  const prev = data.previous || {};
+  const ccy = data.currency || 'USD';
+  const label = data.range?.days === 365 ? 'LAST 12 MONTHS' : `LAST ${data.range?.days || 30} DAYS`;
+  document.querySelector('#vna-range-label').textContent = label;
+
+  document.querySelector('#vna-stats').innerHTML = [
+    ['Net revenue', money(cur.net, ccy), deltaHtml(cur.net, prev.net)],
+    ['Sales', compactNumber(cur.sales || 0), deltaHtml(cur.sales, prev.sales)],
+    ['Product views', compactNumber(cur.views || 0), deltaHtml(cur.views, prev.views)],
+    ['Conversion', cur.conversion == null ? '—' : `${Number(cur.conversion).toFixed(2)}%`, cur.conversion == null ? '<small>Sales ÷ views</small>' : deltaHtml(cur.conversion, prev.conversion)],
+    ['Avg. order', cur.aov == null ? '—' : money(cur.aov, ccy), cur.refunds ? `<small>${cur.refunds} refunded</small>` : deltaHtml(cur.aov, prev.aov)],
+  ].map(([k, v, d]) => `<div class="vnd-stat-card"><span>${k}</span><strong>${v}</strong>${d}</div>`).join('');
+
+  paintAnalyticsChart(data.daily || [], ccy);
+
+  const products = data.top_products || [];
+  const maxNet = Math.max(...products.map((p) => Number(p.net)), 0);
+  document.querySelector('#vna-products').innerHTML = products.length
+    ? `<div class="uk-table-wrap"><table class="uk-table vna-table">
+        <thead><tr><th>Product</th><th>Views</th><th>Sales</th><th>Conv.</th><th>Net</th></tr></thead>
+        <tbody>${products.map((p) => `<tr>
+          <td><a href="./product/${encodeURIComponent(p.slug)}" target="_blank" rel="noopener">${escapeHtml(p.title)}</a>${p.is_published ? '' : ' <span class="uk-badge">Draft</span>'}
+            <div class="vna-meter"><span style="width:${maxNet ? Math.round((Number(p.net) / maxNet) * 100) : 0}%"></span></div></td>
+          <td>${compactNumber(p.views)}</td><td>${compactNumber(p.sales)}</td>
+          <td>${p.conversion == null ? '—' : `${Number(p.conversion).toFixed(1)}%`}</td>
+          <td>${money(p.net, ccy)}</td></tr>`).join('')}</tbody></table></div>`
+    : emptyState({ icon: 'chart-line', title: 'No activity yet', body: 'Products appear here once they get views or sales in this period.' });
+
+  const b = data.buyers || { total: 0, returning: 0 };
+  const fresh = Number(b.total) - Number(b.returning);
+  const share = b.total ? Math.round((Number(b.returning) / Number(b.total)) * 100) : 0;
+  document.querySelector('#vna-buyers').innerHTML = b.total
+    ? `<div class="vna-buyers">
+        <div><strong>${compactNumber(b.total)}</strong><span>buyers</span></div>
+        <div><strong>${compactNumber(fresh)}</strong><span>first-time</span></div>
+        <div><strong>${compactNumber(b.returning)}</strong><span>returning</span></div>
+      </div>
+      <div class="vna-meter vna-meter--lg" aria-label="${share}% returning buyers"><span style="width:${share}%"></span></div>
+      <p class="vnd-panel-note">${share}% of this period's buyers had bought from you before.</p>`
+    : '<p class="vnd-panel-note">No buyers in this period yet.</p>';
+}
+
+async function loadAnalytics(days = 30) {
+  analyticsDays = days;
+  document.querySelectorAll('[data-vna-days]').forEach((btn) => {
+    const on = Number(btn.dataset.vnaDays) === days;
+    btn.classList.toggle('is-active', on);
+    btn.setAttribute('aria-pressed', String(on));
+  });
+  if (analyticsCache.has(days)) { paintAnalytics(analyticsCache.get(days)); return; }
+  document.querySelector('#vna-chart').innerHTML = '<div class="vnd-chart-empty">Loading…</div>';
+  const { data, error } = await supabase.rpc('vendor_analytics', { p_days: days });
+  if (error) {
+    document.querySelector('#vna-chart').innerHTML = `<div class="vnd-chart-empty">${escapeHtml(error.message || 'Analytics could not be loaded.')}</div>`;
+    return;
+  }
+  analyticsCache.set(days, data);
+  if (analyticsDays === days) paintAnalytics(data);
+}
+
+document.addEventListener('click', (event) => {
+  const btn = event.target.closest?.('[data-vna-days]');
+  if (btn) loadAnalytics(Number(btn.dataset.vnaDays));
+});
 
 async function refreshDashboard() {
   const { data } = await supabase.rpc('vendor_dashboard');
@@ -1877,12 +2072,13 @@ async function boot() {
 
   show('vendor-shell');
   wireDashSidebar();
+  analyticsEnabled = true;
   activateScreen();
   fillSettings();
 
   await loadWallet();
   reportFundingOutcome();
-  await Promise.all([loadProducts(), loadSales(), loadPayouts(), loadCampaigns(), loadWalletHistory(), loadTeam()]);
+  await Promise.all([loadProducts(), loadClaimable(), loadSales(), loadPayouts(), loadCampaigns(), loadWalletHistory(), loadTeam()]);
   renderOverview();
 
   renderIcons();

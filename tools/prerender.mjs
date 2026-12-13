@@ -93,6 +93,20 @@ function renderMarkdown(source) {
   }).join('');
 }
 
+/**
+ * Strips executable content from article HTML before it is baked into a page:
+ * script-like elements, inline event handlers, and javascript:/data: URLs.
+ * Formatting attributes are kept so existing posts render unchanged.
+ */
+function sanitizeArticle(html) {
+  return String(html ?? '')
+    .replace(/<(script|style|iframe|object|embed|form|base|meta|link|template|noscript)[\s\S]*?(<\/\1\s*>|$)/gi, '')
+    .replace(/\s+on[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+    .replace(/\s(href|src|xlink:href|action|formaction)\s*=\s*("|')?\s*(javascript|data|vbscript):[^"'\s>]*("|')?/gi, '');
+}
+
+const wordCount = (html) => String(html ?? '').replace(/<[^>]*>/g, ' ').split(/\s+/).filter(Boolean).length;
+
 /* ==========================================================================
    Social links — baked from site_settings.social so the static blog/product
    pages ship real, crawlable profile links (rel="me" in <head> + a visible
@@ -193,21 +207,39 @@ function renderPost(shell, post) {
   const body = post.content || '';
   let html = shell.replace(PAGE_LOADER, '');
 
+  const safeBody = sanitizeArticle(body);
   html = headMeta(html, {
-    title: `${post.title} | DigiStore Journal`,
-    description: post.excerpt,
+    title: `${post.seo_title || post.title} | DigiStore Journal`,
+    description: post.seo_description || post.excerpt,
     canonical: clean,
     jsonLd: {
       '@context': 'https://schema.org',
-      '@type': 'BlogPosting',
-      headline: post.title,
-      description: post.excerpt || '',
-      image: post.cover_url || `${SITE}/img/brand/og-image.png`,
-      datePublished: post.published_at,
-      dateModified: post.updated_at || post.published_at,
-      author: { '@type': 'Organization', name: 'DigiStore', url: SITE },
-      publisher: { '@type': 'Organization', name: 'DigiStore', logo: { '@type': 'ImageObject', url: `${SITE}/img/brand/icon-192.png` } },
-      mainEntityOfPage: clean,
+      '@graph': [
+        {
+          '@type': 'BlogPosting',
+          '@id': `${clean}#article`,
+          headline: post.title,
+          description: post.seo_description || post.excerpt || '',
+          image: post.cover_url || `${SITE}/img/brand/og-image.png`,
+          datePublished: post.published_at,
+          dateModified: post.updated_at || post.published_at,
+          inLanguage: 'en',
+          wordCount: wordCount(safeBody),
+          ...(Array.isArray(post.tags) && post.tags.length ? { keywords: post.tags.join(', '), articleSection: post.tags[0] } : {}),
+          author: { '@type': 'Organization', name: 'DigiStore Editorial', url: `${SITE}/about` },
+          publisher: { '@id': `${SITE}/#organization`, '@type': 'Organization', name: 'DigiStore', logo: { '@type': 'ImageObject', url: `${SITE}/img/brand/icon-512.png` } },
+          mainEntityOfPage: clean,
+          isPartOf: { '@id': `${SITE}/#website` },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+            { '@type': 'ListItem', position: 2, name: 'Journal', item: `${SITE}/blog` },
+            { '@type': 'ListItem', position: 3, name: post.title, item: clean },
+          ],
+        },
+      ],
     },
   });
 
@@ -229,7 +261,7 @@ function renderPost(shell, post) {
       'blog-article-cover');
   }
   html = cut(html, '<div id="blog-article-html" class="legal-doc-body pd-markdown"></div>',
-    `<div id="blog-article-html" class="legal-doc-body pd-markdown">${body}</div>`, 'blog-article-html');
+    `<div id="blog-article-html" class="legal-doc-body pd-markdown">${safeBody}</div>`, 'blog-article-html');
 
   return reroot(html, `/blog/${encodeURIComponent(post.slug)}`);
 }
@@ -250,7 +282,11 @@ function renderProduct(shell, p) {
     canonical: clean,
     jsonLd: {
       '@context': 'https://schema.org',
+      '@graph': [{
       '@type': 'Product',
+      '@id': `${clean}#product`,
+      url: clean,
+      sku: p.id,
       name: p.title,
       description: p.short_description || '',
       image: p.cover_url || `${SITE}/img/brand/og-image.png`,
@@ -259,6 +295,17 @@ function renderProduct(shell, p) {
       offers: {
         '@type': 'Offer', price: Number(p.price).toFixed(2), priceCurrency: p.currency,
         availability: 'https://schema.org/InStock', url: clean,
+        itemCondition: 'https://schema.org/NewCondition',
+        priceValidUntil: new Date(Date.now() + 365 * 86_400_000).toISOString().slice(0, 10),
+        seller: { '@id': `${SITE}/#organization`, '@type': 'Organization', name: 'DigiStore' },
+        hasMerchantReturnPolicy: {
+          '@type': 'MerchantReturnPolicy',
+          applicableCountry: 'US',
+          returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+          merchantReturnDays: 14,
+          returnFees: 'https://schema.org/FreeReturn',
+          merchantReturnLink: `${SITE}/legal?doc=refunds`,
+        },
       },
       ...(Number(p.rating_count) > 0 ? {
         aggregateRating: {
@@ -267,6 +314,15 @@ function renderProduct(shell, p) {
           reviewCount: p.rating_count,
         },
       } : {}),
+      }, {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
+          { '@type': 'ListItem', position: 2, name: 'Store', item: `${SITE}/store` },
+          ...(p.category ? [{ '@type': 'ListItem', position: 3, name: p.category, item: `${SITE}/store?category=${encodeURIComponent(p.category)}` }] : []),
+          { '@type': 'ListItem', position: p.category ? 4 : 3, name: p.title, item: clean },
+        ],
+      }],
     },
   });
 
@@ -315,7 +371,9 @@ async function listGenerated(dir) {
 
 const creds = await resolveCredentials();
 const [posts, products, social, rawBlogShell, rawProductShell] = await Promise.all([
-  fetchRows(creds, 'blog_posts?select=id,slug,title,excerpt,content,cover_url,published_at,updated_at&status=eq.published'),
+  fetchRows(creds, 'blog_posts?select=id,slug,title,excerpt,content,cover_url,published_at,updated_at,tags,seo_title,seo_description&status=eq.published')
+    // Columns added by migration 20261212000000 — fall back if it isn't applied yet.
+    .catch(() => fetchRows(creds, 'blog_posts?select=id,slug,title,excerpt,content,cover_url,published_at,updated_at&status=eq.published')),
   fetchRows(creds, 'products?select=id,slug,title,short_description,description,price,original_price,currency,cover_url,category,rating_sum,rating_count&is_published=eq.true'),
   fetchRows(creds, 'site_settings?select=social&id=eq.1').then((rows) => rows[0]?.social || {}).catch(() => ({})),
   readFile(path.join(ROOT, 'blog.html'), 'utf8').then((s) => s.replace(/\r\n/g, '\n')),

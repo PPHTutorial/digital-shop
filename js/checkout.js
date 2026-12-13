@@ -2,15 +2,9 @@ import { supabase } from './client.js';
 import { escapeHtml, finishPageLoader, getAccount, mountFooter, mountHeader, renderIcons, setButtonLoading, toast } from './ui.js';
 import { convertAmount, formatCurrency, getExchangeRates } from './currency.js';
 import { refreshCartBadges } from './cart-actions.js';
-import { enhanceSelects } from './select.js';
 import { enhanceRadios } from './form-controls.js';
 import { AD_LISTING_COLS, isAdListing } from './ad-listing.js';
 
-enhanceSelects('#flw-currency-select, #flw-method-select, #crypto-currency-select', {
-  'flw-currency-select': 'Pay in your currency',
-  'flw-method-select': 'Payment channel',
-  'crypto-currency-select': 'Cryptocurrency',
-});
 enhanceRadios('input[name="payment_provider"]');
 
 const params = new URLSearchParams(location.search);
@@ -36,10 +30,10 @@ function subtotalBase() {
   return items.reduce((sum, it) => sum + Number(it.unit_price) * it.quantity, 0);
 }
 
+// The order is priced in the catalogue currency; local-currency conversion
+// happens server-side on the payment step (/pay), so the figure shown here is
+// always exactly what the database will charge.
 function getActiveCurrency() {
-  if (selectedProvider === 'flutterwave') {
-    return document.querySelector('#flw-currency-select')?.value || baseCurrency;
-  }
   return baseCurrency;
 }
 
@@ -96,30 +90,10 @@ function renderTotals() {
 function updatePayButtonLabel() {
   const labelEl = document.querySelector('#pay-btn-label');
   if (!labelEl) return;
-
   const { convTotal, activeCurrency } = getCalculatedTotals();
-
-  if (selectedProvider === 'flutterwave') {
-    const methodSelect = document.querySelector('#flw-method-select');
-    const methodVal = methodSelect?.value || 'all';
-    let channelLabel = 'Card / Bank / Mobile';
-    if (methodVal === 'card') channelLabel = 'Card';
-    else if (methodVal === 'mobilemoney') channelLabel = 'Mobile Money';
-    else if (methodVal === 'banktransfer') channelLabel = 'Bank Transfer';
-    else if (methodVal === 'ussd') channelLabel = 'USSD';
-
-    labelEl.textContent = `Pay ${formatCurrency(convTotal, activeCurrency)} with ${channelLabel}`;
-  } else {
-    const cryptoSelect = document.querySelector('#crypto-currency-select');
-    const selectedVal = cryptoSelect?.value || 'any';
-    const selectedText = cryptoSelect?.options[cryptoSelect.selectedIndex]?.text.split('—')[0].trim() || 'Crypto';
-
-    if (selectedVal === 'any') {
-      labelEl.textContent = 'Pay with Cryptocurrency (300+ coins)';
-    } else {
-      labelEl.textContent = `Pay with ${selectedText}`;
-    }
-  }
+  labelEl.textContent = selectedProvider === 'nowpayments'
+    ? `Continue to crypto payment · ${formatCurrency(convTotal, activeCurrency)}`
+    : `Continue to secure payment · ${formatCurrency(convTotal, activeCurrency)}`;
 }
 
 function showEmpty(hadDirectSlug) {
@@ -187,12 +161,6 @@ async function load() {
     exchangeRates = null;
   }
 
-  const curSelect = document.querySelector('#flw-currency-select');
-  if (curSelect) {
-    const hasOption = Array.from(curSelect.options).some((o) => o.value.toUpperCase() === baseCurrency);
-    if (hasOption) curSelect.value = baseCurrency;
-  }
-
   if (user) {
     const { data: profile } = await supabase.from('profiles').select('full_name,country').eq('id', user.id).maybeSingle();
     document.querySelector('#billing-name').value = profile?.full_name || '';
@@ -241,75 +209,6 @@ providerTabs.forEach((tab) => {
   });
 });
 
-// Real-time conversion on currency or channel change
-const flwCurrencySelect = document.querySelector('#flw-currency-select');
-const flwMethodSelect = document.querySelector('#flw-method-select');
-const cryptoCurrencySelect = document.querySelector('#crypto-currency-select');
-
-// Currency → Payment Channel mapping:
-// Which payment channels each currency supports on Flutterwave
-const currencyChannelMap = {
-  USD: ['all', 'card'],
-  GBP: ['all', 'card'],
-  EUR: ['all', 'card'],
-  CAD: ['all', 'card'],
-  AUD: ['all', 'card'],
-  NGN: ['all', 'card', 'banktransfer', 'ussd'],
-  GHS: ['all', 'card', 'mobilemoney'],
-  KES: ['all', 'card', 'mobilemoney'],
-  UGX: ['all', 'card', 'mobilemoney'],
-  ZAR: ['all', 'card'],
-};
-
-// Payment Channel → Best default currency
-const channelCurrencyDefault = {
-  mobilemoney: 'GHS',
-  ussd: 'NGN',
-  banktransfer: 'NGN',
-};
-
-function syncCurrencyAndMethod(source) {
-  if (!flwCurrencySelect || !flwMethodSelect) return;
-
-  const currency = flwCurrencySelect.value;
-  const method = flwMethodSelect.value;
-
-  if (source === 'method') {
-    const supportedCurrencies = Object.entries(currencyChannelMap)
-      .filter(([, channels]) => channels.includes(method))
-      .map(([cur]) => cur);
-
-    if (method !== 'all' && method !== 'card' && !supportedCurrencies.includes(currency)) {
-      const defaultCur = channelCurrencyDefault[method] || supportedCurrencies[0] || 'USD';
-      flwCurrencySelect.value = defaultCur;
-      toast(`Currency switched to ${defaultCur} for ${method === 'mobilemoney' ? 'Mobile Money' : method === 'ussd' ? 'USSD' : 'Bank Transfer'} compatibility.`);
-    }
-  } else if (source === 'currency') {
-    const allowed = currencyChannelMap[currency] || ['all', 'card'];
-    if (!allowed.includes(method)) {
-      flwMethodSelect.value = 'all';
-      toast(`Payment channel reset — ${method} is not available for ${currency}.`);
-    }
-  }
-
-  const allowed = currencyChannelMap[currency] || ['all', 'card'];
-  Array.from(flwMethodSelect.options).forEach((opt) => {
-    opt.disabled = !allowed.includes(opt.value);
-  });
-}
-
-flwCurrencySelect?.addEventListener('change', () => {
-  syncCurrencyAndMethod('currency');
-  renderTotals();
-});
-
-flwMethodSelect?.addEventListener('change', () => {
-  syncCurrencyAndMethod('method');
-  renderTotals();
-});
-
-cryptoCurrencySelect?.addEventListener('change', () => updatePayButtonLabel());
-
 // Promotion Code Application
 /**
  * Validates a code against the full basket and applies it to the total.
@@ -352,8 +251,8 @@ async function applyPromoCode(code, { button = null, fromLink = false } = {}) {
   renderTotals();
 
   feedback.textContent = fromLink
-    ? `✓ Code ${data.code} applied automatically.`
-    : `✓ Code ${data.code} applied: Saved!`;
+    ? `Code ${data.code} applied automatically.`
+    : `Code ${data.code} applied. You saved!`;
   feedback.className = 'status-line success mt-2 text-xs';
   toast(fromLink ? `Promotion ${data.code} applied automatically!` : 'Promotion applied successfully!');
   return true;
@@ -396,12 +295,6 @@ document.querySelector('#checkout-form').addEventListener('submit', async (event
   feedback.textContent = 'Securing transaction session…';
   feedback.className = 'status-line mt-3 text-xs';
 
-  const { activeCurrency } = getCalculatedTotals();
-
-  const clientSiteUrl = window.location.origin.includes('localhost') || window.location.origin.includes('127.0.0.1')
-    ? window.location.origin
-    : 'https://digistorify.com';
-
   const p_items = items.map((it) => ({ product_id: it.product_id, quantity: it.quantity }));
   const p_billing = { name: nameEl.value.trim(), email: emailEl.value.trim(), country: countryEl.value.trim() };
 
@@ -434,49 +327,10 @@ document.querySelector('#checkout-form').addEventListener('submit', async (event
     }
   }
 
-  if (selectedProvider === 'nowpayments') {
-    const chosenCrypto = document.querySelector('#crypto-currency-select')?.value || 'any';
-    const payload = {
-      order_id: order.id,
-      pay_currency: chosenCrypto,
-      site_url: clientSiteUrl,
-    };
-
-    const { data: payment, error: paymentError } = await supabase.functions.invoke('create-nowpayments-payment', {
-      body: payload,
-    });
-
-    if (paymentError || !payment?.payment_url) {
-      setButtonLoading(submitBtn, false);
-      feedback.textContent = payment?.error || paymentError?.message || 'Payment could not be started.';
-      feedback.className = 'status-line error mt-3 text-xs';
-      return;
-    }
-
-    location.href = payment.payment_url;
-  } else {
-    const paymentOption = document.querySelector('#flw-method-select')?.value || 'all';
-
-    const payload = {
-      order_id: order.id,
-      payment_option: paymentOption,
-      currency: activeCurrency,
-      site_url: clientSiteUrl,
-    };
-
-    const { data: payment, error: paymentError } = await supabase.functions.invoke('create-flutterwave-payment', {
-      body: payload,
-    });
-
-    if (paymentError || !payment?.payment_url) {
-      setButtonLoading(submitBtn, false);
-      feedback.textContent = payment?.error || paymentError?.message || 'Payment could not be started.';
-      feedback.className = 'status-line error mt-3 text-xs';
-      return;
-    }
-
-    location.href = payment.payment_url;
-  }
+  // Payment is collected in-app on /pay (Flutterwave V4 direct charges or
+  // NOWPayments crypto) — no redirect to a hosted gateway page.
+  feedback.textContent = 'Order created. Opening secure payment…';
+  location.href = `./pay?order=${encodeURIComponent(order.id)}&provider=${selectedProvider}`;
 });
 
 load();

@@ -4,10 +4,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- managed:head:start (tools/harden-pages.mjs) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://esm.sh 'sha256-LGgC31/7Ke1d/HBhP8YXEzGDFDB9rNhuRP11TDAE5rc=' 'sha256-vdGwOg6VE8J6WippK14+ixijiIpqZy8vx05Ao06PEjU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://synnepvvxpluoydkmphb.supabase.co wss://synnepvvxpluoydkmphb.supabase.co https://synnepvvxpluoydkmphb.functions.supabase.co https://esm.sh https://open.er-api.com; frame-src 'self' blob: https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="preconnect" href="https://synnepvvxpluoydkmphb.supabase.co" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://esm.sh">
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/admin*","/account*","/auth*","/cart*","/checkout*","/pay*","/success*","/vendor*","/*\\?*"]}}]},"eagerness":"moderate"}]}</script>
+  <!-- managed:head:end -->
   <meta name="description" content="Contact DigiStore support and Codeink Technologies — licensing, orders, and partnership inquiries.">
   <title>Contact Us | DigiStore</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="./js/vendor/lucide-0.468.0.min.js"></script>
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="16x16" href="/img/brand/favicon-16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/img/brand/favicon-32.png">
@@ -27,7 +37,8 @@
   <meta name="twitter:description" content="Contact DigiStore support and Codeink Technologies — licensing, orders, and partnership inquiries.">
   <meta name="twitter:image" content="https://digistorify.com/img/brand/og-image.png">
   <script>try{var t=localStorage.getItem("digistore-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-  <link rel="stylesheet" href="./css/app.css?v=a593b43c">
+  <link rel="stylesheet" href="./css/app.css?v=2644aadd">
+  <link rel="stylesheet" href="./css/tailwind.css?v=d3468eaa">
 </head>
 
 <body class="selection:bg-[color:var(--accent)] selection:text-[color:var(--accent-ink)] flex flex-col min-h-screen" style="background:var(--bg);color:var(--text)">
@@ -42,7 +53,7 @@
   <header id="site-header" class="sticky top-0 z-40 backdrop-blur shadow-sm"></header>
 
   <main class="flex-1">
-    <section class="about-hero" style="background:linear-gradient(rgba(7,34,32,.88),rgba(7,34,32,.88)),url('./img/contact/hero.jpg') center/cover">
+    <section class="about-hero" style="background:url('./img/contact/hero.jpg') center/cover;box-shadow:inset 0 0 0 100vmax rgba(7,34,32,.88)">
       <span class="hero-badge">We're Here to Help</span>
       <h1 class="about-hero__title">Let's Talk About Your Digital Needs</h1>
       <p class="about-hero__sub">Have questions about licensing, orders, or partnerships? Send us a quick note.</p>
@@ -86,7 +97,7 @@
           <div class="contact-info-row">
             <span class="contact-info-row__icon"><i data-lucide="mail" width="18" height="18"></i></span>
             <span>
-              <strong>hello@codeinktechnologies.com</strong>
+              <strong>support@digistorify.com</strong>
               <span>Email support line</span>
             </span>
           </div>

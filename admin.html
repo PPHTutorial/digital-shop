@@ -3,10 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex">
+<!-- managed:head:start (tools/harden-pages.mjs) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://esm.sh 'sha256-LGgC31/7Ke1d/HBhP8YXEzGDFDB9rNhuRP11TDAE5rc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://synnepvvxpluoydkmphb.supabase.co wss://synnepvvxpluoydkmphb.supabase.co https://synnepvvxpluoydkmphb.functions.supabase.co https://esm.sh https://open.er-api.com; frame-src 'self' blob: https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="preconnect" href="https://synnepvvxpluoydkmphb.supabase.co" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://esm.sh">
+  <!-- managed:head:end -->
   <title>Admin Centre | DigiStore</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="./js/vendor/lucide-0.468.0.min.js"></script>
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="16x16" href="/img/brand/favicon-16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/img/brand/favicon-32.png">
@@ -25,7 +33,8 @@
   <meta name="twitter:description" content="Premium digital ebooks, software, tools, templates, and courses with instant secure downloads.">
   <meta name="twitter:image" content="https://digistorify.com/img/brand/og-image.png">
   <script>try{var t=localStorage.getItem("digistore-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-  <link rel="stylesheet" href="./css/app.css?v=a593b43c">
+  <link rel="stylesheet" href="./css/app.css?v=2644aadd">
+  <link rel="stylesheet" href="./css/tailwind.css?v=d3468eaa">
 </head>
 <body class="dash-wide selection:bg-[color:var(--accent)] selection:text-[color:var(--accent-ink)] flex flex-col min-h-screen" style="background:var(--bg);color:var(--text)">
   <div id="page-loader" class="page-loader">
@@ -146,7 +155,7 @@
             <div class="adm-panel"><span class="eyebrow">MERCHANDISING</span><h3>Category performance</h3><div id="category-performance" class="mt-4"></div></div>
           </div>
 
-          <h3 class="mt-2" style="font-family:var(--font-display);font-weight:800;font-size:1.05rem;color:var(--text)">Platform breakdown</h3>
+          <h3 class="mt-2" style="font-family:var(--font-display);font-weight:700;font-size:1.05rem;color:var(--text)">Platform breakdown</h3>
           <div class="adm-stat-grid adm-stat-grid--3" id="entity-stat-row"></div>
 
           <div class="adm-two-col">
@@ -270,6 +279,7 @@
             <div><span class="eyebrow">CMS &amp; JOURNAL</span><h2>Content &amp; store experience</h2><p>Draft, review and publish every page, post, FAQ and legal document that appears on the storefront.</p></div>
             <div class="flex gap-2">
               <button id="cms-open-picker" class="button" type="button"><i data-lucide="folder-open" width="15" height="15"></i> Documents</button>
+              <button id="cms-ai-draft" class="button" type="button" title="Generate an SEO-ready blog draft with AI (OpenRouter)"><i data-lucide="sparkles" width="15" height="15"></i> Draft with AI</button>
               <button id="cms-new-doc" class="button button-primary" type="button">+ New document</button>
             </div>
           </div>

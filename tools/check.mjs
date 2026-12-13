@@ -154,6 +154,10 @@ async function checkDesign() {
       (/\.(html|css|js)$/.test(f) &&
         !f.includes('seed-data') &&
         !f.includes(`tools${path.sep}check.mjs`) &&
+        // Generated / third-party output: css/tailwind.css only mirrors classes
+        // already checked in the pages, and js/vendor/ is unmodified upstream code.
+        !f.endsWith(`css${path.sep}tailwind.css`) &&
+        !f.includes(`js${path.sep}vendor${path.sep}`) &&
         !f.includes(`${path.sep}docs${path.sep}`)) ||
       false,
   );
@@ -167,7 +171,8 @@ async function checkDesign() {
 
     for (const rule of DESIGN_RULES) {
       lines.forEach((text, index) => {
-        if (text.includes('check-ignore')) return;
+        // The CSP meta (tools/harden-pages.mjs) only allow-lists hosts; it loads nothing.
+        if (text.includes('check-ignore') || text.includes('http-equiv="Content-Security-Policy"')) return;
         if (rule.pattern.test(text)) fail(file, `${rule.id}: ${rule.message}`, index + 1);
       });
     }

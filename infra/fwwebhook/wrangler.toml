@@ -1,0 +1,41 @@
+# fwwebhook — the one Flutterwave/Paystack webhook URL shared by several apps.
+# Deploy: cd infra/fwwebhook && wrangler deploy
+# Secrets (set once, kept across deploys): FLW_SECRET, PAYSTACK_SECRET_KEYS
+name = "fwwebhook"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+workers_dev = true
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+persist = true
+invocation_logs = true
+
+[[kv_namespaces]]
+binding = "SEEN"
+id = "fc37ce2443eb48e487f6721ef8de15c8"
+
+[[kv_namespaces]]
+binding = "UNROUTED"
+id = "c4b3ad20d55742ba8672b0beee19290d"
+
+# Reference prefix -> destination. DigiStore: DS- (orders), ADFUND- (ad-wallet
+# top-ups), pt_ (vendor payouts); V4-signed events only.
+[vars]
+ROUTES = '''
+{
+  "nk-": "https://insurance-undefined-still-electricity.trycloudflare.com/v1/webhooks/flutterwave",
+  "PS-": {
+    "paystack": "https://paysports.vercel.app/api/v1/webhooks/paystack",
+    "flutterwave": "https://paysports.vercel.app/api/v1/webhooks/flutterwave"
+  },
+  "DS-": { "flutterwave": "https://synnepvvxpluoydkmphb.supabase.co/functions/v1/flutterwave-callback", "v4_only": true },
+  "ADFUND-": { "flutterwave": "https://synnepvvxpluoydkmphb.supabase.co/functions/v1/flutterwave-callback", "v4_only": true },
+  "pt_": { "flutterwave": "https://synnepvvxpluoydkmphb.supabase.co/functions/v1/flutterwave-callback", "v4_only": true }
+}
+'''

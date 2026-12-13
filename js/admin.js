@@ -92,7 +92,7 @@ async function uploadTo(bucket, kind, file, statusEl) {
     if (statusEl) { statusEl.textContent = error.message; statusEl.className = 'help'; statusEl.style.color = 'var(--danger)'; }
     return null;
   }
-  if (statusEl) { statusEl.textContent = `✓ ${file.name}`; statusEl.className = 'help'; statusEl.style.color = '#2dab66'; }
+  if (statusEl) { statusEl.textContent = `Attached: ${file.name}`; statusEl.className = 'help'; statusEl.style.color = '#2dab66'; }
   return data.path;
 }
 
@@ -317,7 +317,7 @@ function donutChart(segments, { size = 132 } = {}) {
 function stackedBar(segments) {
   const total = segments.reduce((sum, s) => sum + Number(s.value || 0), 0) || 1;
   return `
-    <div style="display:flex;height:22px;border-radius:999px;overflow:hidden;border:1px solid var(--border)">
+    <div style="display:flex;height:22px;border-radius:var(--radius-4);overflow:hidden;border:1px solid var(--border)">
       ${segments.map((s) => `<span style="display:block;width:${(s.value / total) * 100}%;background:${s.color}" title="${escapeHtml(s.label)}: ${s.value}"></span>`).join('')}
     </div>
     <div class="adm-legend mt-3">
@@ -698,7 +698,7 @@ function openCustomerOrdersModal(user) {
         <div style="display:flex;justify-content:space-between"><strong>Role</strong><span>${escapeHtml(user.role)}</span></div>
         <div style="display:flex;justify-content:space-between"><strong>Joined</strong><span>${shortDate(user.created_at)}</span></div>
       </div>
-      <h3 style="margin-top:16px;font-family:var(--font-display);font-weight:800;font-size:.92rem">Order history (${userOrders.length})</h3>
+      <h3 style="margin-top:16px;font-family:var(--font-display);font-weight:700;font-size:.92rem">Order history (${userOrders.length})</h3>
       <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto">
         ${userOrders.length ? userOrders.map((o) => `
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:var(--radius-md);background:var(--surface-sunken);border:1px solid var(--border)">
@@ -829,7 +829,7 @@ async function openOrderDetailModal(order) {
         <div><strong>Provider</strong><div style="color:var(--text-muted)">${escapeHtml(order.provider || '—')} · ${escapeHtml(order.provider_reference || '—')}</div></div>
         <div><strong>Placed</strong><div style="color:var(--text-muted)">${dateTime(order.created_at)}</div></div>
       </div>
-      <h3 style="margin-top:16px;font-family:var(--font-display);font-weight:800;font-size:.88rem">Line items</h3>
+      <h3 style="margin-top:16px;font-family:var(--font-display);font-weight:700;font-size:.88rem">Line items</h3>
       <div id="order-items-list" style="margin-top:8px;font-size:.8rem;color:var(--text-muted)">Loading…</div>`,
     footer: `
       ${order.status === 'paid' ? `<button type="button" class="button button-danger" data-refund>Mark refunded</button>` : ''}
@@ -2890,6 +2890,46 @@ async function uploadCmsMedia(file) {
 }
 
 document.querySelector('#cms-new-doc')?.addEventListener('click', openCmsNewDoc);
+
+/* AI blog drafts (daily-content → OpenRouter). The draft lands in the CMS as an
+   unpublished post for review; publishing mirrors it to the public blog. */
+function openCmsAiDraft() {
+  const { dialog, close } = openModal({
+    id: 'cms-ai-draft-modal',
+    title: 'Draft a blog post with AI',
+    body: `<label class="adm-field"><span class="label">Topic (optional)</span>
+        <input class="field" id="cms-ai-topic" maxlength="200" placeholder="e.g. How to price a Notion template"></label>
+      <label class="adm-field" style="margin-top:10px"><span class="label">Target keywords (optional)</span>
+        <input class="field" id="cms-ai-keywords" maxlength="200" placeholder="notion templates, pricing digital products"></label>
+      <p class="adm-panel-note" style="margin-top:10px">Leave the topic empty to pick a fresh niche news story or an evergreen topic. The result is saved as a <strong>draft</strong> with SEO title, meta description, tags and an FAQ — review it before publishing.</p>
+      <p class="status-line text-xs" id="cms-ai-status" aria-live="polite"></p>`,
+    footer: `<button type="button" class="button" data-uk-cancel>Cancel</button><button type="button" class="button button-primary" id="cms-ai-go">Generate draft</button>`,
+  });
+  dialog.querySelector('[data-uk-cancel]').addEventListener('click', () => close());
+  dialog.querySelector('#cms-ai-go').addEventListener('click', async (event) => {
+    const btn = event.currentTarget;
+    const status = dialog.querySelector('#cms-ai-status');
+    btn.disabled = true;
+    status.className = 'status-line text-xs';
+    status.textContent = 'Writing… this usually takes 20–60 seconds.';
+    const { data, error } = await supabase.functions.invoke('daily-content', {
+      body: { topic: dialog.querySelector('#cms-ai-topic').value, keywords: dialog.querySelector('#cms-ai-keywords').value },
+    });
+    let message = data?.error;
+    if (error && !message) { try { message = (await error.context.json()).error; } catch { message = error.message; } }
+    if (message || !data?.post?.id) {
+      btn.disabled = false;
+      status.className = 'status-line error text-xs';
+      status.textContent = message || 'Generation failed.';
+      return;
+    }
+    close();
+    toast(`Draft ready: ${data.post.title}`);
+    await loadCms(true);
+    selectCmsDoc(data.post.id);
+  });
+}
+document.querySelector('#cms-ai-draft')?.addEventListener('click', openCmsAiDraft);
 document.querySelector('#cms-open-picker')?.addEventListener('click', openCmsDocPicker);
 
 /* ==========================================================================

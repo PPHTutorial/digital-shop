@@ -4,6 +4,12 @@
 
 A static HTML + JavaScript + Tailwind storefront with a Supabase/Postgres backend layer for authentication, CMS, support tickets, payment verification, and protected digital downloads.
 
+**Current architecture docs** (these supersede older notes further down):
+- [docs/PAYMENTS.md](docs/PAYMENTS.md): in-app checkout at `/pay` (Flutterwave V4 card, mobile money and bank transfer, plus NOWPayments crypto). No hosted gateway pages.
+- [docs/SECURITY.md](docs/SECURITY.md): CSP, security headers, webhook verification, settlement rules.
+- AI journal drafts: `daily-content` uses OpenRouter, files SEO-structured drafts into the CMS ("Draft with AI" in Admin → Content), and publishing mirrors posts to the public blog.
+- `npm run build` stamps CSS and hardens every page (`tools/harden-pages.mjs`). `npm run set-domain` rewrites the canonical domain everywhere.
+
 ## Design direction
 
 The visual direction combines current premium Tailwind ecommerce patterns: roomy product cards, rounded containers, strong typography, dense admin tables, and checkout/support coverage. The implementation is original and does not copy proprietary template source. The reference direction was informed by Preline's premium ecommerce storefront/admin page structure. citeturn940323search7turn940323search9
@@ -35,7 +41,7 @@ GitHub Pages can host the static frontend, but it cannot safely hold payment-pro
    - `SUPABASE_SERVICE_ROLE_KEY`
    - `PUBLIC_SITE_URL`
    - `STORE_NAME`
-   - `FLW_SECRET_KEY`
+   - `FLUTTERWAVE_V4_CLIENT_ID`, `FLUTTERWAVE_V4_CLIENT_SECRET`, `FLUTTERWAVE_V4_ENC_KEY`, `FLUTTERWAVE_V4_WEBHOOK_HASH` (charges and vendor payouts)
    - `NOWPAYMENTS_API_KEY`
    - `NOWPAYMENTS_IPN_SECRET`
    - `SUPABASE_FUNCTIONS_URL`
@@ -58,7 +64,7 @@ After creating your account, grant it administrator access in the Supabase SQL E
 ```sql
 update public.profiles
 set role = 'admin'
-where id = (select id from auth.users where email = 'you@codeinktechnologies.com');
+where id = (select id from auth.users where email = 'you@digistorify.com');
 ```
 
 Create promotion codes in the SQL Editor; checkout validates them again on the server before a payment is created:
@@ -70,7 +76,7 @@ values ('WELCOME10', 'percent', 10, '2027-01-01T00:00:00Z');
 
 ## Branded Supabase Auth email
 
-In Supabase Dashboard, open **Authentication → Emails → SMTP Settings** and enable Custom SMTP. Use a verified sender such as `no-reply@codeinktechnologies.com`, set the sender name to `DigiStore`, and enter the SMTP host, port, username, and password supplied by your email provider. Configure SPF, DKIM, and DMARC records for the sending domain. Then use **Authentication → Emails → Email Templates** to set the confirmation and recovery subjects/content to DigiStore, keeping `{{ .ConfirmationURL }}` in the confirmation template. Set **Authentication → URL Configuration** Site URL to `https://digistorify.com`, and add `https://digistorify.com/auth.html` to Redirect URLs.
+In Supabase Dashboard, open **Authentication → Emails → SMTP Settings** and enable Custom SMTP. Use a verified sender such as `no-reply@digistorify.com`, set the sender name to `DigiStore`, and enter the SMTP host, port, username, and password supplied by your email provider. Configure SPF, DKIM, and DMARC records for the sending domain. Then use **Authentication → Emails → Email Templates** to set the confirmation and recovery subjects/content to DigiStore, keeping `{{ .ConfirmationURL }}` in the confirmation template. Set **Authentication → URL Configuration** Site URL to `https://digistorify.com`, and add `https://digistorify.com/auth.html` to Redirect URLs.
 
 ## One-command deployment
 
@@ -92,9 +98,7 @@ The requested form includes age, gender, occupation, and address. Those fields a
 
 ## Payment notes
 
-Flutterwave currently supports hosted checkout/HTML checkout and returns the customer with `status`, `tx_ref`, and a transaction ID. The provider documentation says the final transaction state should be verified on the server. citeturn940323search1
-
-NOWPayments currently exposes `POST /v1/payment`, takes an API key header, and supports `ipn_callback_url` plus order metadata for fulfillment. citeturn951093search0
+Payments are collected in-app. See [docs/PAYMENTS.md](docs/PAYMENTS.md). Flutterwave V4 direct charges (OAuth client credentials, AES-256-GCM card encryption) and NOWPayments `POST /v1/payment` are both driven from the `pay` Edge Function. Every success is re-verified with the gateway and amount-checked before delivery.
 
 ## Preview
 

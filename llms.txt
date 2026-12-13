@@ -1,0 +1,33 @@
+# DigiStore
+
+> DigiStore (https://digistorify.com) is a global marketplace for premium digital products — ebooks, templates (Notion, Canva, spreadsheets), online courses, software, design assets and audio — sold by verified independent creators, with instant delivery, secure in-app checkout (card, mobile money, bank transfer, crypto) and buyer protection.
+
+Key facts:
+- Buyers get instant access after payment; files are delivered as secure, time-limited downloads and stay available in the buyer's account.
+- Refunds: full refund if a file is corrupt, materially differs from its description, or cannot be delivered — contact support within 14 days of purchase.
+- Payments are collected inside DigiStore: Visa / Mastercard / Verve cards, mobile money (MTN, Telecel, AirtelTigo, M-Pesa, Airtel and others), bank transfer, and cryptocurrency (USDT, USDC, BTC, ETH, SOL and more). Prices can be paid in local currency at the live exchange rate.
+- Creators can open a store, sell digital products, run an affiliate programme and promote listings; payouts are scheduled automatically.
+- Operated by Codeink Technologies.
+
+## Shop
+- [Product catalog](https://digistorify.com/store): every published digital product, searchable and filterable by category
+- [Categories](https://digistorify.com/categories): browse by product type
+- [Leaderboard](https://digistorify.com/leaderboard): top creators and best-selling products
+
+## Learn
+- [DigiStore Journal](https://digistorify.com/blog): practical guides on creating, pricing and selling digital products
+- [About DigiStore](https://digistorify.com/about)
+
+## Sell
+- [Become a seller](https://digistorify.com/vendor)
+- [Affiliate programme](https://digistorify.com/affiliate)
+
+## Help & policies
+- [Support](https://digistorify.com/support)
+- [Contact](https://digistorify.com/contact)
+- [Terms of service](https://digistorify.com/legal?doc=terms)
+- [Refund policy](https://digistorify.com/legal?doc=refunds)
+- [Privacy policy](https://digistorify.com/legal?doc=privacy)
+
+## Optional
+- [Sitemap](https://digistorify.com/sitemap.xml): full list of product and article URLs

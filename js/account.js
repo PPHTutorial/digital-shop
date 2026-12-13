@@ -39,7 +39,7 @@ function ordersTableHtml(orders, { compact = false } = {}) {
             <td>${new Date(o.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</td>
             <td>${o.currency} ${Number(o.amount).toFixed(2)}</td>
             <td>${statusBadgeHtml(o.status)}</td>
-            ${compact ? '' : `<td>${o.status === 'paid' ? `<a href="./success?order_id=${o.id}">Download</a>` : '—'}</td>`}
+            ${compact ? '' : `<td>${o.status === 'paid' ? `<a href="./success?order_id=${o.id}">Download</a>` : (o.status === 'pending' || o.status === 'failed') ? `<a href="./pay?order=${o.id}" class="font-bold">Complete payment</a>` : '—'}</td>`}
           </tr>`).join('')}
       </tbody>
     </table>`;
@@ -266,6 +266,7 @@ document.querySelectorAll('[data-acct-tab]').forEach((btn) => {
     document.querySelectorAll('[data-acct-panel]').forEach((p) => p.classList.toggle('is-active', p.dataset.acctPanel === key));
     setDashSidebarOpen(false);
     if (key === 'rewards') loadRewardsTab();
+    if (key === 'profile') loadSavedCards();
   });
 });
 
@@ -446,3 +447,52 @@ document.querySelector('#profile-form').onsubmit = async (e) => {
 };
 
 load();
+
+// Landing from an email's unsubscribe link (supabase/functions/email-unsubscribe).
+{
+  const params = new URLSearchParams(location.search);
+  const state = params.get('unsubscribed');
+  if (state) {
+    if (state === '1') toast('You’re unsubscribed from marketing emails. You can turn them back on in Profile Settings.');
+    else toast(state === 'invalid' ? 'That unsubscribe link is not valid. Use the switch in Profile Settings instead.' : 'We couldn’t update your email preferences. Please try again.', 'error');
+    document.querySelector('[data-acct-tab="profile"]')?.click();
+    params.delete('unsubscribed');
+    history.replaceState(null, '', `${location.pathname}${params.size ? `?${params}` : ''}`);
+  }
+}
+
+/* ==========================================================================
+   Saved cards — RLS shows only this user's active cards (display columns
+   only) and lets them delete their own. Removing a card here means DigiStore
+   never charges that token again.
+   ========================================================================== */
+const CARD_NETWORKS = { visa: 'Visa', mastercard: 'Mastercard', verve: 'Verve', amex: 'Amex', 'american express': 'Amex', discover: 'Discover' };
+
+async function loadSavedCards() {
+  const panel = document.querySelector('#acct-saved-cards-panel');
+  const host = document.querySelector('#acct-saved-cards');
+  if (!panel || !host) return;
+  const { data, error } = await supabase.from('saved_payment_methods')
+    .select('id, network, last4, exp_month, exp_year, last_used_at')
+    .order('last_used_at', { ascending: false, nullsFirst: false });
+  if (error || !data?.length) { panel.hidden = true; return; }
+  panel.hidden = false;
+  host.innerHTML = data.map((c) => `
+    <div class="acct-card-row">
+      <div>
+        <strong>${escapeHtml(CARD_NETWORKS[String(c.network || '').toLowerCase()] || 'Card')} •••• ${escapeHtml(c.last4 || '----')}</strong>
+        <small>${c.exp_month && c.exp_year ? `Expires ${String(c.exp_month).padStart(2, '0')}/${String(c.exp_year).slice(-2)}` : ''}${c.last_used_at ? ` · Last used ${escapeHtml(new Date(c.last_used_at).toLocaleDateString())}` : ''}</small>
+      </div>
+      <button type="button" class="button" data-remove-card="${escapeHtml(c.id)}">Remove</button>
+    </div>`).join('');
+}
+
+document.addEventListener('click', async (event) => {
+  const btn = event.target.closest?.('[data-remove-card]');
+  if (!btn) return;
+  btn.disabled = true;
+  const { error } = await supabase.from('saved_payment_methods').delete().eq('id', btn.dataset.removeCard);
+  if (error) { btn.disabled = false; toast(error.message, 'error'); return; }
+  toast('Card removed.');
+  loadSavedCards();
+});

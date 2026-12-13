@@ -1,7 +1,9 @@
 /**
  * Affiliate attribution — the client half of the affiliate programme.
  *
- * Imported once, site-wide, from js/ui.js. On any page load it looks for a
+ * Imported once, site-wide, from js/ui.js. It is a MARKETING cookie: nothing
+ * here runs until the visitor has granted marketing consent (js/cookie-consent
+ * .js). Once granted — now or later — on any page load it looks for a
  * `?ref=CODE` (or `?ref=CODE` carried on a `/r/CODE` style share link that the
  * host rewrites) parameter:
  *
@@ -20,6 +22,7 @@
  * link is harmless — the server rejects self-referral at signup and at credit.
  */
 import { supabase } from './client.js';
+import { hasConsent, onConsentChange } from './cookie-consent.js';
 
 const VID_COOKIE = 'digistore_ref_vid';
 const REF_COOKIE = 'digistore_ref';
@@ -114,9 +117,18 @@ async function captureFromUrl() {
   } catch { /* tracking is best-effort; attribution still lives in the cookie */ }
 }
 
-/** Idempotent; safe to call more than once. */
+/**
+ * Idempotent; safe to call more than once. Gated on marketing consent — if it
+ * is not granted yet, it arms a one-shot listener and runs the moment it is.
+ */
 export function initAffiliateTracking() {
   if (window.__affiliateTrackingReady) return;
+  if (!hasConsent('marketing')) {
+    const off = onConsentChange((state) => {
+      if (state.marketing) { off(); initAffiliateTracking(); }
+    });
+    return;
+  }
   window.__affiliateTrackingReady = true;
   captureFromUrl();
 }

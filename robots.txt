@@ -1,7 +1,48 @@
+# DigiStore — https://digistorify.com
+# Public catalog, product pages and the Journal are open to every search
+# engine and AI answer engine. Account, checkout, payment and admin screens
+# are private and also carry <meta name="robots" content="noindex">.
+
 User-agent: *
 Allow: /
+Disallow: /admin
 Disallow: /admin.html
+Disallow: /account
 Disallow: /account.html
+Disallow: /auth
+Disallow: /auth.html
+Disallow: /cart
+Disallow: /cart.html
+Disallow: /checkout
 Disallow: /checkout.html
+Disallow: /pay
+Disallow: /pay.html
+Disallow: /success
+Disallow: /success.html
+Disallow: /vendor
+Disallow: /vendor.html
+Disallow: /*?*token=
+Disallow: /*?*order_id=
+
+# AI search / answer engines — explicitly welcome (generative engine visibility).
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /admin
+Disallow: /account
+Disallow: /checkout
+Disallow: /pay
+Disallow: /success
+Disallow: /vendor
 
 Sitemap: https://digistorify.com/sitemap.xml

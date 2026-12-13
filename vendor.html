@@ -3,10 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex">
+<!-- managed:head:start (tools/harden-pages.mjs) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://esm.sh 'sha256-LGgC31/7Ke1d/HBhP8YXEzGDFDB9rNhuRP11TDAE5rc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://synnepvvxpluoydkmphb.supabase.co wss://synnepvvxpluoydkmphb.supabase.co https://synnepvvxpluoydkmphb.functions.supabase.co https://esm.sh https://open.er-api.com; frame-src 'self' blob: https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="preconnect" href="https://synnepvvxpluoydkmphb.supabase.co" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://esm.sh">
+  <!-- managed:head:end -->
   <title>Seller Centre | DigiStore</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="./js/vendor/lucide-0.468.0.min.js"></script>
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="16x16" href="/img/brand/favicon-16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/img/brand/favicon-32.png">
@@ -25,7 +33,8 @@
   <meta name="twitter:description" content="Premium digital ebooks, software, tools, templates, and courses with instant secure downloads.">
   <meta name="twitter:image" content="https://digistorify.com/img/brand/og-image.png">
   <script>try{var t=localStorage.getItem("digistore-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-  <link rel="stylesheet" href="./css/app.css?v=a593b43c">
+  <link rel="stylesheet" href="./css/app.css?v=2644aadd">
+  <link rel="stylesheet" href="./css/tailwind.css?v=d3468eaa">
 </head>
 <body class="dash-wide selection:bg-[color:var(--accent)] selection:text-[color:var(--accent-ink)] flex flex-col min-h-screen" style="background:var(--bg);color:var(--text)">
   <div id="page-loader" class="page-loader">
@@ -144,6 +153,7 @@
           <a href="#overview" data-vnd-link="overview"><i data-lucide="layout-dashboard" width="17" height="17"></i><span>Overview</span></a>
           <a href="#products" data-vnd-link="products"><i data-lucide="package" width="17" height="17"></i><span>My Products</span></a>
           <a href="#sales" data-vnd-link="sales"><i data-lucide="receipt" width="17" height="17"></i><span>Sales &amp; Earnings</span></a>
+          <a href="#analytics" data-vnd-link="analytics"><i data-lucide="chart-line" width="17" height="17"></i><span>Analytics</span></a>
           <a href="#payouts" data-vnd-link="payouts"><i data-lucide="banknote" width="17" height="17"></i><span>Payouts</span></a>
           <a href="#boost" data-vnd-link="boost"><i data-lucide="megaphone" width="17" height="17"></i><span>Boost &amp; Ads</span></a>
           <a href="#wallet" data-vnd-link="wallet"><i data-lucide="wallet" width="17" height="17"></i><span>Ad Wallet</span></a>
@@ -215,6 +225,17 @@
             <button id="new-product-btn" class="button button-primary" type="button">+ Add product</button>
           </div>
           <div class="vnd-panel"><div id="vendor-products-table"></div></div>
+
+          <div class="vnd-panel" id="vendor-claim-panel" style="display:none;margin-top:1rem">
+            <div class="vnd-panel-head">
+              <div>
+                <span class="eyebrow">CLAIM</span>
+                <h2>First-party products</h2>
+                <p>Store-owned products not yet linked to a seller account. Claiming one moves it into this storefront; sales from the next paid order on are credited to your earnings.</p>
+              </div>
+            </div>
+            <div id="vendor-claimable-table"></div>
+          </div>
         </section>
 
         <!-- Sales -->
@@ -239,6 +260,43 @@
               <div><h3>Affiliate-referred sales</h3><p id="vnd-affiliate-note">Sales an affiliate sent you, and the commission paid on them.</p></div>
             </div>
             <div id="vendor-affiliate-table"></div>
+          </div>
+        </section>
+
+        <!-- Analytics -->
+        <section class="vnd-tab-panel" data-vnd-panel="analytics">
+          <div class="vnd-panel-head">
+            <div>
+              <span class="eyebrow">INSIGHTS</span>
+              <h2>Analytics</h2>
+              <p>Views, sales and conversion for your store, compared with the previous period.</p>
+            </div>
+            <div class="vna-range" role="group" aria-label="Period">
+              <button type="button" class="button" data-vna-days="7">7 days</button>
+              <button type="button" class="button is-active" data-vna-days="30" aria-pressed="true">30 days</button>
+              <button type="button" class="button" data-vna-days="90">90 days</button>
+              <button type="button" class="button" data-vna-days="365">12 months</button>
+            </div>
+          </div>
+          <div id="vna-stats" class="vnd-stat-grid"></div>
+          <div class="vnd-panel">
+            <span class="eyebrow" id="vna-range-label">LAST 30 DAYS</span>
+            <h3>Net revenue and product views</h3>
+            <div class="vna-legend"><span class="vna-key vna-key--rev"></span>Net revenue <span class="vna-key vna-key--views"></span>Views</div>
+            <div id="vna-chart" class="vna-chart"></div>
+          </div>
+          <div class="vnd-two-col">
+            <div class="vnd-panel">
+              <span class="eyebrow">TOP PRODUCTS</span>
+              <h3>What sells, and what gets looked at</h3>
+              <div id="vna-products"></div>
+            </div>
+            <div class="vnd-panel">
+              <span class="eyebrow">BUYERS</span>
+              <h3>New and returning</h3>
+              <div id="vna-buyers"></div>
+              <p class="vnd-panel-note">Views count product-page visits from the day analytics launched. Refunded sales are excluded from revenue and conversion.</p>
+            </div>
           </div>
         </section>
 

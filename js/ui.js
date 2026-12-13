@@ -2,8 +2,14 @@ import { supabase } from './client.js';
 import { CONFIG } from './config.js';
 import { enhanceSelect, refreshSelect } from './select.js';
 import { enhanceCheckbox, enhanceRadio, enhanceDateInput, enhanceDateTimeInput } from './form-controls.js';
-// Side-effect: captures ?ref=CODE into a first-party cookie on every page load.
+// Side-effect: renders the cookie-consent banner site-wide and exposes the
+// consent API. Imported before affiliate-track so its gate is in place first.
+import { mountCookieConsent, openCookiePreferences } from './cookie-consent.js';
+// Side-effect: captures ?ref=CODE into a first-party cookie once marketing
+// consent is granted.
 import './affiliate-track.js';
+
+mountCookieConsent();
 
 export function startPageLoader() {
   if (document.querySelector('#page-loader')) return;
@@ -98,8 +104,9 @@ export function renderMarkdown(source) {
 
   return html;
 }
-const TOAST_GLYPH = { success: '✓', error: '!', warning: '!', info: 'i' };
-export function toast(message,type='success'){let r=document.querySelector('#toast-region');if(!r){r=document.createElement('div');r.id='toast-region';r.className='toast-region';document.body.append(r)}const e=document.createElement('div');e.className=`toast toast-${type}`;e.innerHTML=`<span>${TOAST_GLYPH[type]||'✓'}</span><p>${escapeHtml(message)}</p><button>×</button>`;e.querySelector('button').onclick=()=>e.remove();r.append(e);setTimeout(()=>e.remove(),6000)}
+const TOAST_CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+const TOAST_GLYPH = { success: TOAST_CHECK, error: '!', warning: '!', info: 'i' };
+export function toast(message,type='success'){let r=document.querySelector('#toast-region');if(!r){r=document.createElement('div');r.id='toast-region';r.className='toast-region';document.body.append(r)}const e=document.createElement('div');e.className=`toast toast-${type}`;e.innerHTML=`<span>${TOAST_GLYPH[type]||TOAST_CHECK}</span><p>${escapeHtml(message)}</p><button>×</button>`;e.querySelector('button').onclick=()=>e.remove();r.append(e);setTimeout(()=>e.remove(),6000)}
 export function setButtonLoading(b,loading,label='Please wait…'){if(!b)return;if(loading){b.dataset.label=b.textContent;b.disabled=true;b.innerHTML=`<span class="spinner"></span>${label}`}else{b.disabled=false;b.textContent=b.dataset.label||b.textContent}}
 export async function getAccount(){const{data:{user}}=await supabase.auth.getUser();if(!user)return{user:null,profile:null};const{data:profile}=await supabase.from('profiles').select('full_name,role,phone,address,country,occupation,age,created_at,admin_tier,account_status,account_status_reason').eq('id',user.id).maybeSingle();return{user,profile}}
 export const icon = (name, size = 18) => `<i data-lucide="${name}" width="${size}" height="${size}"></i>`;
@@ -164,7 +171,7 @@ export function renderIcons() {
     return;
   }
   const script = document.createElement('script');
-  script.src = 'https://unpkg.com/lucide@latest';
+  script.src = '/js/vendor/lucide-0.468.0.min.js'; // self-hosted, pinned
   script.onload = () => window.lucide?.createIcons();
   document.head.append(script);
 }
@@ -450,7 +457,7 @@ export async function mountHeader() {
       <div class="utility-bar">
         <div class="header-shell utility-content">
           <div class="utility-left">
-            <a href="mailto:hello@codeinktechnologies.com">${icon('mail', 13)} hello@codeinktechnologies.com</a>
+            <a href="mailto:support@digistorify.com">${icon('mail', 13)} support@digistorify.com</a>
             <span>Digital products, delivered securely</span>
           </div>
           <div class="utility-right">
@@ -774,7 +781,7 @@ export function mountFooter() {
           <div class="flex items-center gap-3">
             <span class="brand-mark">D</span>
             <div>
-              <span class="text-xl font-black tracking-tight" style="color:var(--text);font-family:var(--font-display)">DigiStore</span>
+              <span class="text-xl font-bold tracking-tight" style="color:var(--text);font-family:var(--font-display)">DigiStore</span>
               <span class="block text-[11px] font-medium uppercase tracking-wider" style="color:var(--text-muted)">by Codeink Technologies</span>
             </div>
           </div>
@@ -782,11 +789,11 @@ export function mountFooter() {
             DigiStore is a global marketplace for premium digital products — ebooks, software, templates, online courses and design assets — from verified independent creators. Human-reviewed listings, instant secure delivery, and buyer protection on every order.
           </p>
           <div class="pt-2 flex flex-wrap gap-2 items-center text-[11px]" style="color:var(--text-muted)">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-medium" style="background:var(--surface-sunken)">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md font-medium" style="background:var(--surface-sunken)">
               ${icon('shield-check', 13)}
               <span>Verified Merchant Platform</span>
             </span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-medium" style="background:var(--surface-sunken)">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md font-medium" style="background:var(--surface-sunken)">
               ${icon('lock', 13)}
               <span>256-Bit SSL Encrypted</span>
             </span>
@@ -837,6 +844,7 @@ export function mountFooter() {
             <li><a href="./legal?doc=terms">Terms of Service</a></li>
             <li><a href="./legal?doc=privacy">Privacy Policy</a></li>
             <li><a href="./legal?doc=cookies">Cookie Policy</a></li>
+            <li><a href="#" id="cookie-prefs-open">Cookie preferences</a></li>
             <li><a href="./legal?doc=refunds">Refund &amp; Return Policy</a></li>
             <li><a href="./legal?doc=licence">Digital License Agreement</a></li>
             <li><a href="./legal?doc=acceptable-use">Acceptable Use Policy</a></li>
@@ -890,6 +898,11 @@ export function mountFooter() {
       </div>
     </div>`;
   renderIcons();
+
+  document.querySelector('#cookie-prefs-open')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    openCookiePreferences();
+  });
 
   // Social handles come from site_settings.social (admin-editable). Only the
   // ones that are filled in are shown.

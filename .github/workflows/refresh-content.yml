@@ -8,6 +8,9 @@ name: Refresh prerendered content
 #      schedule. Gated on the repo variable BLOG_AUTOPILOT == 'on'.
 #   2. Prerender blog/ and product/ and regenerate sitemap.xml from live
 #      Supabase data, then commit + push so GitHub Pages redeploys.
+#   2b. Abandoned-cart reminders — POSTs the cart-reminders Edge Function
+#      (gated on the repo variable CART_REMINDERS == 'on'; needs RESEND_API_KEY
+#      set as a Supabase secret).
 #   3. Auto-index — tools/index-urls.mjs waits for new pages to go live, then
 #      submits every new/changed sitemap URL to the Google Indexing API and
 #      IndexNow, and commits seo/index-state.json (what has been sent).
@@ -53,8 +56,22 @@ jobs:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: node tools/blog-autopilot.mjs
 
+      - name: Abandoned-cart reminder emails
+        if: vars.CART_REMINDERS == 'on'
+        continue-on-error: true
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          [ -n "$CRON_SECRET" ] || { echo "CRON_SECRET not set — skipping."; exit 0; }
+          url=$(grep -oE "SUPABASE_URL:\s*'[^']+'" js/config.js | grep -oE "https://[^']+")
+          curl -fsS -X POST "$url/functions/v1/cart-reminders" -H "x-cron-secret: $CRON_SECRET" -H "Content-Type: application/json" -d '{}'
+          echo
+
       - name: Prerender blog/ and product/ from live data
         run: node tools/prerender.mjs
+
+      - name: Rebuild Tailwind CSS for any new classes + restamp pages
+        run: npm run build:css && node tools/build.mjs
 
       - name: Regenerate sitemap.xml from live data
         run: node tools/generate-sitemap.mjs
@@ -62,14 +79,14 @@ jobs:
       - name: Commit & push if anything changed
         id: content
         run: |
-          if [ -z "$(git status --porcelain -- blog product sitemap.xml)" ]; then
+          if [ -z "$(git status --porcelain -- blog product sitemap.xml css/tailwind.css *.html)" ]; then
             echo "No content changes — nothing to deploy."
             echo "pushed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add blog product sitemap.xml
+          git add blog product sitemap.xml css/tailwind.css *.html
           git commit -m "chore: refresh prerendered content + sitemap"
           git push
           echo "pushed=true" >> "$GITHUB_OUTPUT"

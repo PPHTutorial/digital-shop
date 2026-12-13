@@ -8,17 +8,25 @@
     "node": ">=20.11"
   },
   "scripts": {
-    "build": "node tools/build.mjs",
+    "build": "npm run build:css && node tools/build.mjs && node tools/harden-pages.mjs",
+    "build:css": "npx -y tailwindcss@3.4.17 -c tools/tailwind.config.cjs -i tools/tailwind.input.css -o css/tailwind.css --minify",
     "build:watch": "node tools/build.mjs --watch",
     "config": "node tools/generate-config.mjs",
-    "prerender": "node tools/prerender.mjs",
+    "prerender": "node tools/prerender.mjs && node tools/harden-pages.mjs",
     "sitemap": "node tools/generate-sitemap.mjs",
     "dev": "node tools/dev-server.mjs",
     "check": "node tools/check.mjs",
     "check:sql": "node tools/check.mjs --only=sql",
     "test": "node --test tests/unit",
     "test:integration": "node tests/integration/run.mjs",
-    "verify": "npm run check && npm run test"
+    "verify": "npm run check && npm run test",
+    "harden": "node tools/harden-pages.mjs",
+    "set-domain": "node tools/set-domain.mjs"
   },
-  "devDependencies": {}
+  "allowScripts": {
+    "supabase": true
+  },
+  "devDependencies": {
+    "supabase": "^3.6.0"
+  }
 }

@@ -284,7 +284,7 @@ function renderFilterChips() {
     chips.push({ label: type.toUpperCase(), clear: () => activeFileTypes.delete(type) });
   }
   if (minRating > 0) {
-    chips.push({ label: `${minRating}★ & up`, clear: () => { minRating = 0; } });
+    chips.push({ label: `${minRating}+ stars`, clear: () => { minRating = 0; } });
   }
   if (priceUserTouched && (priceMin > priceBounds.min || priceMax < priceBounds.max)) {
     chips.push({ label: `$${Math.round(priceMin)}–$${Math.round(priceMax)}`, clear: () => { priceMin = priceBounds.min; priceMax = priceBounds.max; priceUserTouched = false; } });
@@ -384,13 +384,13 @@ function renderCatalog() {
     grid.innerHTML = catalogEmpty
       ? `
       <div class="store-empty col-span-full">
-        <div class="store-empty__emoji">🛍️</div>
+        <div class="store-empty__emoji"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
         <h3>No products yet</h3>
         <p>The catalog is empty right now. Check back soon.</p>
       </div>`
       : `
       <div class="store-empty col-span-full">
-        <div class="store-empty__emoji">🔍</div>
+        <div class="store-empty__emoji"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
         <h3>No products found</h3>
         <p>No products matched your selected criteria. Try adjusting your filters or search keywords.</p>
         <button type="button" id="reset-filters-btn" class="button button-primary store-empty__cta">Clear All Filters</button>

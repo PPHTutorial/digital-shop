@@ -1,0 +1,518 @@
+/**
+ * In-app payment page (/pay?order=<id> or /pay?funding=<id>).
+ *
+ * Every payment is collected here — no hosted gateway redirect, no gateway
+ * SDK. Card / mobile money / bank transfer run through Flutterwave V4 direct
+ * charges and crypto through NOWPayments, both via the `pay` Edge Function,
+ * which prices, converts, encrypts card fields and verifies. This page only
+ * says what is being paid for and how.
+ */
+import { supabase } from './client.js';
+import { CONFIG } from './config.js';
+import { escapeHtml, finishPageLoader, getAccount, mountFooter, mountHeader, renderIcons, setButtonLoading, toast } from './ui.js';
+import { formatCurrency } from './currency.js';
+
+const q = new URLSearchParams(location.search);
+const kind = q.get('funding') ? 'funding' : 'order';
+const targetId = q.get('funding') || q.get('order') || '';
+const returnState = q.get('state');
+
+const $ = (s) => document.querySelector(s);
+const show = (el, on = true) => { if (el) el.hidden = !on; };
+
+let summary = null;
+let provider = q.get('provider') === 'nowpayments' ? 'nowpayments' : 'flutterwave';
+let method = 'card';
+let savedCardId = null; // null = enter a new card
+let quote = null;
+let pollTimer = null;
+let pollUntil = 0;
+let busy = false;
+
+const COIN_LABELS = {
+  usdttrc20: 'USDT · TRON (TRC20) — lowest fees', usdtbsc: 'USDT · BNB Chain (BEP20)', usdterc20: 'USDT · Ethereum (ERC20)',
+  usdc: 'USDC', btc: 'Bitcoin (BTC)', eth: 'Ethereum (ETH)', sol: 'Solana (SOL)', ltc: 'Litecoin (LTC)', trx: 'TRON (TRX)',
+  bnbbsc: 'BNB (BEP20)', doge: 'Dogecoin (DOGE)', ton: 'Toncoin (TON)', xrp: 'XRP',
+};
+const MOMO_LABELS = { MTN: 'MTN MoMo', VODAFONE: 'Telecel (Vodafone) Cash', AIRTELTIGO: 'AirtelTigo Money', MPESA: 'M-Pesa', AIRTEL: 'Airtel Money', VODACOM: 'Vodacom M-Pesa', TIGO: 'Tigo Pesa', HALOTEL: 'Halopesa', ZAMTEL: 'Zamtel Kwacha', ORANGE: 'Orange Money', MOOV: 'Moov Money', WAVE: 'Wave' };
+
+/* --------------------------------------------------------------------------
+   API
+   -------------------------------------------------------------------------- */
+async function api(action, extra = {}) {
+  const { data: { session } } = await supabase.auth.getSession();
+  const res = await fetch(`${CONFIG.SUPABASE_URL}/functions/v1/pay`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      apikey: CONFIG.SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${session?.access_token || ''}`,
+    },
+    body: JSON.stringify({ action, kind, id: targetId, ...extra }),
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.error || `Payment service error (${res.status})`);
+  return body;
+}
+
+/* --------------------------------------------------------------------------
+   Rendering
+   -------------------------------------------------------------------------- */
+function setError(message) {
+  const el = $('#pay-error');
+  el.textContent = message || '';
+  show(el, Boolean(message));
+}
+
+function banner(message, tone = 'info') {
+  const el = $('#pay-banner');
+  el.className = `pay-banner pay-banner--${tone}`;
+  el.textContent = message;
+  show(el, Boolean(message));
+}
+
+function renderSummary() {
+  const s = summary;
+  $('#pay-title').textContent = kind === 'funding' ? 'Fund your ad wallet' : 'Complete your payment';
+  $('#pay-sub').textContent = kind === 'funding'
+    ? `Top-up of ${formatCurrency(s.amount, s.currency)} — credited the moment payment clears.`
+    : `${s.label} · ${formatCurrency(s.amount, s.currency)}`;
+  $('#pay-ref').textContent = s.ref ? `#${s.ref}` : '';
+  $('#pay-items').innerHTML = s.items.map((it) => `
+    <div class="checkout-summary-item">
+      ${it.cover_url ? `<img src="${escapeHtml(it.cover_url)}" alt="" loading="lazy">` : '<span></span>'}
+      <div class="checkout-summary-item__meta">
+        <strong>${escapeHtml(it.title)}</strong>
+        <span>${it.quantity} × ${formatCurrency(it.unit_price, s.currency)}</span>
+      </div>
+      <span class="checkout-summary-item__price">${formatCurrency(it.unit_price * it.quantity, s.currency)}</span>
+    </div>`).join('');
+  $('#pay-total').textContent = formatCurrency(s.amount, s.currency);
+
+  const pill = $('#pay-status-pill');
+  pill.textContent = s.status === 'failed' ? 'Previous attempt declined' : s.status === 'pending' ? 'Awaiting payment' : s.status;
+  show(pill, true);
+
+  // Provider availability
+  const fwOk = s.providers.flutterwave, npOk = s.providers.nowpayments;
+  document.querySelector('[data-provider="flutterwave"]').hidden = !fwOk;
+  document.querySelector('[data-provider="nowpayments"]').hidden = !npOk;
+  if (!fwOk && npOk) provider = 'nowpayments';
+  if (!npOk) provider = 'flutterwave';
+
+  const cur = $('#pay-currency');
+  cur.innerHTML = s.currencies.map((c) => `<option value="${c}">${c}${c === s.currency ? ' (price currency)' : ''}</option>`).join('');
+  cur.value = s.currency;
+
+  $('#crypto-coin').innerHTML = s.coins.map((c) => `<option value="${c}">${escapeHtml(COIN_LABELS[c] || c.toUpperCase())}</option>`).join('');
+}
+
+function selectProvider(p) {
+  provider = p;
+  document.querySelectorAll('.pay-provider').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.provider === p)));
+  show($('#fw-panel'), p === 'flutterwave');
+  show($('#np-panel'), p === 'nowpayments');
+  setError('');
+  updateGoLabel();
+}
+
+function selectMethod(m) {
+  method = m;
+  document.querySelectorAll('#fw-method-seg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.method === m)));
+  show($('#fw-card-fields'), m === 'card');
+  show($('#fw-momo-fields'), m === 'mobile_money');
+  show($('#fw-bank-hint'), m === 'bank_transfer');
+  setError('');
+  updateGoLabel();
+}
+
+function applyMethodAvailability() {
+  const m = quote?.methods || { card: true };
+  const avail = { card: Boolean(m.card), mobile_money: Boolean(m.mobile_money), bank_transfer: Boolean(m.bank_transfer) };
+  document.querySelectorAll('#fw-method-seg button').forEach((b) => { b.disabled = !avail[b.dataset.method]; });
+  if (!avail[method]) {
+    const first = Object.keys(avail).find((k) => avail[k]);
+    if (first) selectMethod(first);
+  }
+  const none = !Object.values(avail).some(Boolean);
+  const warn = $('#fw-unavailable');
+  warn.textContent = none ? `No payment methods support ${quote?.currency}. Choose another currency.` : '';
+  show(warn, none);
+
+  if (m.mobile_money) {
+    $('#momo-network').innerHTML = m.mobile_money.networks.map((n) => `<option value="${n}">${escapeHtml(MOMO_LABELS[n] || n)}</option>`).join('');
+    $('#momo-prefix').textContent = `+${m.mobile_money.country}`;
+  }
+}
+
+async function refreshQuote() {
+  const currency = $('#pay-currency').value;
+  $('#pay-quote').textContent = 'Converting…';
+  try {
+    quote = await api('quote', { currency });
+    const same = quote.currency === summary.currency;
+    $('#pay-quote').innerHTML = same
+      ? `You pay <b>${formatCurrency(quote.amount, quote.currency)}</b>`
+      : `You pay <b>${formatCurrency(quote.amount, quote.currency)}</b><span>1 ${summary.currency} ≈ ${Number(quote.rate).toLocaleString(undefined, { maximumFractionDigits: 4 })} ${quote.currency}</span>`;
+    const note = $('#pay-total-note');
+    note.textContent = same ? '' : `Charged as ${formatCurrency(quote.amount, quote.currency)} at today's rate.`;
+    show(note, !same);
+  } catch (e) {
+    quote = { currency, amount: null, methods: { card: true } };
+    $('#pay-quote').textContent = e.message;
+  }
+  applyMethodAvailability();
+  updateGoLabel();
+}
+
+function updateGoLabel() {
+  const label = $('#pay-go-label');
+  const btn = $('#pay-go');
+  if (!summary) return;
+  btn.disabled = !summary.payable || busy;
+  if (provider === 'nowpayments') {
+    const coin = $('#crypto-coin').value;
+    label.textContent = `Pay ${formatCurrency(summary.amount, summary.currency)} in ${(COIN_LABELS[coin] || coin).split(' ')[0]}`;
+    return;
+  }
+  const amount = quote?.amount != null ? formatCurrency(quote.amount, quote.currency) : formatCurrency(summary.amount, summary.currency);
+  label.textContent = method === 'bank_transfer' ? `Get transfer details · ${amount}` : `Pay ${amount}`;
+}
+
+/* --------------------------------------------------------------------------
+   Card input helpers
+   -------------------------------------------------------------------------- */
+function cardBrand(n) {
+  if (/^4/.test(n)) return 'VISA';
+  if (/^(5[1-5]|2[2-7])/.test(n)) return 'MASTERCARD';
+  if (/^(506[01]|507[89]|650)/.test(n)) return 'VERVE';
+  if (/^3[47]/.test(n)) return 'AMEX';
+  if (/^6/.test(n)) return 'DISCOVER';
+  return 'CARD';
+}
+
+function wireCardInputs() {
+  const num = $('#card-number');
+  num.addEventListener('input', () => {
+    const digits = num.value.replace(/\D/g, '').slice(0, 19);
+    num.value = digits.replace(/(\d{4})(?=\d)/g, '$1 ');
+    $('#card-brand').textContent = cardBrand(digits);
+  });
+  const exp = $('#card-expiry');
+  exp.addEventListener('input', () => {
+    const d = exp.value.replace(/\D/g, '').slice(0, 4);
+    exp.value = d.length > 2 ? `${d.slice(0, 2)} / ${d.slice(2)}` : d;
+  });
+  $('#card-cvv').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4); });
+}
+
+/** Luhn check — catches typos before a round-trip to the gateway. */
+function luhn(n) {
+  let sum = 0, alt = false;
+  for (let i = n.length - 1; i >= 0; i--) {
+    let d = Number(n[i]);
+    if (alt) { d *= 2; if (d > 9) d -= 9; }
+    sum += d; alt = !alt;
+  }
+  return n.length >= 12 && sum % 10 === 0;
+}
+
+/* --------------------------------------------------------------------------
+   Saved cards — the server returns display fields only (network, last 4,
+   expiry); the card itself stays tokenized at Flutterwave.
+   -------------------------------------------------------------------------- */
+const NETWORK_LABELS = { visa: 'Visa', mastercard: 'Mastercard', verve: 'Verve', amex: 'Amex', 'american express': 'Amex', discover: 'Discover' };
+
+function renderSavedCards() {
+  const host = $('#saved-cards');
+  const cards = summary?.saved_cards || [];
+  if (!host || !cards.length) { if (host) host.hidden = true; return; }
+  savedCardId = cards[0].id;
+  const opt = (id, label, sub, checked) => `
+    <label class="pay-saved__opt">
+      <input type="radio" name="saved-card" value="${escapeHtml(id)}" ${checked ? 'checked' : ''}>
+      <span class="pay-saved__label">${label}</span>${sub ? `<span class="pay-saved__sub">${sub}</span>` : ''}
+    </label>`;
+  host.innerHTML = cards.map((c, i) => opt(
+    c.id,
+    `${escapeHtml(NETWORK_LABELS[String(c.network || '').toLowerCase()] || 'Card')} •••• ${escapeHtml(c.last4 || '----')}`,
+    c.exp_month && c.exp_year ? `Expires ${String(c.exp_month).padStart(2, '0')}/${String(c.exp_year).slice(-2)}` : '',
+    i === 0,
+  )).join('') + opt('', 'Use a new card', '', false);
+  host.hidden = false;
+  host.addEventListener('change', (e) => {
+    if (e.target.name !== 'saved-card') return;
+    savedCardId = e.target.value || null;
+    syncSavedCardFields();
+  });
+  syncSavedCardFields();
+}
+
+function syncSavedCardFields() {
+  document.querySelectorAll('[data-new-card]').forEach((el) => { el.hidden = Boolean(savedCardId); });
+}
+
+function collectMethod() {
+  if (method === 'card' && savedCardId) return { type: 'saved_card', savedId: savedCardId };
+  if (method === 'card') {
+    const cardNumber = $('#card-number').value.replace(/\D/g, '');
+    const expiry = $('#card-expiry').value.replace(/\s/g, '');
+    const cvv = $('#card-cvv').value;
+    if (!luhn(cardNumber)) throw new Error('Check your card number.');
+    if (!/^\d{2}\/\d{2}$/.test(expiry)) throw new Error('Enter the expiry as MM / YY.');
+    const [mm, yy] = expiry.split('/').map(Number);
+    const now = new Date();
+    if (mm < 1 || mm > 12 || (2000 + yy < now.getFullYear()) || (2000 + yy === now.getFullYear() && mm < now.getMonth() + 1)) throw new Error('That card has expired.');
+    if (cvv.length < 3) throw new Error('Enter the 3 or 4 digit security code.');
+    return { type: 'card', cardNumber, expiry, cvv };
+  }
+  if (method === 'mobile_money') {
+    const phone = $('#momo-phone').value.replace(/\D/g, '');
+    if (phone.length < 7) throw new Error('Enter your mobile money number.');
+    return { type: 'mobile_money', network: $('#momo-network').value, phone };
+  }
+  return { type: 'bank_transfer' };
+}
+
+function clearCardFields() {
+  ['#card-number', '#card-expiry', '#card-cvv'].forEach((s) => { const el = $(s); if (el) el.value = ''; });
+}
+
+/* --------------------------------------------------------------------------
+   Next steps
+   -------------------------------------------------------------------------- */
+function hideNextBoxes() {
+  ['#auth-box', '#instruction-box', '#bank-box', '#crypto-box'].forEach((s) => show($(s), false));
+}
+
+function kv(label, value, copy = true) {
+  return `<div class="pay-kv__item"><span>${escapeHtml(label)}</span><b>${escapeHtml(String(value ?? '—'))}${copy && value ? `<button type="button" class="pay-copy" data-copy="${escapeHtml(String(value))}">Copy</button>` : ''}</b></div>`;
+}
+
+function lockForm(locked) {
+  document.querySelectorAll('#fw-panel input, #fw-panel select, #fw-panel button, #np-panel select, .pay-provider').forEach((el) => { el.disabled = locked; });
+  if (!locked) applyMethodAvailability();
+}
+
+function handleNext(next, meta = {}) {
+  hideNextBoxes();
+  if (!next) return;
+  if (next.succeeded || next.state === 'paid') return done();
+
+  if (next.url) {
+    banner('Redirecting to your bank to confirm the payment…', 'info');
+    location.href = next.url; // 3-D Secure; returns via flutterwave-callback
+    return;
+  }
+  if (next.nextAction) {
+    $('#auth-title').textContent = next.nextAction.type === 'pin' ? 'Enter your card PIN' : 'Enter the one-time code';
+    $('#auth-note').textContent = next.nextAction.note;
+    const input = $('#auth-input');
+    input.value = '';
+    input.type = next.nextAction.type === 'pin' ? 'password' : 'text';
+    input.maxLength = next.nextAction.type === 'pin' ? 6 : 10;
+    input.dataset.type = next.nextAction.type;
+    show($('#auth-box'));
+    input.focus();
+    return;
+  }
+  if (next.bank) {
+    const b = next.bank;
+    $('#bank-grid').innerHTML = [
+      kv('Amount', b.amount != null ? formatCurrency(b.amount, b.currency) : (meta.amount != null ? formatCurrency(meta.amount, meta.currency) : '—'), false),
+      kv('Bank', b.bank, false),
+      kv('Account number', b.account),
+    ].join('');
+    $('#bank-note').textContent = [b.note, b.expires ? `This account expires ${new Date(b.expires).toLocaleString()}.` : ''].filter(Boolean).join(' ') || 'Transfer the exact amount. We confirm it automatically — keep this page open or come back from your account.';
+    show($('#bank-box'));
+    lockForm(true);
+    startPolling(30 * 60_000);
+    return;
+  }
+  if (next.crypto) {
+    const c = next.crypto;
+    $('#crypto-grid').innerHTML = [
+      kv('Amount', `${c.amount} ${c.currency}`),
+      kv('Address', c.address),
+      c.extra_id ? kv('Memo / tag (required)', c.extra_id) : '',
+      c.network ? kv('Network', String(c.network).toUpperCase(), false) : '',
+      c.expires ? kv('Pay before', new Date(c.expires).toLocaleString(), false) : '',
+    ].join('');
+    show($('#crypto-box'));
+    lockForm(true);
+    startPolling(60 * 60_000);
+    return;
+  }
+  if (next.instruction) {
+    $('#instruction-text').textContent = next.instruction;
+    show($('#instruction-box'));
+    lockForm(true);
+    startPolling(10 * 60_000);
+  }
+}
+
+function startPolling(ms) {
+  stopPolling();
+  pollUntil = Date.now() + ms;
+  $('#pay-go-label').textContent = 'Waiting for confirmation…';
+  $('#pay-go').disabled = true;
+  const tick = async () => {
+    try {
+      const s = await api('status');
+      if (s.state === 'paid' || s.status === 'paid') return done();
+      if (s.state === 'failed') {
+        stopPolling();
+        hideNextBoxes();
+        lockForm(false);
+        summary.payable = true;
+        updateGoLabel();
+        setError(s.reason === 'amount_mismatch'
+          ? 'The amount received did not match. Our team has been notified and will contact you.'
+          : 'The payment was declined or not completed. You can try again or choose another method.');
+        return;
+      }
+    } catch { /* transient — keep polling */ }
+    if (Date.now() < pollUntil) pollTimer = setTimeout(tick, 4000);
+    else {
+      stopPolling();
+      banner('Still waiting for confirmation. You can leave this page — your order updates automatically and appears in your account once paid.', 'warn');
+    }
+  };
+  pollTimer = setTimeout(tick, 4000);
+}
+
+function stopPolling() { if (pollTimer) clearTimeout(pollTimer); pollTimer = null; }
+
+function done() {
+  stopPolling();
+  hideNextBoxes();
+  banner('Payment confirmed. Redirecting…', 'success');
+  setTimeout(() => {
+    location.href = kind === 'order' ? `./success?order_id=${encodeURIComponent(targetId)}` : './vendor?funding=success#boost';
+  }, 700);
+}
+
+/* --------------------------------------------------------------------------
+   Actions
+   -------------------------------------------------------------------------- */
+async function pay() {
+  if (busy || !summary?.payable) return;
+  setError('');
+  let payload;
+  try {
+    payload = provider === 'nowpayments'
+      ? { provider, pay_currency: $('#crypto-coin').value }
+      : {
+        provider, currency: $('#pay-currency').value, method: collectMethod(), name: summary.name,
+        save_card: method === 'card' && !savedCardId && Boolean($('#save-card')?.checked),
+      };
+  } catch (e) { setError(e.message); return; }
+
+  busy = true;
+  const btn = $('#pay-go');
+  setButtonLoading(btn, true, provider === 'nowpayments' ? 'Creating payment address…' : 'Processing securely…');
+  try {
+    const res = await api('start', payload);
+    clearCardFields();
+    handleNext(res.next, { amount: res.amount, currency: res.currency });
+  } catch (e) {
+    setError(e.message);
+  } finally {
+    busy = false;
+    setButtonLoading(btn, false);
+    if (!pollTimer) updateGoLabel();
+  }
+}
+
+async function authorize() {
+  const input = $('#auth-input');
+  const type = input.dataset.type;
+  const value = input.value.trim();
+  if (!value) { input.focus(); return; }
+  const btn = $('#auth-submit');
+  setButtonLoading(btn, true, 'Verifying…');
+  setError('');
+  try {
+    const res = await api('authorize', { type, [type]: value });
+    handleNext(res.next);
+  } catch (e) {
+    setError(e.message);
+  } finally {
+    setButtonLoading(btn, false);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Boot
+   -------------------------------------------------------------------------- */
+function showEmpty(title, copy) {
+  show($('#pay-grid'), false);
+  $('#pay-empty-title').textContent = title;
+  $('#pay-empty-copy').textContent = copy;
+  show($('#pay-empty'));
+  finishPageLoader();
+  renderIcons();
+}
+
+async function boot() {
+  await mountHeader();
+  mountFooter();
+  if (kind === 'funding') show($('#checkout-progress'), false);
+
+  const { user } = await getAccount();
+  if (!user) {
+    location.href = `./auth?mode=signin&next=${encodeURIComponent(`pay${location.search}`)}`;
+    return;
+  }
+  if (!targetId) return showEmpty('Nothing to pay', 'Open this page from checkout or from an order in your account.');
+
+  try {
+    summary = await api('summary');
+  } catch (e) {
+    return showEmpty('Payment not available', e.message);
+  }
+
+  if (summary.status === 'paid') return done();
+  if (!summary.payable) return showEmpty('This payment is closed', kind === 'order' ? 'This order was cancelled or refunded. Add the items to your cart to check out again.' : 'This top-up is no longer payable. Start a new one from your seller dashboard.');
+
+  renderSummary();
+  renderSavedCards();
+  show($('#pay-grid'));
+  selectProvider(provider);
+  selectMethod('card');
+  wireCardInputs();
+
+  document.querySelectorAll('.pay-provider').forEach((b) => b.addEventListener('click', () => selectProvider(b.dataset.provider)));
+  document.querySelectorAll('#fw-method-seg button').forEach((b) => b.addEventListener('click', () => selectMethod(b.dataset.method)));
+  $('#pay-currency').addEventListener('change', refreshQuote);
+  $('#crypto-coin').addEventListener('change', updateGoLabel);
+  $('#pay-go').addEventListener('click', pay);
+  $('#auth-submit').addEventListener('click', authorize);
+  $('#auth-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); authorize(); } });
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-copy]');
+    if (!b) return;
+    try { await navigator.clipboard.writeText(b.dataset.copy); toast('Copied'); } catch { toast('Copy failed — select and copy manually', 'error'); }
+  });
+
+  // Default to a currency that unlocks local methods for the buyer's country, if we know it.
+  await refreshQuote();
+
+  if (returnState === 'failed') banner('Your bank did not approve that payment. Try again or choose another method.', 'error');
+  else if (returnState === 'pending') { banner('We are still confirming your payment with the bank…', 'info'); startPolling(5 * 60_000); }
+
+  // Resume an in-flight payment (bank transfer, mobile money or crypto) instead of starting over.
+  if (summary.pending?.details && returnState !== 'failed') {
+    const d = summary.pending.details;
+    if (d.type === 'bank_transfer') handleNext({ bank: d });
+    else if (d.type === 'crypto') { selectProvider('nowpayments'); handleNext({ crypto: d }); }
+    else if (d.type === 'mobile_money') handleNext({ instruction: d.instruction });
+    if (['bank_transfer', 'crypto', 'mobile_money'].includes(d.type)) banner('Picking up where you left off — complete the payment below.', 'info');
+  }
+
+  renderIcons();
+  finishPageLoader();
+}
+
+window.addEventListener('beforeunload', stopPolling);
+boot();

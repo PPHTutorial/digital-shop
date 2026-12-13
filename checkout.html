@@ -3,9 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- managed:head:start (tools/harden-pages.mjs) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://esm.sh 'sha256-LGgC31/7Ke1d/HBhP8YXEzGDFDB9rNhuRP11TDAE5rc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://synnepvvxpluoydkmphb.supabase.co wss://synnepvvxpluoydkmphb.supabase.co https://synnepvvxpluoydkmphb.functions.supabase.co https://esm.sh https://open.er-api.com; frame-src 'self' blob: https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="preconnect" href="https://synnepvvxpluoydkmphb.supabase.co" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://esm.sh">
+  <!-- managed:head:end -->
   <title>Checkout | DigiStore</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="./js/vendor/lucide-0.468.0.min.js"></script>
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/png" sizes="16x16" href="/img/brand/favicon-16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/img/brand/favicon-32.png">
@@ -24,7 +33,8 @@
   <meta name="twitter:description" content="Premium digital ebooks, software, tools, templates, and courses with instant secure downloads.">
   <meta name="twitter:image" content="https://digistorify.com/img/brand/og-image.png">
   <script>try{var t=localStorage.getItem("digistore-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-  <link rel="stylesheet" href="./css/app.css?v=a593b43c">
+  <link rel="stylesheet" href="./css/app.css?v=2644aadd">
+  <link rel="stylesheet" href="./css/tailwind.css?v=d3468eaa">
 </head>
 <body class="selection:bg-[color:var(--accent)] selection:text-[color:var(--accent-ink)]" style="background:var(--bg);color:var(--text)">
   <div id="page-loader" class="page-loader">
@@ -48,7 +58,7 @@
 
     <div id="checkout-empty" class="checkout-empty hidden">
       <i data-lucide="shopping-cart" width="40" height="40" style="color:var(--text-muted);margin:0 auto 16px"></i>
-      <h1 class="text-xl font-black" style="color:var(--text)">Your cart is empty</h1>
+      <h1 class="text-xl font-bold" style="color:var(--text)">Your cart is empty</h1>
       <p id="checkout-empty-copy" class="mt-2 text-sm" style="color:var(--text-muted)">Add a digital product before checking out.</p>
       <a href="./store" class="button button-primary mt-6 inline-flex">Browse the catalog</a>
     </div>
@@ -68,7 +78,7 @@
           <label id="provider-card-flutterwave" class="payment-tab-btn active">
             <input type="radio" name="payment_provider" value="flutterwave" checked>
             <div>
-              <strong class="block text-xs" style="color:var(--text)">Cards & Bank / Mobile</strong>
+              <strong class="block text-xs" style="color:var(--text)">Card, Mobile Money & Bank</strong>
               <span class="block text-[11px]" style="color:var(--text-muted)">Flutterwave</span>
             </div>
           </label>
@@ -81,71 +91,12 @@
           </label>
         </div>
 
-        <div id="flutterwave-options-panel" class="rounded-xl p-4 space-y-3 mt-3" style="background:var(--surface-sunken);border:1px solid var(--border)">
-          <div>
-            <label class="label text-xs" for="flw-currency-select">Pay in your currency (Live converter)</label>
-            <select id="flw-currency-select" class="field !mt-1 !py-2 text-xs w-full">
-              <option value="USD">USD ($) — US Dollar (Base)</option>
-              <option value="NGN">NGN (₦) — Nigerian Naira</option>
-              <option value="GHS">GHS (GH₵) — Ghanaian Cedi</option>
-              <option value="KES">KES (KSh) — Kenyan Shilling</option>
-              <option value="ZAR">ZAR (R) — South African Rand</option>
-              <option value="UGX">UGX (USh) — Ugandan Shilling</option>
-              <option value="TZS">TZS (TSh) — Tanzanian Shilling</option>
-              <option value="RWF">RWF (RF) — Rwandan Franc</option>
-              <option value="XOF">XOF (CFA) — West African CFA</option>
-              <option value="XAF">XAF (FCFA) — Central African CFA</option>
-              <option value="EGP">EGP (E£) — Egyptian Pound</option>
-              <option value="MAD">MAD (DH) — Moroccan Dirham</option>
-              <option value="GBP">GBP (£) — British Pound</option>
-              <option value="EUR">EUR (€) — Euro</option>
-              <option value="CAD">CAD (CA$) — Canadian Dollar</option>
-              <option value="AUD">AUD (A$) — Australian Dollar</option>
-              <option value="AED">AED — UAE Dirham</option>
-              <option value="INR">INR (₹) — Indian Rupee</option>
-              <option value="BRL">BRL (R$) — Brazilian Real</option>
-              <option value="JPY">JPY (¥) — Japanese Yen</option>
-              <option value="CNY">CNY (¥) — Chinese Yuan</option>
-            </select>
-          </div>
-          <div>
-            <label class="label text-xs" for="flw-method-select">Payment channel</label>
-            <select id="flw-method-select" class="field !mt-1 !py-2 text-xs w-full">
-              <option value="all">All payment channels (Card, Bank, MoMo, USSD)</option>
-              <option value="card">Debit / Credit Card (Visa, Mastercard, Verve)</option>
-              <option value="mobilemoney">Mobile Money / M-Pesa</option>
-              <option value="banktransfer">Direct Bank Transfer</option>
-              <option value="ussd">USSD Bank Code</option>
-            </select>
-          </div>
+        <div id="flutterwave-options-panel" class="rounded-xl p-4 mt-3 text-xs" style="background:var(--surface-sunken);border:1px solid var(--border);color:var(--text-muted)">
+          <p class="inline-flex items-start gap-2"><i data-lucide="wallet-cards" width="14" height="14"></i><span>Pay on the next step without leaving DigiStore: <strong style="color:var(--text)">card</strong> (Visa, Mastercard, Verve), <strong style="color:var(--text)">mobile money</strong> (MTN, Telecel, AirtelTigo, M-Pesa…) or <strong style="color:var(--text)">bank transfer</strong> — in your local currency.</span></p>
         </div>
 
-        <div id="nowpayments-options-panel" class="hidden rounded-xl p-4 space-y-3 mt-3" style="background:var(--surface-sunken);border:1px solid var(--border)">
-          <div>
-            <label class="label text-xs" for="crypto-currency-select">Select cryptocurrency</label>
-            <select id="crypto-currency-select" class="field !mt-1 !py-2 text-xs w-full">
-              <option value="any">Choose on payment screen (300+ coins)</option>
-              <optgroup label="Popular">
-                <option value="usdttrc20">USDT — TRC20 (Low fees)</option>
-                <option value="usdtbsc">USDT — BEP20 (BNB Chain)</option>
-                <option value="usdterc20">USDT — ERC20 (Ethereum)</option>
-                <option value="btc">Bitcoin (BTC)</option>
-                <option value="eth">Ethereum (ETH)</option>
-                <option value="sol">Solana (SOL)</option>
-                <option value="ltc">Litecoin (LTC)</option>
-              </optgroup>
-              <optgroup label="Other Cryptocurrencies">
-                <option value="trx">TRON (TRX)</option>
-                <option value="bnbbsc">BNB (BEP20)</option>
-                <option value="doge">Dogecoin (DOGE)</option>
-                <option value="ton">Toncoin (TON)</option>
-                <option value="xrp">Ripple (XRP)</option>
-                <option value="ada">Cardano (ADA)</option>
-                <option value="xmr">Monero (XMR)</option>
-                <option value="usdc">USD Coin (USDC)</option>
-              </optgroup>
-            </select>
-          </div>
+        <div id="nowpayments-options-panel" class="hidden rounded-xl p-4 mt-3 text-xs" style="background:var(--surface-sunken);border:1px solid var(--border);color:var(--text-muted)">
+          <p class="inline-flex items-start gap-2"><i data-lucide="bitcoin" width="14" height="14"></i><span>Choose a coin on the next step. We show the exact amount and address right here — USDT, USDC, BTC, ETH, SOL and more.</span></p>
         </div>
 
         <p class="mt-5 text-[11px] inline-flex items-center gap-1" style="color:var(--text-muted)">
@@ -178,10 +129,10 @@
           </div>
           <div class="flex justify-between items-baseline pt-3" style="border-top:1px solid var(--border)">
             <div>
-              <span class="font-black text-lg" style="color:var(--text)">Total to Pay</span>
+              <span class="font-bold text-lg" style="color:var(--text)">Total to Pay</span>
               <span id="conversion-note" class="conversion-note hidden"></span>
             </div>
-            <strong id="total" class="text-2xl font-black" style="color:var(--text)">—</strong>
+            <strong id="total" class="text-2xl font-bold" style="color:var(--text)">—</strong>
           </div>
         </div>
 

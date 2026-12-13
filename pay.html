@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- managed:head:start (tools/harden-pages.mjs) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://esm.sh 'sha256-LGgC31/7Ke1d/HBhP8YXEzGDFDB9rNhuRP11TDAE5rc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://synnepvvxpluoydkmphb.supabase.co wss://synnepvvxpluoydkmphb.supabase.co https://synnepvvxpluoydkmphb.functions.supabase.co https://esm.sh https://open.er-api.com; frame-src 'self' blob: https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="preconnect" href="https://synnepvvxpluoydkmphb.supabase.co" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://esm.sh">
+  <!-- managed:head:end -->
+  <title>Secure Payment | DigiStore</title>
+  <meta name="description" content="Complete your DigiStore payment securely by card, mobile money, bank transfer or crypto.">
+  <script src="./js/vendor/lucide-0.468.0.min.js"></script>
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/brand/favicon-32.png">
+  <link rel="apple-touch-icon" href="/img/brand/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#072220">
+  <link rel="canonical" href="https://digistorify.com/pay">
+  <script>try{var t=localStorage.getItem("digistore-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <link rel="stylesheet" href="./css/app.css?v=2644aadd">
+  <link rel="stylesheet" href="./css/tailwind.css?v=d3468eaa">
+</head>
+<body style="background:var(--bg);color:var(--text)">
+  <div id="page-loader" class="page-loader">
+    <div class="loader-card"><div class="shimmer logo"></div><div class="shimmer hero"></div><div class="shimmer short"></div></div>
+  </div>
+
+  <header id="site-header" class="sticky top-0 z-40 backdrop-blur shadow-sm"></header>
+
+  <main class="pay-stage">
+    <div id="checkout-progress" class="checkout-progress">
+      <div class="checkout-step is-done"><span class="checkout-step__badge"><i data-lucide="check" width="14" height="14"></i></span><span>Cart Review</span></div>
+      <div class="pay-progress-line"></div>
+      <div class="checkout-step is-done"><span class="checkout-step__badge"><i data-lucide="check" width="14" height="14"></i></span><span>Billing Info</span></div>
+      <div class="pay-progress-line"></div>
+      <div class="checkout-step is-active"><span class="checkout-step__badge">3</span><span>Secure Payment</span></div>
+    </div>
+
+    <div id="pay-banner" class="pay-banner" role="status" hidden></div>
+
+    <section class="pay-hero">
+      <div>
+        <p class="pay-hero__eyebrow">Secure checkout</p>
+        <h1 id="pay-title" class="pay-hero__title">Complete your payment</h1>
+        <p id="pay-sub" class="pay-hero__sub">Loading payment details…</p>
+      </div>
+      <div class="pay-hero__badges">
+        <span class="pay-badge"><i data-lucide="shield-check" width="14" height="14"></i> Verified server-side</span>
+        <span id="pay-status-pill" class="pay-badge pay-badge--accent" hidden></span>
+      </div>
+    </section>
+
+    <div id="pay-grid" class="pay-grid" hidden>
+      <section class="pay-card" aria-labelledby="pay-method-heading">
+        <div class="pay-card__title"><span id="pay-method-heading"><span class="pay-step">1</span>Choose how to pay</span></div>
+
+        <div class="pay-providers" id="pay-providers" role="tablist" aria-label="Payment provider">
+          <button type="button" class="pay-provider" role="tab" data-provider="flutterwave" aria-selected="true">
+            <span class="pay-provider__icon"><i data-lucide="credit-card" width="20" height="20"></i></span>
+            <span class="pay-provider__meta"><b>Card, mobile money or bank</b><span>Visa · Mastercard · Verve · MoMo · M-Pesa · Transfer</span></span>
+          </button>
+          <button type="button" class="pay-provider" role="tab" data-provider="nowpayments" aria-selected="false">
+            <span class="pay-provider__icon"><i data-lucide="bitcoin" width="20" height="20"></i></span>
+            <span class="pay-provider__meta"><b>Cryptocurrency</b><span>USDT · USDC · BTC · ETH · SOL and more</span></span>
+          </button>
+        </div>
+
+        <!-- Flutterwave V4 (in-app) -->
+        <div id="fw-panel" class="pay-panel">
+          <div class="pay-panel__row">
+            <div class="form-field">
+              <label for="pay-currency">Pay in</label>
+              <select id="pay-currency"></select>
+            </div>
+            <div class="pay-quote" id="pay-quote" aria-live="polite"></div>
+          </div>
+
+          <div class="pay-seg" id="fw-method-seg" role="group" aria-label="Payment method">
+            <button type="button" data-method="card" aria-pressed="true"><i data-lucide="credit-card" width="15" height="15"></i>Card</button>
+            <button type="button" data-method="mobile_money" aria-pressed="false"><i data-lucide="smartphone" width="15" height="15"></i>Mobile money</button>
+            <button type="button" data-method="bank_transfer" aria-pressed="false"><i data-lucide="landmark" width="15" height="15"></i>Bank transfer</button>
+          </div>
+
+          <div id="fw-card-fields" class="pay-fields">
+            <div id="saved-cards" class="pay-saved pay-field--full" role="radiogroup" aria-label="Saved cards" hidden></div>
+            <div class="form-field pay-field--full" data-new-card>
+              <label for="card-number">Card number</label>
+              <div class="pay-input-wrap">
+                <input id="card-number" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="23" class="pay-mono">
+                <span class="pay-brand" id="card-brand">CARD</span>
+              </div>
+            </div>
+            <div class="form-field" data-new-card>
+              <label for="card-expiry">Expiry</label>
+              <input id="card-expiry" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" maxlength="7" class="pay-mono">
+            </div>
+            <div class="form-field" data-new-card>
+              <label for="card-cvv">Security code</label>
+              <div class="pay-input-wrap">
+                <input id="card-cvv" type="password" inputmode="numeric" autocomplete="cc-csc" placeholder="•••" maxlength="4" class="pay-mono">
+                <span class="pay-input-icon"><i data-lucide="lock" width="13" height="13"></i></span>
+              </div>
+            </div>
+            <label class="pay-save pay-field--full" data-new-card><input type="checkbox" id="save-card"> Save this card for faster checkout next time</label>
+            <p class="pay-note pay-field--full"><i data-lucide="shield" width="12" height="12"></i> Card details are encrypted with AES-256-GCM before they reach Flutterwave and are never stored by DigiStore. Saved cards are kept by Flutterwave as a token; you can remove them from your account.</p>
+          </div>
+
+          <div id="fw-momo-fields" class="pay-fields" hidden>
+            <div class="form-field">
+              <label for="momo-network">Network</label>
+              <select id="momo-network"></select>
+            </div>
+            <div class="form-field">
+              <label for="momo-phone">Mobile money number</label>
+              <div class="pay-input-wrap pay-input-wrap--prefix">
+                <span class="pay-prefix" id="momo-prefix">+233</span>
+                <input id="momo-phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="24 123 4567">
+              </div>
+            </div>
+            <p class="pay-note pay-field--full"><i data-lucide="bell-ring" width="12" height="12"></i> You'll get a prompt on your phone to approve the payment.</p>
+          </div>
+
+          <p id="fw-bank-hint" class="pay-note" hidden><i data-lucide="info" width="12" height="12"></i> You'll receive a one-time account number to transfer the exact amount into. It confirms automatically.</p>
+          <p id="fw-unavailable" class="pay-warn" hidden></p>
+        </div>
+
+        <!-- NOWPayments (in-app) -->
+        <div id="np-panel" class="pay-panel" hidden>
+          <div class="form-field">
+            <label for="crypto-coin">Cryptocurrency</label>
+            <select id="crypto-coin"></select>
+          </div>
+          <p class="pay-note"><i data-lucide="info" width="12" height="12"></i> We'll show a payment address and the exact amount. Your order completes automatically after network confirmation.</p>
+        </div>
+
+        <!-- Next-step boxes (rendered after a charge starts) -->
+        <div id="auth-box" class="pay-next" hidden>
+          <b id="auth-title">Authorize payment</b>
+          <p id="auth-note" class="pay-note"></p>
+          <div class="pay-inline">
+            <input id="auth-input" class="field !mt-0 pay-mono" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter code" maxlength="10">
+            <button type="button" id="auth-submit" class="button button-primary">Verify &amp; pay</button>
+          </div>
+        </div>
+
+        <div id="instruction-box" class="pay-next" hidden>
+          <div class="pay-spinner" aria-hidden="true"></div>
+          <div><b>Waiting for approval</b><p id="instruction-text" class="pay-note"></p></div>
+        </div>
+
+        <div id="bank-box" class="pay-next" hidden>
+          <b>Transfer the exact amount</b>
+          <div class="pay-kv" id="bank-grid"></div>
+          <p class="pay-note" id="bank-note"></p>
+        </div>
+
+        <div id="crypto-box" class="pay-next" hidden>
+          <b>Send exactly this amount</b>
+          <div class="pay-kv" id="crypto-grid"></div>
+          <p class="pay-note">Send from a wallet or exchange on the network shown. Sending a different coin or network may lose funds.</p>
+        </div>
+
+        <p id="pay-error" class="pay-error" role="alert" hidden></p>
+
+        <div class="pay-footer">
+          <span class="pay-secure"><i data-lucide="lock" width="13" height="13"></i> Payments are confirmed with the gateway before delivery</span>
+          <button type="button" id="pay-go" class="button button-primary pay-go" disabled><span id="pay-go-label">Pay</span></button>
+        </div>
+      </section>
+
+      <aside class="pay-card pay-card--sticky" aria-labelledby="pay-summary-heading">
+        <div class="pay-card__title"><span id="pay-summary-heading">Order summary</span><span id="pay-ref" class="pay-ref"></span></div>
+        <div id="pay-items" class="checkout-summary-items"></div>
+        <div class="pay-total">
+          <span>Total</span>
+          <strong id="pay-total">—</strong>
+        </div>
+        <p id="pay-total-note" class="pay-note" hidden></p>
+        <ul class="pay-assure">
+          <li><i data-lucide="zap" width="14" height="14"></i> Instant delivery to your account</li>
+          <li><i data-lucide="rotate-ccw" width="14" height="14"></i> <a href="./legal?doc=refunds">Buyer protection &amp; refunds</a></li>
+          <li><i data-lucide="life-buoy" width="14" height="14"></i> <a href="./support">Help with a payment</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <div id="pay-empty" class="checkout-empty" hidden>
+      <i data-lucide="receipt" width="40" height="40" style="color:var(--text-muted);margin:0 auto 16px"></i>
+      <h2 class="text-xl font-bold" id="pay-empty-title">Nothing to pay</h2>
+      <p class="mt-2 text-sm" id="pay-empty-copy" style="color:var(--text-muted)"></p>
+      <a href="./account" class="button button-primary mt-6 inline-flex">Go to my account</a>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script type="module" src="./js/pay.js"></script>
+</body>
+</html>

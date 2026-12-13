@@ -81,12 +81,11 @@ export function openAdTopupModal({ onClose } = {}) {
     const provider = form.querySelector('input[name="provider"]:checked')?.value || 'flutterwave';
 
     setButtonBusy(button, true, 'Opening payment…');
-    feedback.textContent = 'Preparing a secure payment page…';
+    feedback.textContent = 'Preparing your secure in-app payment…';
     feedback.className = 'status-line mt-3 text-xs';
 
-    const siteUrl = /localhost|127\.0\.0\.1/.test(window.location.origin)
-      ? window.location.origin
-      : 'https://digistorify.com';
+    // The server only honours allow-listed origins (PUBLIC_SITE_URL / ALLOWED_ORIGINS).
+    const siteUrl = window.location.origin;
 
     const { data, error } = await supabase.functions.invoke('create-ad-funding-payment', {
       body: { amount, provider, site_url: siteUrl },

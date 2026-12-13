@@ -133,7 +133,7 @@ function showState(type, data = {}) {
     if (area) {
       area.innerHTML = `
         <div class="flex flex-wrap justify-center gap-3 mt-6">
-          <a href="./checkout" class="button button-primary !min-h-10 !px-6 text-sm inline-flex items-center gap-2">
+          <a href="${orderId ? `./pay?order=${encodeURIComponent(orderId)}` : './checkout'}" class="button button-primary !min-h-10 !px-6 text-sm inline-flex items-center gap-2">
             <i data-lucide="refresh-cw" width="16" height="16"></i><span>Try Again</span>
           </a>
           <a href="./support" class="button !min-h-10 !px-6 text-sm inline-flex items-center gap-2">
@@ -167,12 +167,16 @@ function showState(type, data = {}) {
     if (title) title.textContent = "Order Confirmed!";
     if (copy) copy.textContent = "Thank you for your purchase! Your digital product is ready for instant download.";
     if (area) {
-      const directUrl = data.url.includes('download=') ? data.url : (data.url.includes('?') ? `${data.url}&download=` : `${data.url}?download=`);
+      const withDl = (u) => (u.includes('download=') ? u : (u.includes('?') ? `${u}&download=` : `${u}?download=`));
+      // Every file in the order (multi-item carts used to deliver only the first).
+      const files = Array.isArray(data.files) && data.files.length ? data.files : [{ title: 'Your Product', url: data.url }];
+      const buttons = files.map((f) => `
+          <a href="${escapeHtml(withDl(f.url))}" download rel="noopener" class="button button-primary !min-h-11 !px-8 text-sm inline-flex items-center gap-2">
+            <i data-lucide="download" width="18" height="18"></i><span>Download ${escapeHtml(files.length > 1 ? f.title : 'Your Product')}</span>
+          </a>`).join('');
       area.innerHTML = `
         <div class="mt-6 space-y-4">
-          <a href="${directUrl}" download class="button button-primary !min-h-11 !px-8 text-sm inline-flex items-center gap-2">
-            <i data-lucide="download" width="18" height="18"></i><span>Download Your Product</span>
-          </a>
+          <div class="flex flex-col items-center gap-2">${buttons}</div>
           <div>
             <a href="./account" class="inline-flex items-center gap-1 text-xs font-bold" style="color:var(--text-muted)">
               <i data-lucide="archive" width="13" height="13"></i><span>View in My Account Downloads</span>
@@ -200,7 +204,7 @@ async function tryFetchDownload(t = token, oId = orderId) {
     });
     if (!error && data?.url) {
       if (pollTimer) clearInterval(pollTimer);
-      showState('paid', { url: data.url });
+      showState('paid', { url: data.url, files: data.files });
       return true;
     }
   } catch {}

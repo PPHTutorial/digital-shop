@@ -77,19 +77,21 @@ async function fetchRows({ url, key }, query) {
   return res.json();
 }
 
-function urlEntry({ loc, lastmod, changefreq, priority }) {
+function urlEntry({ loc, lastmod, changefreq, priority, image, imageTitle }) {
   const parts = [`<loc>${xmlEscape(loc)}</loc>`];
   if (lastmod) parts.push(`<lastmod>${lastmod}</lastmod>`);
   if (changefreq) parts.push(`<changefreq>${changefreq}</changefreq>`);
   if (priority) parts.push(`<priority>${priority}</priority>`);
+  // Image sitemap extension: lets Google Images / Discover pick up covers.
+  if (image && /^https?:\/\//.test(image)) parts.push(`<image:image><image:loc>${xmlEscape(image)}</image:loc>${imageTitle ? `<image:title>${xmlEscape(imageTitle)}</image:title>` : ""}</image:image>`);
   return `  <url>${parts.join('')}</url>`;
 }
 
 async function build() {
   const creds = await resolveCredentials();
   const [products, posts] = await Promise.all([
-    fetchRows(creds, 'products?select=slug,id,updated_at&is_published=eq.true'),
-    fetchRows(creds, 'blog_posts?select=slug,updated_at&status=eq.published'),
+    fetchRows(creds, 'products?select=slug,id,title,cover_url,updated_at&is_published=eq.true'),
+    fetchRows(creds, 'blog_posts?select=slug,title,cover_url,updated_at&status=eq.published'),
   ]);
 
   const entries = [
@@ -109,17 +111,21 @@ async function build() {
       lastmod: row.updated_at ? new Date(row.updated_at).toISOString() : undefined,
       changefreq: 'weekly',
       priority: '0.9',
+      image: row.cover_url,
+      imageTitle: row.title,
     })),
     ...posts.map((row) => ({
       loc: `${SITE}/blog/${encodeURIComponent(row.slug)}`,
       lastmod: row.updated_at ? new Date(row.updated_at).toISOString() : undefined,
       changefreq: 'weekly',
       priority: '0.7',
+      image: row.cover_url,
+      imageTitle: row.title,
     })),
   ];
 
   return `<?xml version="1.0" encoding="UTF-8"?>\n`
-    + `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`
+    + `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n`
     + `${entries.map(urlEntry).join('\n')}\n`
     + `</urlset>\n`;
 }

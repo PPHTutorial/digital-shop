@@ -1,65 +1,36 @@
 /**
- * Scheduled vendor payouts.
+ * Scheduled vendor payouts (Flutterwave V4).
  *
  * Step 1 (always): run_scheduled_payouts() creates the payout rows whose
  * cadence is due (weekly on Fridays, monthly on the first business day),
  * bundling each vendor's available balance.
  *
  * Step 2 (only when site_settings.payout_auto_dispatch is true): for each
- * `requested` payout, claim it (claim_payout_for_transfer is the idempotency
- * gate — locks the payout, refuses if a transfer already exists), check the
- * Flutterwave float and the per-run cap, POST /v3/transfers with the payout's
- * idempotency_key as the transfer `reference`, and record the result. The
- * payout is NOT marked paid here — that waits for the signature-verified
- * transfer webhook.
+ * `requested` payout whose account has an automatable rail (local bank or
+ * mobile money), check the per-run cap and the wallet float, claim it
+ * (claim_payout_for_transfer is the idempotency gate — locks the payout,
+ * refuses if a transfer already exists), POST /direct-transfers with the
+ * payout's idempotency_key as both `reference` and X-Idempotency-Key, and
+ * record the result. The payout is NOT marked paid here — that waits for the
+ * signature-checked, re-verified transfer webhook.
+ *
+ * PayPal, crypto and international wires are never claimed: they stay
+ * `requested` for an admin to pay by hand.
  *
  * Auth: cron secret in `x-cron-secret`, or a signed-in admin.
- * Schedule: every business day (e.g. 07:00). Weekly/monthly cadence is decided
- * per-vendor inside run_scheduled_payouts(); a daily tick is fine.
+ * Schedule: every business day (e.g. 07:00).
  */
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-import { corsHeaders, json } from '../_shared/cors.ts';
-
-const FLW_BASE = 'https://api.flutterwave.com/v3';
-
-type Claim = {
-  claimed: boolean;
-  reason?: string;
-  transfer_id?: string;
-  idempotency_key?: string;
-  amount?: number;
-  currency?: string;
-  account?: Record<string, string | null>;
-};
-
-function transferPayload(claim: Claim) {
-  const a = claim.account || {};
-  const base: Record<string, unknown> = {
-    amount: Number(claim.amount),
-    currency: claim.currency || 'USD',
-    debit_currency: claim.currency || 'USD',
-    reference: claim.idempotency_key,
-    narration: 'DigiStore vendor payout',
-  };
-  if (a.method === 'mobile_money') {
-    return { ...base, account_bank: a.momo_provider || 'MPS', account_number: a.momo_number, beneficiary_name: a.account_name };
-  }
-  return {
-    ...base,
-    account_bank: a.bank_code,
-    account_number: a.account_number,
-    beneficiary_name: a.account_name,
-    ...(a.swift_code ? { meta: { swift_code: a.swift_code } } : {}),
-  };
-}
+import { corsHeaders, json, safeEqual } from '../_shared/cors.ts';
+import { flutterwaveConfigured, fwSignIn } from '../_shared/flutterwave.ts';
+import { dispatchTransfer, planTransfer, walletBalances, type PayoutAccount } from '../_shared/fw-transfers.ts';
 
 Deno.serve(async (request) => {
   if (request.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
   const token = request.headers.get('Authorization')?.replace(/^Bearer\s+/i, '');
-  const cronSecret = Deno.env.get('CRON_SECRET');
-  const presentedSecret = request.headers.get('x-cron-secret') ?? '';
-  const cronAuthorized = Boolean(cronSecret) && presentedSecret === cronSecret;
+  const cronSecret = Deno.env.get('CRON_SECRET') || '';
+  const cronAuthorized = Boolean(cronSecret) && safeEqual(request.headers.get('x-cron-secret') ?? '', cronSecret);
 
   if (!cronAuthorized) {
     if (!token) return json({ error: 'Unauthorized' }, { status: 401 });
@@ -85,75 +56,64 @@ Deno.serve(async (request) => {
     return json({ scheduled, auto_dispatch: false, transfers: [] });
   }
 
-  const flwKey = (Deno.env.get('FLW_SECRET_KEY') || '').trim();
-  if (!flwKey) return json({ error: 'FLW_SECRET_KEY is not set.', scheduled }, { status: 500 });
-
-  const runCap = Number(settings.payout_run_cap ?? 0);
-
-  const balByCcy: Record<string, number> = {};
-  const balRes = await fetch(`${FLW_BASE}/balances`, { headers: { Authorization: `Bearer ${flwKey}` } });
-  const balOk = balRes.ok;
-  if (balOk) {
-    const balBody = await balRes.json();
-    for (const b of (Array.isArray(balBody?.data) ? balBody.data : [])) {
-      balByCcy[String(b.currency).toUpperCase()] = Number(b.available_balance ?? 0);
-    }
+  // Pre-flight: never claim a payout we can't send (a claim moves it to processing).
+  if (!flutterwaveConfigured()) {
+    return json({ error: 'FLUTTERWAVE_V4_CLIENT_ID / _SECRET are not set.', scheduled }, { status: 500 });
+  }
+  try { await fwSignIn(); } catch (e) {
+    return json({ error: `Flutterwave sign-in failed: ${(e as Error).message}`, scheduled }, { status: 502 });
   }
 
+  const runCap = Number(settings.payout_run_cap ?? 0);
+  const balances = await walletBalances();
+
   const { data: pending } = await db.from('payouts')
-    .select('id, amount, currency').eq('status', 'requested').order('requested_at', { ascending: true });
+    .select('id, amount, currency, payout_account_id').eq('status', 'requested').order('requested_at', { ascending: true });
+
+  const accountIds = [...new Set((pending ?? []).map((p) => p.payout_account_id).filter(Boolean))];
+  const { data: accounts } = accountIds.length
+    ? await db.from('payout_accounts').select('id, method, country, currency, bank_code, account_number, account_name, branch_code, momo_provider, momo_number').in('id', accountIds)
+    : { data: [] };
+  const accountById = new Map((accounts ?? []).map((a) => [a.id, a as PayoutAccount]));
 
   const spent: Record<string, number> = {};
   const results: unknown[] = [];
 
   for (const p of pending ?? []) {
     const ccy = String(p.currency || 'USD').toUpperCase();
-    spent[ccy] = spent[ccy] ?? 0;
     const amt = Number(p.amount);
+    spent[ccy] = spent[ccy] ?? 0;
 
-    if (runCap > 0 && spent[ccy] + amt > runCap) {
-      results.push({ payout_id: p.id, skipped: 'run_cap' });
-      continue;
-    }
-    if (balOk && balByCcy[ccy] !== undefined && spent[ccy] + amt > balByCcy[ccy]) {
+    // Cheap, side-effect-free checks first.
+    const preview = planTransfer(accountById.get(p.payout_account_id) || {}, amt, ccy, 'preview');
+    if ('manual' in preview) { results.push({ payout_id: p.id, skipped: `manual: ${preview.manual}` }); continue; }
+    if (runCap > 0 && spent[ccy] + amt > runCap) { results.push({ payout_id: p.id, skipped: 'run_cap' }); continue; }
+    if (balances && balances[ccy] !== undefined && spent[ccy] + amt > balances[ccy]) {
       results.push({ payout_id: p.id, skipped: 'insufficient_float' });
       continue;
     }
 
     const { data: claim } = await db.rpc('claim_payout_for_transfer', { p_payout_id: p.id });
-    if (!claim?.claimed) {
-      results.push({ payout_id: p.id, skipped: claim?.reason ?? 'not_claimed' });
-      continue;
-    }
+    if (!claim?.claimed) { results.push({ payout_id: p.id, skipped: claim?.reason ?? 'not_claimed' }); continue; }
 
-    let flwJson: Record<string, unknown> = {};
-    try {
-      const tRes = await fetch(`${FLW_BASE}/transfers`, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${flwKey}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify(transferPayload(claim as Claim)),
-      });
-      flwJson = await tRes.json();
-    } catch (e) {
-      flwJson = { status: 'error', message: String((e as Error)?.message || e) };
-    }
-
-    const tdata = (flwJson?.data ?? {}) as Record<string, unknown>;
-    const flwId = tdata.id != null ? String(tdata.id) : '';
-    const flwStatus = String(tdata.status ?? flwJson?.status ?? 'PENDING');
+    // Build from the claimed (locked, verified) account — not the preview read.
+    const plan = planTransfer(claim.account || {}, Number(claim.amount), claim.currency || ccy, claim.idempotency_key);
+    const sent = 'manual' in plan
+      ? { id: '', status: 'FAILED', raw: { message: `Payout details need attention: ${plan.manual}` } }
+      : await dispatchTransfer(plan.body, claim.idempotency_key);
 
     await db.rpc('record_transfer_result', {
       p_transfer_id: claim.transfer_id,
-      p_flw_transfer_id: flwId,
-      p_flw_status: flwStatus,
-      p_raw: { ...flwJson, reference: claim.idempotency_key },
+      p_flw_transfer_id: sent.id,
+      p_flw_status: sent.status,
+      p_raw: { ...sent.raw, reference: claim.idempotency_key, api: 'v4' },
     });
 
-    spent[ccy] += amt;
-    results.push({ payout_id: p.id, transfer_id: claim.transfer_id, flw_transfer_id: flwId, flw_status: flwStatus });
+    if (sent.status !== 'FAILED') spent[ccy] += amt;
+    results.push({ payout_id: p.id, transfer_id: claim.transfer_id, flw_transfer_id: sent.id, flw_status: sent.status });
   }
 
   await db.rpc('flag_stale_transfers', { p_hours: 12 });
 
-  return json({ scheduled, auto_dispatch: true, float_checked: balOk, transfers: results });
+  return json({ scheduled, auto_dispatch: true, float_checked: Boolean(balances), transfers: results });
 });

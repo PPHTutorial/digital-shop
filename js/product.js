@@ -260,7 +260,7 @@ function renderReviews() {
     const pct = count ? Math.round((n / count) * 100) : 0;
     return `
       <div class="pd-bar-row">
-        <span class="pd-bar-label">${star}★</span>
+        <span class="pd-bar-label" aria-label="${star} star">${star} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
         <span class="pd-bar-track"><span class="pd-bar-fill" style="width:${pct}%"></span></span>
         <span class="pd-bar-pct">${pct}%</span>
       </div>`;
@@ -378,6 +378,21 @@ async function openReviewModal() {
   });
 }
 
+/**
+ * Counts one product-page view per product per browser session (feeds
+ * products.view_count and the seller Analytics tab). Fire-and-forget: a
+ * failure here must never affect the page. Prerender/bot traffic is skipped.
+ */
+function recordView(productId) {
+  if (!productId || navigator.webdriver || /bot|crawl|spider|preview/i.test(navigator.userAgent)) return;
+  const key = `ds:viewed:${productId}`;
+  try {
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, '1');
+  } catch { /* storage blocked: still count, just without the dedupe */ }
+  supabase.rpc('record_product_view', { p_product_id: productId }).then(() => {}, () => {});
+}
+
 async function init() {
   mountHeader();
   mountFooter();
@@ -417,6 +432,7 @@ async function init() {
   }
 
   document.querySelector('#pd-content').classList.remove('hidden');
+  recordView(product.id);
 
   renderGallery();
   renderInfo();
