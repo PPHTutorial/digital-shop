@@ -11,3 +11,6 @@ tests/.artifacts/
 # Local Claude Code state
 .claude/
 deno.lock
+
+# Product factory output (paid PDFs and drafts; never publish via the repo)
+.factory/
