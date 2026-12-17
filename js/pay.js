@@ -36,17 +36,32 @@ const COIN_LABELS = {
   usdc: 'USDC', btc: 'Bitcoin (BTC)', eth: 'Ethereum (ETH)', sol: 'Solana (SOL)', ltc: 'Litecoin (LTC)', trx: 'TRON (TRX)',
   bnbbsc: 'BNB (BEP20)', doge: 'Dogecoin (DOGE)', ton: 'Toncoin (TON)', xrp: 'XRP',
 };
-/** Currencies in which Flutterwave offers mobile money and/or bank transfer (mirrors FW_MOMO + FW_BANK_CURRENCIES). */
-const LOCAL_METHOD_CURRENCIES = ['GHS', 'NGN', 'KES', 'UGX', 'RWF', 'TZS', 'ZMW', 'XOF', 'XAF'];
+/** Currencies in which Flutterwave offers mobile money and/or bank transfer (mirrors FW_MOMO_COUNTRIES + FW_BANK_CURRENCIES). */
+const LOCAL_METHOD_CURRENCIES = ['GHS', 'NGN', 'KES', 'UGX', 'RWF', 'TZS', 'ZMW', 'MWK', 'XOF', 'XAF'];
 /**
  * Device timezone → country, used only when the buyer has no country on file.
- * Shared zones (Africa/Abidjan covers several countries) are left out on purpose.
+ * Shared zones (Africa/Abidjan is also Ghana's zone on some systems) are left out on purpose.
  */
 const TZ_COUNTRY = {
   'Africa/Accra': 'GH', 'Africa/Lagos': 'NG', 'Africa/Nairobi': 'KE', 'Africa/Kampala': 'UG', 'Africa/Kigali': 'RW',
-  'Africa/Dar_es_Salaam': 'TZ', 'Africa/Lusaka': 'ZM', 'Africa/Douala': 'CM', 'Africa/Dakar': 'SN',
+  'Africa/Dar_es_Salaam': 'TZ', 'Africa/Lusaka': 'ZM', 'Africa/Blantyre': 'MW', 'Africa/Douala': 'CM',
+  'Africa/Dakar': 'SN', 'Africa/Ouagadougou': 'BF',
 };
 let localCurrency = null; // the buyer's own currency when it unlocks mobile money / bank transfer
+let buyerCountry = null; // ISO code, preselects the mobile money country
+/** "GHS:bank_transfer" style keys the gateway refused during this visit; offered again on reload. */
+const refusedHere = new Set();
+
+const COUNTRY_NAMES = { GH: 'Ghana', KE: 'Kenya', UG: 'Uganda', RW: 'Rwanda', TZ: 'Tanzania', ZM: 'Zambia', MW: 'Malawi', CI: "Côte d'Ivoire", SN: 'Senegal', BF: 'Burkina Faso', CM: 'Cameroon' };
+/** Network names as buyers know them; the same API value means different brands in different countries. */
+const MOMO_BRANDS = {
+  GH: { MTN: 'MTN MoMo', VODAFONE: 'Telecel Cash', AIRTEL: 'AirtelTigo Money' },
+  TZ: { VODAFONE: 'Vodacom M-Pesa', TIGO: 'Tigo Pesa (Mixx by Yas)' },
+  SN: { FREEMONEY: 'Free Money', EMONEY: 'E-Money (Expresso)' },
+  BF: { ORANGEMONEY: 'Orange Money', MOBICASH: 'Moov Africa (Mobicash)' },
+};
+const momoLabel = (country, n) => MOMO_BRANDS[country]?.[n] || MOMO_LABELS[n] || n;
+const MOMO_PLACEHOLDER = { GH: '24 123 4567', KE: '712 345 678', UG: '772 123 456', RW: '788 123 456', TZ: '754 123 456', ZM: '97 123 4567', MW: '99 123 4567', CI: '07 01 23 45 67', SN: '77 123 45 67', BF: '70 12 34 56', CM: '6 71 23 45 67' };
 
 /** Sets "Pay in" from code; the styled dropdown only follows clicks, so it is told to re-read. */
 function setPayCurrency(cur) {
@@ -151,7 +166,9 @@ function selectMethod(m) {
 
 function applyMethodAvailability() {
   const m = quote?.methods || { card: true };
-  const avail = { card: Boolean(m.card), mobile_money: Boolean(m.mobile_money), bank_transfer: Boolean(m.bank_transfer) };
+  const cur = quote?.currency || '';
+  const ok = (k) => Boolean(m[k]) && !refusedHere.has(`${cur}:${k}`);
+  const avail = { card: ok('card'), mobile_money: ok('mobile_money'), bank_transfer: ok('bank_transfer') };
   document.querySelectorAll('#fw-method-seg button').forEach((b) => { b.disabled = !avail[b.dataset.method]; });
   if (!avail[method]) {
     const first = Object.keys(avail).find((k) => avail[k]);
@@ -172,10 +189,34 @@ function applyMethodAvailability() {
   warn.textContent = none ? `No payment methods support ${quote?.currency}. Choose another currency.` : '';
   show(warn, none);
 
-  if (m.mobile_money) {
-    $('#momo-network').innerHTML = m.mobile_money.networks.map((n) => `<option value="${n}">${escapeHtml(MOMO_LABELS[n] || n)}</option>`).join('');
-    $('#momo-prefix').textContent = `+${m.mobile_money.country}`;
-  }
+  if (m.mobile_money) renderMomoCountries(m.mobile_money);
+}
+
+/**
+ * Mobile money is per country: XOF alone covers Côte d'Ivoire, Senegal and
+ * Burkina Faso, each with its own dial code and networks. The country picker
+ * only appears when the currency spans more than one.
+ */
+function renderMomoCountries(mm) {
+  const countries = mm.countries?.length ? mm.countries : [{ code: '', dial: mm.country, networks: mm.networks }];
+  const sel = $('#momo-country');
+  const keep = sel.value;
+  sel.innerHTML = countries.map((c) => `<option value="${c.code}">${escapeHtml(COUNTRY_NAMES[c.code] || c.code)} (+${c.dial})</option>`).join('');
+  const pick = [keep, buyerCountry].find((code) => code && countries.some((c) => c.code === code));
+  sel.value = pick || countries[0].code;
+  refreshSelect(sel);
+  show($('#momo-country-field'), countries.length > 1);
+  sel.onchange = () => renderMomoNetworks(countries);
+  renderMomoNetworks(countries);
+}
+
+function renderMomoNetworks(countries) {
+  const c = countries.find((x) => x.code === $('#momo-country').value) || countries[0];
+  const net = $('#momo-network');
+  net.innerHTML = c.networks.map((n) => `<option value="${n}">${escapeHtml(momoLabel(c.code, n))}</option>`).join('');
+  refreshSelect(net);
+  $('#momo-prefix').textContent = `+${c.dial}`;
+  $('#momo-phone').placeholder = MOMO_PLACEHOLDER[c.code] || '';
 }
 
 async function refreshQuote() {
@@ -320,7 +361,7 @@ function collectMethod() {
   if (method === 'mobile_money') {
     const phone = $('#momo-phone').value.replace(/\D/g, '');
     if (phone.length < 7) throw new Error('Enter your mobile money number.');
-    return { type: 'mobile_money', network: $('#momo-network').value, phone };
+    return { type: 'mobile_money', country: $('#momo-country').value || undefined, network: $('#momo-network').value, phone };
   }
   return { type: 'bank_transfer' };
 }
@@ -466,7 +507,16 @@ async function pay() {
     clearCardFields();
     handleNext(res.next, { amount: res.amount, currency: res.currency });
   } catch (e) {
-    setError(e.message);
+    // The gateway's own "Payment method is temporarily unavailable": stop
+    // offering that method in this currency for this visit, and say what still works.
+    if (provider === 'flutterwave' && /temporarily unavailable|not (enabled|available) for (this|your) (account|merchant)/i.test(e.message)) {
+      const label = { card: 'Card', mobile_money: 'Mobile money', bank_transfer: 'Bank transfer' }[method];
+      refusedHere.add(`${payload.currency}:${method}`);
+      applyMethodAvailability();
+      setError(`${label} payments in ${payload.currency} aren't available right now. Please choose another method above, or pay with crypto.`);
+    } else {
+      setError(e.message);
+    }
   } finally {
     busy = false;
     // While polling, the button keeps its spinner and "Waiting for confirmation…".
@@ -518,6 +568,7 @@ async function buyerLocalCurrency(profile) {
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { /* no Intl */ }
     country = countryFrom(TZ_COUNTRY[tz]);
   }
+  buyerCountry = country?.code || null;
   const cur = country?.currency;
   return cur && LOCAL_METHOD_CURRENCIES.includes(cur) && summary.currencies.includes(cur) ? cur : null;
 }

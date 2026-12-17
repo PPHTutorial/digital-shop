@@ -23,7 +23,7 @@ import { browserApi, corsHeaders, json } from '../_shared/cors.ts';
 import { functionsBase } from '../_shared/site.ts';
 import {
   authorizeCharge, chargeSavedMethod, createCardMethod, createCustomer, flutterwaveConfigured, methodsFor, PaymentError, startCharge, verifyCharge,
-  FW_CARD_CURRENCIES, FW_MOMO, FW_BANK_CURRENCIES, type MethodInput, type NextStep,
+  FW_CARD_CURRENCIES, FW_MOMO_CURRENCIES, FW_BANK_CURRENCIES, type MethodInput, type NextStep,
 } from '../_shared/flutterwave.ts';
 import { COINS, createCryptoPayment, nowpaymentsConfigured, verifyCryptoPayment } from '../_shared/nowpayments.ts';
 import {
@@ -32,7 +32,7 @@ import {
 } from '../_shared/payments.ts';
 
 const MAX_ATTEMPTS = 10;
-const PAY_CURRENCIES = Array.from(new Set([...FW_CARD_CURRENCIES, ...Object.keys(FW_MOMO), ...FW_BANK_CURRENCIES]));
+const PAY_CURRENCIES = Array.from(new Set([...FW_CARD_CURRENCIES, ...FW_MOMO_CURRENCIES, ...FW_BANK_CURRENCIES]));
 
 function publicSummary(t: Target) {
   const r = t.row;
@@ -150,7 +150,7 @@ Deno.serve(browserApi(async (request) => {
       const currency = String(body.currency || t.currency).toUpperCase();
       const method = (body.method || {}) as MethodInput;
       if (!['card', 'mobile_money', 'bank_transfer', 'saved_card'].includes(method.type)) throw new PaymentError('Choose how you want to pay.');
-      if (method.type === 'saved_card' && !FW_CARD_CURRENCIES.includes(currency)) throw new PaymentError(`Cards can't be charged in ${currency}.`);
+      if ((method.type === 'saved_card' || method.type === 'card') && !methodsFor(currency).card) throw new PaymentError(`Cards can't be charged in ${currency}. Choose another currency.`);
       const { amount } = await convert(t.amount, t.currency, currency);
       const redirectUrl = `${functionsBase()}/flutterwave-callback?ref=${encodeURIComponent(reference)}`;
       const meta = { kind, target: t.id };

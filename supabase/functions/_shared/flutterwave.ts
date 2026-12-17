@@ -140,16 +140,27 @@ export async function encryptField(value: string, n: string): Promise<string> {
 
 /* --- Methods -------------------------------------------------------------- */
 
-/** Mobile-money calling codes and networks per currency (as listed by Flutterwave). */
-export const FW_MOMO: Record<string, { country: string; networks: string[] }> = {
-  GHS: { country: '233', networks: ['MTN', 'VODAFONE', 'AIRTELTIGO'] },
-  KES: { country: '254', networks: ['MPESA', 'AIRTEL'] },
-  UGX: { country: '256', networks: ['MTN', 'AIRTEL'] },
-  RWF: { country: '250', networks: ['MTN', 'AIRTEL'] },
-  TZS: { country: '255', networks: ['VODACOM', 'AIRTEL', 'TIGO', 'HALOTEL'] },
-  ZMW: { country: '260', networks: ['MTN', 'AIRTEL', 'ZAMTEL'] },
-  XOF: { country: '225', networks: ['ORANGE', 'MTN', 'MOOV', 'WAVE'] },
-  XAF: { country: '237', networks: ['MTN', 'ORANGE'] },
+/**
+ * Mobile money is per COUNTRY, not per currency: XOF alone covers Côte
+ * d'Ivoire, Senegal and Burkina Faso with different dial codes and networks.
+ * Exactly what the V4 API validates (each combination probed against the
+ * sandbox, 2026-12-17; the API also rejects a currency that does not match
+ * the country). Countries left out answer "Country code not supported for
+ * Mobile Money": NG, ML, BJ, TG, NE, GA, CG, TD, ET, ZA, CD, MZ.
+ */
+export const FW_MOMO_COUNTRIES: Record<string, { currency: string; dial: string; networks: string[]; keepLeadingZero?: boolean }> = {
+  GH: { currency: 'GHS', dial: '233', networks: ['MTN', 'VODAFONE', 'AIRTEL'] },
+  KE: { currency: 'KES', dial: '254', networks: ['MPESA', 'AIRTEL'] },
+  UG: { currency: 'UGX', dial: '256', networks: ['MTN', 'AIRTEL'] },
+  RW: { currency: 'RWF', dial: '250', networks: ['MTN', 'AIRTEL'] },
+  TZ: { currency: 'TZS', dial: '255', networks: ['AIRTEL', 'VODAFONE', 'TIGO'] },
+  ZM: { currency: 'ZMW', dial: '260', networks: ['MTN', 'AIRTEL', 'ZAMTEL'] },
+  MW: { currency: 'MWK', dial: '265', networks: ['AIRTEL'] },
+  // Ivorian numbers are 10 digits and the leading 0 is part of the number.
+  CI: { currency: 'XOF', dial: '225', networks: ['MTN', 'ORANGE', 'MOOV', 'WAVE'], keepLeadingZero: true },
+  SN: { currency: 'XOF', dial: '221', networks: ['ORANGE', 'WAVE', 'FREEMONEY', 'EMONEY'] },
+  BF: { currency: 'XOF', dial: '226', networks: ['ORANGEMONEY', 'MOBICASH'] },
+  CM: { currency: 'XAF', dial: '237', networks: ['MTN', 'ORANGE'] },
 };
 /** Currencies Flutterwave settles card charges in. */
 export const FW_CARD_CURRENCIES = ['USD', 'NGN', 'GHS', 'KES', 'ZAR', 'UGX', 'TZS', 'RWF', 'XOF', 'XAF', 'ZMW', 'EGP', 'GBP', 'EUR', 'CAD'];
@@ -158,13 +169,40 @@ export const FW_CARD_CURRENCIES = ['USD', 'NGN', 'GHS', 'KES', 'ZAR', 'UGX', 'TZ
  * KES is excluded: V4 requires the payer's own account number up front.
  */
 export const FW_BANK_CURRENCIES = ['NGN', 'GHS'];
+/** Every currency that has mobile money in at least one country. */
+export const FW_MOMO_CURRENCIES = Array.from(new Set(Object.values(FW_MOMO_COUNTRIES).map((c) => c.currency)));
+
+/**
+ * Methods the live account refuses even though the API lists them, so the
+ * pay page never offers them. Secret FLUTTERWAVE_DISABLED_METHODS, comma
+ * separated: "BANK_TRANSFER" (everywhere), "GHS:BANK_TRANSFER" (one
+ * currency), "CI:MOBILE_MONEY" (one country), "XOF:MOBILE_MONEY", "EUR:CARD".
+ */
+function disabledMethods(): Set<string> {
+  return new Set((Deno.env.get('FLUTTERWAVE_DISABLED_METHODS') || '').split(',').map((s) => s.trim().toUpperCase()).filter(Boolean));
+}
+const isOff = (off: Set<string>, method: string, ...scopes: string[]) => off.has(method) || scopes.some((s) => off.has(`${s}:${method}`));
+
+export type MomoCountry = { code: string; dial: string; networks: string[] };
+
+/** Countries whose mobile money can be paid in `currency`, minus any switched off. */
+export function momoCountriesFor(currency: string): MomoCountry[] {
+  const cur = currency.toUpperCase();
+  const off = disabledMethods();
+  return Object.entries(FW_MOMO_COUNTRIES)
+    .filter(([code, c]) => c.currency === cur && !isOff(off, 'MOBILE_MONEY', cur, code))
+    .map(([code, c]) => ({ code, dial: c.dial, networks: c.networks }));
+}
 
 export function methodsFor(currency: string) {
   const cur = currency.toUpperCase();
+  const off = disabledMethods();
+  const countries = momoCountriesFor(cur);
   return {
-    card: FW_CARD_CURRENCIES.includes(cur),
-    mobile_money: FW_MOMO[cur] ? { networks: FW_MOMO[cur].networks, country: FW_MOMO[cur].country } : null,
-    bank_transfer: FW_BANK_CURRENCIES.includes(cur),
+    card: FW_CARD_CURRENCIES.includes(cur) && !isOff(off, 'CARD', cur),
+    // `networks` / `country` describe the first country, for pages loaded before `countries` existed.
+    mobile_money: countries.length ? { countries, networks: countries[0].networks, country: countries[0].dial } : null,
+    bank_transfer: FW_BANK_CURRENCIES.includes(cur) && !isOff(off, 'BANK_TRANSFER', cur),
   };
 }
 
@@ -172,7 +210,7 @@ export type MethodInput = {
   type: 'card' | 'mobile_money' | 'bank_transfer' | 'saved_card';
   cardNumber?: string; expiry?: string; cvv?: string;
   savedId?: string;
-  phone?: string; network?: string;
+  phone?: string; network?: string; country?: string;
 };
 
 export type NextStep = {
@@ -230,12 +268,20 @@ async function paymentMethod(m: MethodInput, currency: string) {
       },
     };
   }
-  const momo = FW_MOMO[currency];
-  if (!momo) throw new PaymentError(`Mobile money is not available in ${currency}. Choose card or another currency.`);
-  if (!momo.networks.includes(String(m.network || '').toUpperCase())) throw new PaymentError('Choose your mobile money network.');
-  const phone = String(m.phone || '').replace(/\D/g, '').replace(new RegExp(`^${momo.country}`), '').replace(/^0+/, '');
+  const countries = momoCountriesFor(currency);
+  if (!countries.length) throw new PaymentError(`Mobile money is not available in ${currency}. Choose card or another currency.`);
+  // Older pages send no country; that is only unambiguous when the currency has one.
+  const code = String(m.country || (countries.length === 1 ? countries[0].code : '')).toUpperCase();
+  const country = countries.find((c) => c.code === code);
+  if (!country) throw new PaymentError('Choose the country of your mobile money account.');
+  const network = String(m.network || '').toUpperCase();
+  if (!country.networks.includes(network)) throw new PaymentError('Choose your mobile money network.');
+  let phone = String(m.phone || '').replace(/\D/g, '').replace(new RegExp(`^(00)?${country.dial}`), '');
+  phone = FW_MOMO_COUNTRIES[code].keepLeadingZero
+    ? (phone.length === 9 ? `0${phone}` : phone) // 07 12 34 56 78, written with or without the 0
+    : phone.replace(/^0+/, '');
   if (phone.length < 7 || phone.length > 10) throw new PaymentError('Enter your mobile money number.');
-  return { type: 'mobile_money', mobile_money: { country_code: momo.country, network: String(m.network).toUpperCase(), phone_number: phone } };
+  return { type: 'mobile_money', mobile_money: { country_code: country.dial, network, phone_number: phone } };
 }
 
 export async function startCharge(o: {
@@ -248,7 +294,7 @@ export async function startCharge(o: {
   // V4 has no "bank_transfer" direct-charge method: bank transfers are paid
   // into a single-use dynamic virtual account carrying our reference.
   if (o.method.type === 'bank_transfer') {
-    if (!FW_BANK_CURRENCIES.includes(currency)) throw new PaymentError(`Bank transfer is not available in ${currency}.`);
+    if (!methodsFor(currency).bank_transfer) throw new PaymentError(`Bank transfer is not available in ${currency}. Choose card or mobile money.`);
     const customerId = await createCustomer(o.email, o.name);
     const j = await api('/virtual-accounts', {
       method: 'POST',
