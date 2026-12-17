@@ -226,8 +226,8 @@ async function refreshQuote() {
     quote = await api('quote', { currency });
     const same = quote.currency === summary.currency;
     $('#pay-quote').innerHTML = same
-      ? `You pay <b>${formatCurrency(quote.amount, quote.currency)}</b>`
-      : `You pay <b>${formatCurrency(quote.amount, quote.currency)}</b><span>1 ${summary.currency} ≈ ${Number(quote.rate).toLocaleString(undefined, { maximumFractionDigits: 4 })} ${quote.currency}</span>`;
+      ? `<b>${formatCurrency(quote.amount, quote.currency)}</b>`
+      : `<b>${formatCurrency(quote.amount, quote.currency)}</b><span>1 ${summary.currency} ≈ ${Number(quote.rate).toLocaleString(undefined, { maximumFractionDigits: 4 })} ${quote.currency}</span>`;
     const note = $('#pay-total-note');
     note.textContent = same ? '' : `Charged as ${formatCurrency(quote.amount, quote.currency)} at today's rate.`;
     show(note, !same);

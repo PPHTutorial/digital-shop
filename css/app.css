@@ -11235,24 +11235,43 @@ body.dash-wide #site-footer > .shell {
 .pay-panel { display: grid; gap: 14px; padding: 16px; border-radius: var(--radius-lg); background: var(--surface-sunken); border: 1px solid var(--border); }
 .pay-panel__row { display: grid; grid-template-columns: minmax(0, 220px) 1fr; gap: 14px; align-items: end; }
 @media (max-width: 560px) { .pay-panel__row { grid-template-columns: 1fr; } }
-.pay-quote { display: grid; gap: 2px; font-size: 14px; color: var(--text); padding-bottom: 10px; }
-.pay-quote b { font-size: 18px; font-variant-numeric: tabular-nums; }
-.pay-quote span { font-size: 12px; color: var(--text-muted); }
+/* "You pay": a read-only box the same height as the "Pay in" control beside it. */
+.pay-quote { display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; min-height: var(--pay-ctl, 48px); padding: 6px 14px; border-radius: var(--radius-md); border: 1px dashed var(--border-strong, var(--border)); background: var(--surface); font-size: 13px; color: var(--text-muted); }
+.pay-quote b { font-size: 17px; color: var(--heading); font-variant-numeric: tabular-nums; }
+.pay-quote span { font-size: 11.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .pay-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border); }
 .pay-seg button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 8px; border: 0; border-radius: var(--radius-sm); background: transparent; font-size: 13px; font-weight: 600; color: var(--text-muted); cursor: pointer; }
 .pay-seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
-.pay-seg button:disabled { opacity: .4; cursor: not-allowed; text-decoration: line-through; }
+.pay-seg button:disabled { opacity: .4; cursor: not-allowed; }
 @media (max-width: 480px) { .pay-seg button { font-size: 12px; } .pay-seg svg { display: none; } }
-.pay-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pay-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+@media (max-width: 520px) { .pay-fields { grid-template-columns: 1fr; } }
 .pay-field--full { grid-column: 1 / -1; }
+
+/*
+ * One control height and one label rhythm across every pay form. Text
+ * inputs, the styled dropdowns (.xselect, which brings its own 8px top
+ * margin and padding) and the dial-code group all line up on the same
+ * row edges.
+ */
+.pay-stage { --pay-ctl: 48px; }
+.pay-panel .form-field { gap: 6px; min-width: 0; }
+.pay-panel .form-field > label,
+.pay-label { font-size: 12.5px; font-weight: 600; color: var(--text); line-height: 1.25; }
+.pay-panel .xselect { margin-top: 0; }
+.pay-panel .xselect__trigger { height: var(--pay-ctl); padding: 0 14px; border-radius: var(--radius-md); font-size: .9rem; font-weight: 600; }
+.pay-panel .form-field input:not([type="checkbox"]):not([type="radio"]) { height: var(--pay-ctl); min-height: var(--pay-ctl); }
+.pay-inline input.field { height: var(--pay-ctl); padding: 0 14px; border-radius: var(--radius-md); }
 .pay-mono { font-family: var(--font-mono); letter-spacing: .04em; }
 .pay-input-wrap { position: relative; }
 .pay-input-wrap input { width: 100%; padding-right: 86px; }
 .pay-brand { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 10.5px; font-weight: 700; letter-spacing: .05em; padding: 3px 7px; border-radius: 6px; background: var(--surface-sunken); color: var(--text-muted); pointer-events: none; }
 .pay-input-icon { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: var(--text-soft); display: inline-flex; pointer-events: none; }
-.pay-input-wrap--prefix { display: flex; align-items: stretch; }
-.pay-input-wrap--prefix input { padding-right: 12px; border-top-left-radius: 0 !important; border-bottom-left-radius: 0 !important; }
-.pay-prefix { display: inline-flex; align-items: center; padding: 0 10px; font-size: 13px; font-weight: 600; color: var(--text-muted); background: var(--surface); border: 1px solid var(--border); border-right: 0; border-radius: var(--radius-md) 0 0 var(--radius-md); margin-top: 6px; }
+/* Dial code + number: one bordered control, so the two halves can never drift apart. */
+.pay-input-wrap--prefix { display: flex; align-items: stretch; height: var(--pay-ctl); border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); overflow: hidden; transition: border-color .15s ease, box-shadow .15s ease; }
+.pay-input-wrap--prefix:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 198, 25, .18); }
+.pay-panel .pay-input-wrap--prefix input { flex: 1; min-width: 0; height: 100%; min-height: 0; padding: 0 14px; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: transparent; }
+.pay-prefix { display: inline-flex; align-items: center; flex-shrink: 0; padding: 0 12px; font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--text-muted); background: var(--surface-sunken); border-right: 1px solid var(--border); }
 .pay-note { display: flex; align-items: flex-start; gap: 6px; font-size: 12px; color: var(--text-muted); margin: 0; line-height: 1.5; }
 .pay-note svg { flex-shrink: 0; margin-top: 2px; }
 .pay-warn { font-size: 12.5px; padding: 10px 12px; border-radius: var(--radius-md); background: var(--warning-bg); color: #92400e; margin: 0; }
