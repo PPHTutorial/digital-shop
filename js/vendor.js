@@ -1690,10 +1690,11 @@ document.querySelector('#apply-form')?.addEventListener('submit', async (event) 
     feedback.className = 'status-line error text-xs';
     return;
   }
-  supabase.rpc('record_legal_acceptance', {
+  // Promise.resolve: supabase-js query builders have no .catch().
+  Promise.resolve(supabase.rpc('record_legal_acceptance', {
     p_slugs: ['vendor-agreement', 'store-policy', 'payouts'],
     p_context: 'seller_onboarding', p_user_agent: navigator.userAgent,
-  }).catch(() => {});
+  })).catch(() => {});
   toast('Application submitted.');
   await boot();
 });

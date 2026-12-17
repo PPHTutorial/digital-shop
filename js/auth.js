@@ -122,9 +122,10 @@ form.addEventListener('submit', async (event) => {
   // Record legal acceptance (audit only, never blocks). Needs a session, so
   // when email confirmation defers it we stash a flag and record on first sign-in.
   const LEGAL_PENDING = 'digistore-legal-pending';
-  const recordAcceptance = (slugs, ctx) => supabase.rpc('record_legal_acceptance', {
+  // Promise.resolve: supabase-js query builders have no .catch().
+  const recordAcceptance = (slugs, ctx) => Promise.resolve(supabase.rpc('record_legal_acceptance', {
     p_slugs: slugs, p_context: ctx, p_user_agent: navigator.userAgent,
-  }).catch(() => {});
+  })).catch(() => {});
   if (mode === 'signup') {
     if (result.data.session) recordAcceptance(['terms', 'privacy', 'refunds'], 'signup');
     else { try { localStorage.setItem(LEGAL_PENDING, 'terms,privacy,refunds|signup'); } catch { /* ignore */ } }

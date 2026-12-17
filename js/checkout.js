@@ -313,9 +313,12 @@ document.querySelector('#checkout-form').addEventListener('submit', async (event
   }
 
   // Audit-only record that this buyer agreed to the terms for this order.
-  supabase.rpc('record_legal_acceptance', {
+  // Promise.resolve: supabase-js 2.45 query builders are thenables with no
+  // .catch(), and calling it threw here, after the order was created, so
+  // checkout froze on "Preparing payment…" and never reached /pay.
+  Promise.resolve(supabase.rpc('record_legal_acceptance', {
     p_slugs: ['terms', 'refunds'], p_context: 'checkout', p_user_agent: navigator.userAgent,
-  }).catch(() => {});
+  })).catch(() => {});
 
   // The order is now committed server-side — clear the matching cart rows so
   // a customer mid-payment doesn't see (and risk re-buying) the same items.

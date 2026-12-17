@@ -83,9 +83,10 @@ function wireApplyForm() {
       toast(error.message, 'error');
       return;
     }
-    supabase.rpc('record_legal_acceptance', {
+    // Promise.resolve: supabase-js query builders have no .catch().
+    Promise.resolve(supabase.rpc('record_legal_acceptance', {
       p_slugs: ['terms', 'vendor-agreement'], p_context: 'affiliate_signup', p_user_agent: navigator.userAgent,
-    }).catch(() => {});
+    })).catch(() => {});
     toast('Application submitted — we’ll be in touch by email.', 'success');
     void data;
     await route();
