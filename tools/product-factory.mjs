@@ -112,7 +112,8 @@ const dirOf = (slug) => path.join(OUT_DIR, slug);
 const fileExists = async (p) => access(p).then(() => true, () => false);
 const readJson = async (p, def = null) => readFile(p, 'utf8').then(JSON.parse, () => def);
 const writeJson = (p, v) => writeFile(p, JSON.stringify(v, null, 2));
-const words = (s) => String(s || '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+// Strip only real tags: a bare "<" in prose ("< GH₵ 50") must not swallow text.
+const words = (s) => String(s || '').replace(/<\/?[a-z][a-z0-9]*(\s[^<>]{0,300})?>/gi, ' ').split(/\s+/).filter(Boolean).length;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /* ==========================================================================
