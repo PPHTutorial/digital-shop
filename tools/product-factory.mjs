@@ -586,22 +586,65 @@ function baseCss([dark, accent, tint]) {
 }
 
 /* ==========================================================================
-   Stock photography (Unsplash)
+   Stock photography (Unsplash) — topic pools
    --------------------------------------------------------------------------
-   One search per product (spec.image_query), free-licence photos only
-   (Unsplash+ / premium results are skipped), each chosen photo's
-   download_location is triggered as the API guidelines require, the
-   photographer is credited inside the PDF, and files are cached in
-   <slug>/images/ so re-renders cost no API calls. The demo-tier key allows
-   50 requests/hour (~4 per product); on the limit, rendering stops and the
-   next run resumes.
+   Only api.unsplash.com calls count against the 50/hour demo limit; image
+   files (images.unsplash.com) are free. So instead of searching per product,
+   each topic ("finance", "careers", …) keeps a pool in
+   .factory/photo-pools/<topic>.json, filled 30 photos per search request.
+   Every product in that topic picks its best-matching unused photos from the
+   pool, and the pool only searches again when it runs out of relevant ones.
+
+   The API guidelines require a download ping (also a counted call) for each
+   photo actually used. Pings are queued in pending-pings.json and sent within
+   whatever quota remains, now or on a later run ("asynchronously", as the
+   guidelines recommend), so rendering never waits on the hourly limit.
+   Free-licence photos only; photographers are credited in the PDF.
    ========================================================================== */
 
+const POOL_DIR = path.join(ROOT, '.factory', 'photo-pools');
+const PINGS_FILE = path.join(POOL_DIR, 'pending-pings.json');
+
+// Seed searches per topic. A product's own image_query is searched first and
+// joins its topic pool, so later products in the topic reuse those results.
+const PHOTO_POOLS = {
+  finance: ['african woman counting money', 'black man budgeting notebook', 'african couple finances', 'black woman savings', 'stock market trading screen'],
+  careers: ['african job interview', 'black professional office', 'african woman office laptop', 'black man business suit portrait'],
+  business: ['african entrepreneur', 'african small business owner', 'african market trader', 'black business owner shop'],
+  freelance: ['black freelancer laptop', 'african woman working from home', 'black woman remote work', 'african man laptop cafe'],
+  creative: ['black graphic designer', 'video editing desk', 'african photographer camera', 'creative studio workspace'],
+  tech: ['african student laptop', 'black software developer', 'artificial intelligence technology', 'programmer coding screen'],
+  marketing: ['african content creator smartphone', 'social media marketing phone', 'black woman filming video', 'digital marketing laptop'],
+  education: ['african students classroom', 'black student studying', 'african teacher classroom', 'university library study'],
+  planning: ['planner notebook desk', 'black woman journaling', 'calendar planning desk', 'organized desk workspace'],
+  lifestyle: ['african wedding', 'passport travel documents', 'healthy african food', 'car mechanic workshop', 'travel suitcase packing'],
+};
+
+function poolOf(spec) {
+  if (spec.photo_pool && PHOTO_POOLS[spec.photo_pool]) return spec.photo_pool;
+  const t = `${spec.slug} ${spec.title} ${(spec.tags || []).join(' ')}`.toLowerCase();
+  if (/budget|debt|money|invest|saving|trading|paycheck|finance|income/.test(t)) return 'finance';
+  if (/interview|resume|\bcv\b|job|career/.test(t)) return 'careers';
+  if (/designer|video|photo|youtube|creative/.test(t)) return 'creative';
+  if (/freelanc|virtual assistant|client/.test(t)) return 'freelance';
+  if (/chatgpt|\bai\b|prompt|coding|developer/.test(t)) return 'tech';
+  if (/marketing|instagram|tiktok|social media|email|content/.test(t)) return 'marketing';
+  if (/student|study|teacher|research/.test(t)) return 'education';
+  if (/planner|calendar|checklist/.test(t)) return 'planning';
+  if (/business|shop|seller|invoice|pricing|inventory/.test(t)) return 'business';
+  return 'lifestyle';
+}
+
+let unsplashRemaining = Infinity;
 async function unsplash(pathAndQuery) {
+  if (unsplashRemaining <= 0) throw Object.assign(new Error('Unsplash hourly request limit reached; run again in about an hour'), { imageQuota: true });
   const res = await fetch(`https://api.unsplash.com${pathAndQuery}`, {
     headers: { authorization: `Client-ID ${process.env.UNSPLASH_ACCESS_KEY}`, 'accept-version': 'v1' },
   });
+  const left = Number(res.headers.get('x-ratelimit-remaining'));
+  if (Number.isFinite(left)) unsplashRemaining = left;
   if (res.status === 403 || res.status === 429) {
+    unsplashRemaining = 0;
     throw Object.assign(new Error('Unsplash hourly request limit reached; run again in about an hour'), { imageQuota: true });
   }
   if (!res.ok) throw new Error(`Unsplash ${res.status}: ${(await res.text()).slice(0, 120)}`);
@@ -610,61 +653,147 @@ async function unsplash(pathAndQuery) {
 
 const imageQuery = (spec) => spec.image_query || `${spec.title.split(/[:—–-]/)[0]} ${spec.tags?.[0] || ''}`.trim();
 
+const PHOTO_STOP = new Set(['and', 'the', 'for', 'with', 'of', 'a', 'an', 'to', 'in', 'on', 'your', 'you', 'how', 'kit', 'pack', 'guide', 'workbook', 'template', 'templates', 'planner', 'from', 'questions', 'answers', 'model', 'plus', '2027', '365']);
+// Audience words: a bonus, never enough on their own to make a photo relevant.
+const AUDIENCE = /\b(african|africa|black|ghana|ghanaian|nigeria|nigerian)\b/;
+const GENERIC = new Set(['african', 'africa', 'black', 'ghana', 'ghanaian', 'nigeria', 'nigerian', 'woman', 'man', 'person', 'people', 'young']);
+const stemWord = (w) => w.replace(/(ing|ers|er|es|s)$/, '');
+const wordsOf = (s) => String(s || '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !PHOTO_STOP.has(w) && !GENERIC.has(w));
+
+/** Keep only what we need from a search hit (no API call needed to use it later). */
+function poolEntry(r) {
+  return {
+    id: r.id, raw: r.urls.raw, likes: r.likes || 0,
+    text: `${r.alt_description || ''} ${r.description || ''} ${(r.tags || []).map((t) => t.title).join(' ')}`.toLowerCase(),
+    alt: r.alt_description || '', author: r.user.name, authorUrl: r.user.links.html, photoUrl: r.links.html,
+    ping: r.links.download_location,
+  };
+}
+
+async function searchIntoPool(pool, query, page) {
+  const data = await unsplash(`/search/photos?${new URLSearchParams({ query, page: String(page), per_page: '30', content_filter: 'high' })}`);
+  const have = new Set(pool.photos.map((p) => p.id));
+  const fresh = (data.results || [])
+    .filter((r) => !r.premium && !r.plus && !/plus\.unsplash\.com/.test(r.urls?.raw || '')
+      && r.user?.name && !/unavailable/i.test(r.user.name) && !have.has(r.id))
+    .map(poolEntry);
+  pool.photos.push(...fresh);
+  pool.searched[query] = page;
+  return fresh.length;
+}
+
+async function usedPhotoIds(exceptDir) {
+  const taken = new Set();
+  for (const other of await readdir(OUT_DIR)) {
+    if (path.join(OUT_DIR, other) === exceptDir) continue;
+    for (const im of (await readJson(path.join(OUT_DIR, other, 'images.json'), []))) taken.add(im.id);
+  }
+  return taken;
+}
+
+async function pickPhotos(spec, dir, want = 3) {
+  const topic = poolOf(spec);
+  const file = path.join(POOL_DIR, `${topic}.json`);
+  const pool = await readJson(file, { topic, searched: {}, photos: [] });
+  const taken = await usedPhotoIds(dir);
+
+  // Product keywords: its own photo query counts double, title/tags once.
+  const primary = new Set(wordsOf(imageQuery(spec)).map(stemWord));
+  const secondary = new Set([...wordsOf(spec.title), ...wordsOf((spec.tags || []).join(' '))].map(stemWord));
+  const score = (p) => {
+    if (/black and white|monochrome|grayscale|greyscale/.test(p.text)) return 0; // clashes with colour covers
+    let s = 0;
+    for (const w of primary) if (p.text.includes(w)) s += 2;
+    for (const w of secondary) if (!primary.has(w) && p.text.includes(w)) s += 1;
+    if (s === 0) return 0;
+    return s + (AUDIENCE.test(p.text) ? 1.5 : 0) + Math.min(p.likes, 500) / 1000;
+  };
+  const ranked = (min = 2) => pool.photos.filter((p) => !taken.has(p.id)).map((p) => ({ p, s: score(p) }))
+    .filter((x) => x.s >= min).sort((a, b) => b.s - a.s).map((x) => x.p);
+
+  // Search only when the pool can't serve this product: its own query first,
+  // then the topic seeds, then deeper pages of its own query.
+  const queries = [imageQuery(spec), ...PHOTO_POOLS[topic]];
+  let searches = 0;
+  try {
+    while (ranked().length < want && searches < 3) {
+      const next = queries.find((q) => !pool.searched[q])
+        ?? ((pool.searched[queries[0]] || 0) < 3 ? queries[0] : null);
+      if (!next) break;
+      await searchIntoPool(pool, next, (pool.searched[next] || 0) + 1);
+      searches += 1;
+    }
+  } catch (err) {
+    if (!err.imageQuota || !ranked().length) { await mkdir(POOL_DIR, { recursive: true }); await writeJson(file, pool); throw err; }
+  }
+  await mkdir(POOL_DIR, { recursive: true });
+  await writeJson(file, pool);
+  // Fill any shortfall with weaker (title/tag-only) matches rather than ship photo-less.
+  const picks = ranked();
+  for (const p of ranked(1)) if (picks.length < want && !picks.includes(p)) picks.push(p);
+  return { topic, picks: picks.slice(0, want), searches };
+}
+
+/** Send queued download pings within the remaining hourly quota. */
+async function flushPings() {
+  const pending = await readJson(PINGS_FILE, []);
+  let sent = 0;
+  while (pending.length) {
+    try {
+      const u = new URL(pending[0].url);
+      await unsplash(`${u.pathname}${u.search}`);
+    } catch (err) {
+      if (err.imageQuota) break;
+      console.log(`  · ping for ${pending[0].id} failed: ${err.message}`);
+    }
+    pending.shift();
+    sent += 1;
+  }
+  await mkdir(POOL_DIR, { recursive: true });
+  await writeJson(PINGS_FILE, pending);
+  return { sent, left: pending.length };
+}
+
 async function productImages(spec, dir) {
   const file = path.join(dir, 'images.json');
   const cached = await readJson(file);
   if (cached) return cached;
   if (!process.env.UNSPLASH_ACCESS_KEY) return [];
 
-  // Never reuse a photo another product already has: same-looking covers make
-  // the catalogue look templated.
-  const taken = new Set();
-  for (const other of await readdir(OUT_DIR)) {
-    if (path.join(OUT_DIR, other) === dir) continue;
-    for (const im of (await readJson(path.join(OUT_DIR, other, 'images.json'), []))) taken.add(im.id);
-  }
-  // Search ranking alone lets off-topic photos through ("a person holding a
-  // kite" for tailoring), so require the photo's own description to share a
-  // keyword with the query. Fewer relevant photos beat more irrelevant ones.
-  const STOP = new Set(['and', 'the', 'for', 'with', 'of', 'a', 'an', 'to', 'in', 'on']);
-  const stem = (w) => w.replace(/(ing|ers|er|es|s)$/, '');
-  const queries = [...new Set([imageQuery(spec), (spec.tags || []).slice(0, 2).join(' ')].filter(Boolean))];
-  let usable = [];
-  for (const query of queries) {
-    const data = await unsplash(`/search/photos?${new URLSearchParams({ query, per_page: '30', content_filter: 'high' })}`);
-    const keywords = query.toLowerCase().split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
-    const score = (r) => {
-      const text = `${r.alt_description || ''} ${r.description || ''} ${(r.tags || []).map((t) => t.title).join(' ')}`.toLowerCase();
-      return keywords.filter((w) => text.includes(stem(w))).length;
-    };
-    usable = (data.results || [])
-      .filter((r) => !r.premium && !r.plus && !taken.has(r.id)
-        && !/plus\.unsplash\.com/.test(r.urls?.raw || '')
-        && r.user?.name && !/unavailable/i.test(r.user.name))
-      .map((r, rank) => ({ r, s: score(r), rank }))
-      .filter((x) => x.s > 0)
-      .sort((a, b) => b.s - a.s || a.rank - b.rank)
-      .map((x) => x.r);
-    if (usable.length) break;
-  }
+  const { topic, picks, searches } = await pickPhotos(spec, dir);
   await mkdir(path.join(dir, 'images'), { recursive: true });
   const images = [];
-  for (const [k, r] of usable.slice(0, 3).entries()) {
-    const dl = new URL(r.links.download_location);
-    await unsplash(`${dl.pathname}${dl.search}`); // required: register the download
-    const size = k === 0 ? '&w=1400&h=1750&q=66' : '&w=1400&h=600&q=66';
-    const res = await fetch(`${r.urls.raw}&fm=jpg&fit=crop&crop=entropy${size}`);
+  for (const [k, p] of picks.entries()) {
+    const size = k === 0 ? '&w=1400&h=1750&q=70' : '&w=1400&h=600&q=66';
+    const res = await fetch(`${p.raw}&fm=jpg&fit=crop&crop=faces,entropy${size}`); // image files: not rate-limited
     if (!res.ok) continue;
     const rel = `images/photo-${k + 1}.jpg`;
     await writeFile(path.join(dir, rel), Buffer.from(await res.arrayBuffer()));
     images.push({
-      id: r.id, file: rel, alt: r.alt_description || '', author: r.user.name,
-      authorUrl: `${r.user.links.html}?utm_source=digistorify&utm_medium=referral`,
-      photoUrl: `${r.links.html}?utm_source=digistorify&utm_medium=referral`,
+      id: p.id, file: rel, alt: p.alt, author: p.author,
+      authorUrl: `${p.authorUrl}?utm_source=digistorify&utm_medium=referral`,
+      photoUrl: `${p.photoUrl}?utm_source=digistorify&utm_medium=referral`,
     });
   }
   await writeJson(file, images);
+  const pending = await readJson(PINGS_FILE, []);
+  pending.push(...picks.slice(0, images.length).map((p) => ({ id: p.id, url: p.ping, slug: spec.slug })));
+  await mkdir(POOL_DIR, { recursive: true });
+  await writeJson(PINGS_FILE, pending);
+  console.log(`  · ${spec.slug}: ${images.length} photos from the "${topic}" pool (${searches} search${searches === 1 ? '' : 'es'})`);
   return images;
+}
+
+/** photos — send queued download pings; report pool sizes. */
+async function cmdPhotos() {
+  if (!process.env.UNSPLASH_ACCESS_KEY) throw new Error('UNSPLASH_ACCESS_KEY not set');
+  const r = await flushPings();
+  console.log(`download pings sent: ${r.sent}, still queued: ${r.left}`);
+  await mkdir(POOL_DIR, { recursive: true });
+  for (const f of (await readdir(POOL_DIR)).filter((n) => n.endsWith('.json') && n !== 'pending-pings.json')) {
+    const pool = await readJson(path.join(POOL_DIR, f));
+    console.log(`  pool ${pool.topic.padEnd(10)} ${String(pool.photos.length).padStart(4)} photos, ${Object.keys(pool.searched).length} searches`);
+  }
 }
 
 const rgba = (hex, a) => {
@@ -903,6 +1032,12 @@ async function cmdRender() {
       console.log(`  ✗ ${spec.slug} — ${err.message.split('\n')[0]}`);
       if (err.imageQuota) break;
     }
+  }
+  // Pool searches had first claim on the hourly quota; owed download pings
+  // go out with whatever is left (the rest on the next run).
+  if (process.env.UNSPLASH_ACCESS_KEY) {
+    const r = await flushPings().catch(() => null);
+    if (r && (r.sent || r.left)) console.log(`  · Unsplash download pings: ${r.sent} sent, ${r.left} still queued`);
   }
 }
 
@@ -1219,6 +1354,7 @@ const commands = {
   publish: cmdPublish,
   assign: cmdAssign,
   blog: cmdBlog,
+  photos: cmdPhotos,
   all: async () => { await cmdGenerate(); await cmdRender(); await cmdPublish(); await cmdBlog(); },
 };
 if (!commands[cmd]) {

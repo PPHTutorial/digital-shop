@@ -486,7 +486,8 @@
         "interview",
         "career"
       ],
-      "image_query": "african woman office reception"
+      "image_query": "african woman office reception",
+      "photo_pool": "careers"
     },
     {
       "slug": "job-application-tracker-and-strategy",
@@ -508,7 +509,8 @@
         "career",
         "linkedin"
       ],
-      "image_query": "african woman job search laptop"
+      "image_query": "african woman job search laptop",
+      "photo_pool": "careers"
     },
     {
       "slug": "virtual-assistant-starter-kit",
@@ -530,7 +532,8 @@
         "clients",
         "templates"
       ],
-      "image_query": "black woman remote work laptop"
+      "image_query": "black woman remote work laptop",
+      "photo_pool": "freelance"
     },
     {
       "slug": "freelancing-for-beginners-first-client",
@@ -554,7 +557,8 @@
         "upwork",
         "fiverr"
       ],
-      "image_query": "african freelancer laptop"
+      "image_query": "african freelancer laptop",
+      "photo_pool": "freelance"
     },
     {
       "slug": "get-clients-as-a-graphic-designer",
@@ -575,7 +579,8 @@
         "freelancing",
         "portfolio"
       ],
-      "image_query": "graphic designer workspace"
+      "image_query": "black graphic designer workspace",
+      "photo_pool": "creative"
     },
     {
       "slug": "get-clients-as-a-video-editor",
@@ -596,7 +601,8 @@
         "freelancing",
         "youtube"
       ],
-      "image_query": "video editing studio"
+      "image_query": "video editor editing studio",
+      "photo_pool": "creative"
     },
     {
       "slug": "social-media-manager-client-kit",
@@ -618,7 +624,8 @@
         "templates",
         "marketing"
       ],
-      "image_query": "social media manager smartphone"
+      "image_query": "african woman social media smartphone",
+      "photo_pool": "marketing"
     },
     {
       "slug": "web-developer-client-playbook",
@@ -639,7 +646,8 @@
         "freelancing",
         "proposals"
       ],
-      "image_query": "web developer coding laptop"
+      "image_query": "black web developer coding",
+      "photo_pool": "tech"
     },
     {
       "slug": "freelance-contract-and-proposal-templates",
@@ -660,7 +668,8 @@
         "freelancing",
         "templates"
       ],
-      "image_query": "contract signing business"
+      "image_query": "business contract signing handshake",
+      "photo_pool": "freelance"
     },
     {
       "slug": "chatgpt-prompts-for-teachers",
@@ -681,7 +690,8 @@
         "ai prompts",
         "education"
       ],
-      "image_query": "teacher laptop classroom technology"
+      "image_query": "african teacher laptop",
+      "photo_pool": "education"
     },
     {
       "slug": "ai-photo-prompts-headshots-birthday",
@@ -704,7 +714,8 @@
         "headshots",
         "chatgpt"
       ],
-      "image_query": "professional portrait studio"
+      "image_query": "african portrait studio photography",
+      "photo_pool": "creative"
     },
     {
       "slug": "chatgpt-prompts-for-students",
@@ -726,7 +737,8 @@
         "study",
         "ai prompts"
       ],
-      "image_query": "student studying laptop"
+      "image_query": "african student laptop studying",
+      "photo_pool": "education"
     },
     {
       "slug": "ai-prompts-for-flyer-graphic-design",
@@ -748,7 +760,8 @@
         "graphic design",
         "canva"
       ],
-      "image_query": "graphic design poster creative"
+      "image_query": "graphic design poster creative",
+      "photo_pool": "creative"
     },
     {
       "slug": "chatgpt-prompts-for-business-and-sales",
@@ -769,7 +782,8 @@
         "business",
         "ai prompts"
       ],
-      "image_query": "business team laptop meeting"
+      "image_query": "african business team meeting laptop",
+      "photo_pool": "business"
     },
     {
       "slug": "make-money-with-ai-no-experience",
@@ -791,7 +805,8 @@
         "side hustle",
         "chatgpt"
       ],
-      "image_query": "artificial intelligence laptop work"
+      "image_query": "black man laptop artificial intelligence",
+      "photo_pool": "tech"
     },
     {
       "slug": "chatgpt-prompts-for-research-papers",
@@ -812,7 +827,8 @@
         "chatgpt",
         "students"
       ],
-      "image_query": "university library research"
+      "image_query": "african university student library",
+      "photo_pool": "education"
     },
     {
       "slug": "social-media-content-calendar-365-ideas",
@@ -835,7 +851,8 @@
         "marketing",
         "post ideas"
       ],
-      "image_query": "content creator planning calendar"
+      "image_query": "content creator planning calendar",
+      "photo_pool": "marketing"
     },
     {
       "slug": "instagram-growth-strategy-workbook",
@@ -857,7 +874,8 @@
         "social media",
         "reels"
       ],
-      "image_query": "content creator phone instagram"
+      "image_query": "black woman content creator phone",
+      "photo_pool": "marketing"
     },
     {
       "slug": "tiktok-for-business-first-sales",
@@ -880,7 +898,8 @@
         "marketing",
         "video"
       ],
-      "image_query": "small business filming video phone"
+      "image_query": "african small business filming phone",
+      "photo_pool": "marketing"
     },
     {
       "slug": "email-marketing-for-small-business",
@@ -902,7 +921,8 @@
         "small business",
         "sales"
       ],
-      "image_query": "email marketing laptop"
+      "image_query": "email marketing laptop",
+      "photo_pool": "marketing"
     },
     {
       "slug": "digital-marketing-for-beginners-workbook",
@@ -925,7 +945,8 @@
         "course",
         "workbook"
       ],
-      "image_query": "digital marketing analytics laptop"
+      "image_query": "digital marketing analytics laptop",
+      "photo_pool": "marketing"
     },
     {
       "slug": "start-a-youtube-channel-90-day-plan",
@@ -947,7 +968,8 @@
         "video",
         "plan"
       ],
-      "image_query": "youtuber camera filming"
+      "image_query": "black youtuber camera filming",
+      "photo_pool": "creative"
     },
     {
       "slug": "adhd-adult-planner",
@@ -968,7 +990,8 @@
         "productivity",
         "printable"
       ],
-      "image_query": "planner desk organized"
+      "image_query": "planner desk organized",
+      "photo_pool": "planning"
     },
     {
       "slug": "student-study-planner-revision-system",
@@ -991,7 +1014,8 @@
         "revision",
         "exams"
       ],
-      "image_query": "student studying notes"
+      "image_query": "african student studying notes",
+      "photo_pool": "education"
     },
     {
       "slug": "2027-yearly-planner-work-life",
@@ -1013,7 +1037,8 @@
         "productivity",
         "printable"
       ],
-      "image_query": "yearly planner desk coffee"
+      "image_query": "yearly planner desk coffee",
+      "photo_pool": "planning"
     },
     {
       "slug": "wedding-planning-checklist-budget",
@@ -1036,7 +1061,8 @@
         "ghana",
         "nigeria"
       ],
-      "image_query": "african wedding celebration"
+      "image_query": "african wedding celebration",
+      "photo_pool": "lifestyle"
     },
     {
       "slug": "visa-application-document-checklists",
@@ -1059,7 +1085,8 @@
         "uk visa",
         "travel checklist"
       ],
-      "image_query": "passport travel documents"
+      "image_query": "passport travel documents",
+      "photo_pool": "lifestyle"
     },
     {
       "slug": "ghanaian-weight-loss-meal-plan",
@@ -1081,7 +1108,8 @@
         "ghanaian food",
         "health"
       ],
-      "image_query": "healthy african food plate"
+      "image_query": "healthy african food plate",
+      "photo_pool": "lifestyle"
     },
     {
       "slug": "moving-and-travel-checklists-bundle",
@@ -1103,7 +1131,8 @@
         "travel",
         "printable"
       ],
-      "image_query": "travel suitcase packing"
+      "image_query": "travel suitcase packing",
+      "photo_pool": "lifestyle"
     },
     {
       "slug": "trading-journal-pre-trade-checklist",
@@ -1125,7 +1154,8 @@
         "checklist",
         "risk management"
       ],
-      "image_query": "trading charts screen"
+      "image_query": "trading charts screen",
+      "photo_pool": "finance"
     },
     {
       "slug": "learn-coding-12-week-roadmap",
@@ -1147,7 +1177,8 @@
         "beginners",
         "roadmap"
       ],
-      "image_query": "learning to code laptop"
+      "image_query": "black programmer learning code laptop",
+      "photo_pool": "tech"
     },
     {
       "slug": "car-maintenance-checklist-service-log",
@@ -1169,7 +1200,8 @@
         "service log",
         "drivers"
       ],
-      "image_query": "car mechanic maintenance"
+      "image_query": "car mechanic maintenance",
+      "photo_pool": "lifestyle"
     }
   ]
 }
