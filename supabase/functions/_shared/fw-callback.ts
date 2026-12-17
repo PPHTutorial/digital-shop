@@ -29,6 +29,26 @@ import { findAttempt, logEvent, settle } from './payments.ts';
 
 const db = () => createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 
+/**
+ * Our reference from a browser return. After card 3-D Secure, Flutterwave
+ * drops our `?ref=` and redirects with `?response=<JSON>` carrying `txRef`
+ * instead (seen live 2026-12-17), and some flows append "?status=…" to a URL
+ * that already has a query, leaving "ref=DS-…?status=successful". Only the
+ * reference is taken from here; the outcome is always re-verified with
+ * Flutterwave.
+ */
+export function returnReference(u: URL): string {
+  const p = u.searchParams;
+  let ref = p.get('ref') || p.get('reference') || p.get('tx_ref') || p.get('txRef') || '';
+  if (!ref && p.get('response')) {
+    try {
+      const r = JSON.parse(p.get('response')!);
+      ref = String(r?.txRef || r?.tx_ref || r?.reference || r?.data?.tx_ref || r?.data?.reference || '');
+    } catch { /* not JSON */ }
+  }
+  return ref.split('?')[0].trim();
+}
+
 export async function handleFlutterwaveCallback(request: Request): Promise<Response> {
   /* ---- Webhook -------------------------------------------------------- */
   if (request.method !== 'POST' && request.method !== 'GET') return json({ error: 'Method not allowed' }, { status: 405, headers: { Allow: 'GET, POST' } });
@@ -71,12 +91,16 @@ export async function handleFlutterwaveCallback(request: Request): Promise<Respo
   }
 
   /* ---- Browser return -------------------------------------------------- */
-  const u = new URL(request.url);
-  const reference = u.searchParams.get('ref') || u.searchParams.get('reference') || u.searchParams.get('tx_ref') || '';
+  const reference = returnReference(new URL(request.url));
   try {
     const client = db();
-    const attempt = await findAttempt(client, reference);
-    if (!attempt) return redirect(`${SITE_URL}/success?status=failed`);
+    const attempt = reference ? await findAttempt(client, reference) : null;
+    // Unknown reference is NOT a failed payment: the charge may well have
+    // cleared (the webhook settles it). Send the buyer to their orders.
+    if (!attempt) {
+      console.warn('flutterwave return: no attempt for reference', reference || '(none)');
+      return redirect(`${SITE_URL}/account?payment=check`);
+    }
 
     const back = attempt.kind === 'order'
       ? (state: string) => `${SITE_URL}/${state === 'paid' ? `success?order_id=${attempt.target_id}` : `pay?order=${attempt.target_id}&state=${state}`}`
@@ -87,6 +111,7 @@ export async function handleFlutterwaveCallback(request: Request): Promise<Respo
     return redirect(back(out.state));
   } catch (e) {
     console.error('flutterwave return', e);
-    return redirect(`${SITE_URL}/success?status=error`);
+    // An error here says nothing about the payment itself; never show "failed".
+    return redirect(`${SITE_URL}/account?payment=check`);
   }
 }
