@@ -34,7 +34,7 @@
  * (comma list, preferred order), CHROME_PATH.
  */
 
-import { readFile, writeFile, mkdir, stat, access } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, stat, access, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
@@ -103,7 +103,7 @@ function chromePath() {
 
 async function readQueue() {
   const q = JSON.parse(await readFile(QUEUE_FILE, 'utf8'));
-  let items = q.products;
+  let items = q.products.map((p, n) => ({ ...p, _n: n }));
   const slug = flag('slug');
   if (slug) items = items.filter((p) => p.slug === slug);
   return items;
@@ -534,7 +534,14 @@ const PALETTES = {
   'AI Prompts & Models': ['#071f2b', '#0f9bb3', '#e5f7fa'],
   'Marketing & Ad Creatives': ['#3d0f12', '#d9413b', '#fdeceb'],
 };
-const palette = (cat) => PALETTES[cat] || ['#072220', '#1d7f73', '#e7f4f2'];
+// One palette per product (not per category), stepped by 5 so neighbours differ.
+const PRODUCT_PALETTES = [
+  ['#0d2a4a', '#2f6fb5', '#e9f1fb'], ['#0b3d2e', '#1f8a5b', '#e8f6ef'], ['#4a1d3f', '#c0397b', '#fbeaf2'],
+  ['#2b2118', '#d98a1d', '#fbf1e3'], ['#24163f', '#6a43c9', '#efe9fb'], ['#071f2b', '#0f9bb3', '#e5f7fa'],
+  ['#3d0f12', '#e2553f', '#fdeceb'], ['#2a3311', '#7fa323', '#f2f7e4'], ['#1c1c1e', '#d9a52c', '#faf5e6'],
+  ['#08323a', '#14a596', '#e3f7f4'], ['#4a1f12', '#d9692e', '#fcefe6'], ['#26303d', '#e0566f', '#fdecef'],
+];
+const productPalette = (spec) => (spec._n == null ? PALETTES[spec.category] || PRODUCT_PALETTES[0] : PRODUCT_PALETTES[(spec._n * 5) % PRODUCT_PALETTES.length]);
 
 function baseCss([dark, accent, tint]) {
   return `
@@ -609,25 +616,37 @@ async function productImages(spec, dir) {
   if (cached) return cached;
   if (!process.env.UNSPLASH_ACCESS_KEY) return [];
 
-  const data = await unsplash(`/search/photos?${new URLSearchParams({ query: imageQuery(spec), per_page: '20', content_filter: 'high', orientation: 'landscape' })}`);
+  // Never reuse a photo another product already has: same-looking covers make
+  // the catalogue look templated.
+  const taken = new Set();
+  for (const other of await readdir(OUT_DIR)) {
+    if (path.join(OUT_DIR, other) === dir) continue;
+    for (const im of (await readJson(path.join(OUT_DIR, other, 'images.json'), []))) taken.add(im.id);
+  }
   // Search ranking alone lets off-topic photos through ("a person holding a
   // kite" for tailoring), so require the photo's own description to share a
   // keyword with the query. Fewer relevant photos beat more irrelevant ones.
   const STOP = new Set(['and', 'the', 'for', 'with', 'of', 'a', 'an', 'to', 'in', 'on']);
-  const keywords = imageQuery(spec).toLowerCase().split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
   const stem = (w) => w.replace(/(ing|ers|er|es|s)$/, '');
-  const score = (r) => {
-    const text = `${r.alt_description || ''} ${r.description || ''} ${(r.tags || []).map((t) => t.title).join(' ')}`.toLowerCase();
-    return keywords.filter((w) => text.includes(stem(w))).length;
-  };
-  const usable = (data.results || [])
-    .filter((r) => !r.premium && !r.plus
-      && !/plus\.unsplash\.com/.test(r.urls?.raw || '')
-      && r.user?.name && !/unavailable/i.test(r.user.name))
-    .map((r, rank) => ({ r, s: score(r), rank }))
-    .filter((x) => x.s > 0)
-    .sort((a, b) => b.s - a.s || a.rank - b.rank)
-    .map((x) => x.r);
+  const queries = [...new Set([imageQuery(spec), (spec.tags || []).slice(0, 2).join(' ')].filter(Boolean))];
+  let usable = [];
+  for (const query of queries) {
+    const data = await unsplash(`/search/photos?${new URLSearchParams({ query, per_page: '30', content_filter: 'high' })}`);
+    const keywords = query.toLowerCase().split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
+    const score = (r) => {
+      const text = `${r.alt_description || ''} ${r.description || ''} ${(r.tags || []).map((t) => t.title).join(' ')}`.toLowerCase();
+      return keywords.filter((w) => text.includes(stem(w))).length;
+    };
+    usable = (data.results || [])
+      .filter((r) => !r.premium && !r.plus && !taken.has(r.id)
+        && !/plus\.unsplash\.com/.test(r.urls?.raw || '')
+        && r.user?.name && !/unavailable/i.test(r.user.name))
+      .map((r, rank) => ({ r, s: score(r), rank }))
+      .filter((x) => x.s > 0)
+      .sort((a, b) => b.s - a.s || a.rank - b.rank)
+      .map((x) => x.r);
+    if (usable.length) break;
+  }
   await mkdir(path.join(dir, 'images'), { recursive: true });
   const images = [];
   for (const [k, r] of usable.slice(0, 3).entries()) {
@@ -653,34 +672,92 @@ const rgba = (hex, a) => {
   return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
 };
 
+/**
+ * Covers rotate through COVER_LAYOUTS and PRODUCT_PALETTES by queue position,
+ * so neighbouring products in the catalogue never share a layout or colour
+ * (5 layouts × 12 palettes = 60 distinct looks before anything repeats).
+ */
+const COVER_LAYOUTS = ['band', 'frame', 'overlay', 'split', 'circle'];
+const coverLayout = (spec) => COVER_LAYOUTS[(spec._n ?? 0) % COVER_LAYOUTS.length];
+
 function coverHtml(spec, stats, pages, { standalone, photo }) {
-  const [dark, accent] = palette(spec.category);
-  const background = photo
-    ? `background:${dark} url('${photo}') center/cover no-repeat`
-    : `background:linear-gradient(160deg, ${dark} 0%, ${dark} 55%, ${accent} 140%)`;
-  const decor = photo
-    ? `<div style="position:absolute;inset:0;background:linear-gradient(180deg, ${rgba(dark, 0.62)} 0%, ${rgba(dark, 0.22)} 14%, ${rgba(dark, 0.30)} 28%, ${rgba(dark, 0.82)} 44%, ${rgba(dark, 0.95)} 56%, ${dark} 100%)"></div>
-       <div style="position:absolute;left:0;top:0;bottom:0;width:${standalone ? 14 : 4}px;background:${accent}"></div>`
-    : `<div style="position:absolute;right:-18%;top:-12%;width:75%;height:62%;border-radius:50%;background:${accent};opacity:.35"></div>
-       <div style="position:absolute;left:-20%;bottom:-25%;width:80%;height:55%;border-radius:50%;background:#ffffff;opacity:.06"></div>`;
+  const [dark, accent, tint] = productPalette(spec);
+  const layout = coverLayout(spec);
+  const px = (n) => `${standalone ? n : +(n * 0.4).toFixed(1)}px`;
+  const long = spec.title.length > 48;
+  const light = layout === 'frame';
+  const ink = light ? dark : '#fff';
+  const img = photo
+    ? `url('${photo}') center/cover no-repeat`
+    : `radial-gradient(circle at 75% 25%, ${rgba(accent, 0.9)} 0 22%, transparent 23%), radial-gradient(circle at 15% 85%, ${rgba('#ffffff', 0.12)} 0 30%, transparent 31%), linear-gradient(140deg, ${accent}, ${dark})`;
+  const facts = [`${pages || '–'} pages`, stats.worksheets && `${stats.worksheets} worksheets`, stats.tables && `${stats.tables} tables`,
+    spec.format === 'prompts' ? 'copy-ready prompts' : (stats.templates ? `${stats.templates} templates` : stats.checklists && `${stats.checklists} checklist items`)].filter(Boolean);
+
+  const label = (style = '') => `<div style="font-weight:700;letter-spacing:.22em;font-size:${px(24)};text-transform:uppercase;${style}">${esc(spec.category)}</div>`;
+  const title = (size = 1) => `<div style="font-family:Georgia,serif;font-weight:700;font-size:${px(Math.round((long ? 84 : 100) * size))};line-height:1.06;text-wrap:balance;color:${ink}">${esc(spec.title)}</div>`;
+  const subtitle = (size = 1) => `<div style="margin-top:${px(28)};font-size:${px(Math.round(38 * size))};line-height:1.35;color:${ink};opacity:.9">${esc(spec.subtitle)}</div>`;
+  const pills = (style) => `<div style="margin-top:${px(44)};display:flex;gap:${px(14)};flex-wrap:wrap">${facts.map((t) => `<span style="border-radius:999px;padding:${px(9)} ${px(24)};font-size:${px(26)};font-weight:600;${style}">${t}</span>`).join('')}</div>`;
+  const footer = (color = ink, edition = true) => `<div style="display:flex;justify-content:space-between;align-items:flex-end;font-size:${px(28)};color:${color}"><div><strong style="font-size:${px(38)}">Digistorify</strong><br><span style="opacity:.75">digistorify.com</span></div>${edition ? '<div style="opacity:.75">2026/27 edition</div>' : ''}</div>`;
+  const pad = px(84);
+  const outlinePills = 'border:2px solid rgba(255,255,255,.6);color:#fff';
+
+  let inner;
+  if (layout === 'band') {
+    // Photo across the top 55%, solid panel below with an accent seam.
+    inner = `
+      <div style="position:absolute;left:0;right:0;top:0;height:55%;background:${img}"></div>
+      <div style="position:absolute;left:${pad};top:${px(70)};background:${accent};color:#fff;padding:${px(12)} ${px(26)};border-radius:${px(8)}">${label('letter-spacing:.18em')}</div>
+      <div style="position:absolute;left:0;right:0;top:55%;bottom:0;background:${dark};border-top:${px(14)} solid ${accent}"></div>
+      <div style="position:absolute;left:${pad};right:${pad};top:calc(55% + ${px(70)});bottom:${px(70)};display:flex;flex-direction:column">
+        ${title(0.86)}${subtitle(0.95)}${pills(outlinePills)}<div style="flex:1"></div>${footer()}
+      </div>`;
+  } else if (layout === 'frame') {
+    // Light cover: framed photo on a tinted page, dark type.
+    inner = `
+      <div style="position:absolute;inset:0;background:${tint}"></div>
+      <div style="position:absolute;right:0;top:0;width:38%;height:46%;background:${accent}"></div>
+      <div style="position:absolute;left:${pad};right:${pad};top:${px(150)};height:44%;background:${img};border-radius:${px(28)};box-shadow:0 ${px(30)} ${px(70)} ${rgba(dark, 0.28)}"></div>
+      <div style="position:absolute;left:${pad};top:${px(66)};color:${dark}">${label()}</div>
+      <div style="position:absolute;left:${pad};right:${pad};top:calc(${px(150)} + 44% + ${px(64)});bottom:${px(70)};display:flex;flex-direction:column">
+        <div style="width:${px(110)};height:${px(8)};background:${accent};margin-bottom:${px(30)}"></div>
+        ${title(0.86)}${subtitle(0.95)}${pills(`border:2px solid ${rgba(dark, 0.35)};color:${dark}`)}<div style="flex:1"></div>${footer(dark)}
+      </div>`;
+  } else if (layout === 'overlay') {
+    // Full-bleed photo kept clear in the top half; type sits on a bottom fade.
+    inner = `
+      <div style="position:absolute;inset:0;background:${img}"></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg, ${rgba(dark, 0.35)} 0%, transparent 16%, transparent 40%, ${rgba(dark, 0.88)} 62%, ${dark} 100%)"></div>
+      <div style="position:absolute;inset:${pad};display:flex;flex-direction:column;text-shadow:0 2px 18px rgba(0,0,0,.35)">
+        <div style="align-self:flex-start;border-bottom:${px(6)} solid ${accent};padding-bottom:${px(10)};color:#fff">${label()}</div>
+        <div style="flex:1"></div>${title()}${subtitle()}${pills(`${outlinePills};background:rgba(0,0,0,.25)`)}<div style="height:${px(70)}"></div>${footer()}
+      </div>`;
+  } else if (layout === 'split') {
+    // Colour column on the left, full-height photo strip on the right.
+    inner = `
+      <div style="position:absolute;inset:0;background:${dark}"></div>
+      <div style="position:absolute;right:0;top:0;bottom:0;width:46%;background:${img}"></div>
+      <div style="position:absolute;right:46%;top:0;bottom:0;width:${px(16)};background:${accent}"></div>
+      <div style="position:absolute;left:${pad};top:${px(84)};bottom:${px(70)};width:calc(54% - ${px(84)} - ${px(56)});display:flex;flex-direction:column">
+        <div style="color:${accent}">${label()}</div><div style="flex:.6"></div>
+        ${title(0.78)}${subtitle(0.9)}${pills(`background:${rgba(accent, 0.22)};color:#fff`)}<div style="flex:1"></div>${footer('#fff', false)}
+      </div>`;
+  } else {
+    // Bold accent field, big type up top, photo in a ringed circle below.
+    inner = `
+      <div style="position:absolute;inset:0;background:linear-gradient(155deg, ${accent} 0%, ${accent} 30%, ${dark} 92%)"></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(180deg, ${rgba(dark, 0.28)}, transparent 45%)"></div>
+      <div style="position:absolute;right:-8%;bottom:7%;width:62%;aspect-ratio:1;border-radius:50%;background:${img};border:${px(18)} solid #fff;box-shadow:0 ${px(24)} ${px(60)} rgba(0,0,0,.3)"></div>
+      <div style="position:absolute;left:${pad};right:${pad};top:${px(84)};display:flex;flex-direction:column">
+        <div style="color:#fff;opacity:.9">${label()}</div><div style="height:${px(60)}"></div><div style="text-shadow:0 2px 14px rgba(0,0,0,.3)">${title(0.92)}</div><div style="max-width:78%">${subtitle(0.95)}</div>
+      </div>
+      <div style="position:absolute;left:${pad};bottom:${px(70)};width:42%;display:flex;flex-direction:column">
+        ${pills(`background:${rgba(dark, 0.55)};color:#fff`)}<div style="height:${px(50)}"></div>${footer('#fff', false)}
+      </div>`;
+  }
+
   return `
-  <div class="cover" style="width:${standalone ? '1200px' : '210mm'};height:${standalone ? '1500px' : '297mm'};${background};color:#fff;position:relative;overflow:hidden;font-family:'Segoe UI',Arial,sans-serif;${standalone ? '' : 'break-after:page;'}">
-    ${decor}
-    <div style="position:absolute;inset:${standalone ? '90px 90px' : '22mm 20mm'};display:flex;flex-direction:column;text-shadow:${photo ? '0 2px 18px rgba(0,0,0,.35)' : 'none'}">
-      <div style="font-weight:700;letter-spacing:.22em;font-size:${standalone ? 26 : 11}px;text-transform:uppercase;opacity:.9">${esc(spec.category)}</div>
-      <div style="flex:1"></div>
-      ${photo ? `<div style="width:${standalone ? 120 : 40}px;height:${standalone ? 8 : 3}px;background:${accent};margin-bottom:${standalone ? 34 : 12}px"></div>` : ''}
-      <div style="font-family:Georgia,serif;font-weight:700;font-size:${standalone ? (spec.title.length > 48 ? 84 : 100) : (spec.title.length > 48 ? 34 : 40)}px;line-height:1.08;text-wrap:balance">${esc(spec.title)}</div>
-      <div style="margin-top:${standalone ? 34 : 14}px;font-size:${standalone ? 40 : 16}px;line-height:1.35;opacity:.92;max-width:92%">${esc(spec.subtitle)}</div>
-      <div style="margin-top:${standalone ? 60 : 24}px;display:flex;gap:${standalone ? 18 : 8}px;flex-wrap:wrap">
-        ${[`${pages || '–'} pages`, stats.worksheets && `${stats.worksheets} worksheets`, stats.tables && `${stats.tables} tables`, spec.format === 'prompts' ? 'copy-ready prompts' : (stats.templates ? `${stats.templates} templates` : stats.checklists && `${stats.checklists} checklist items`)].filter(Boolean).map((t) => `<span style="border:2px solid rgba(255,255,255,.6);background:${photo ? 'rgba(0,0,0,.22)' : 'transparent'};border-radius:999px;padding:${standalone ? '10px 26px' : '3px 10px'};font-size:${standalone ? 28 : 11}px;font-weight:600">${t}</span>`).join('')}
-      </div>
-      <div style="flex:.35"></div>
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;font-size:${standalone ? 30 : 12}px">
-        <div><strong style="font-size:${standalone ? 40 : 16}px">Digistorify</strong><br><span style="opacity:.75">digistorify.com</span></div>
-        <div style="opacity:.75">2026/27 edition</div>
-      </div>
-    </div>
+  <div class="cover" style="width:${standalone ? '1200px' : '210mm'};height:${standalone ? '1500px' : '297mm'};background:${dark};color:#fff;position:relative;overflow:hidden;font-family:'Segoe UI',Arial,sans-serif;${standalone ? '' : 'break-after:page;'}">
+    ${inner}
   </div>`;
 }
 
@@ -704,7 +781,7 @@ function withChapterPhotos(body, photos) {
 function bookHtml(spec, md, stats, pages, images = []) {
   const toc = [];
   const body = withChapterPhotos(mdToHtml(md.replace(/^#\s+.*\n/, ''), toc), images.slice(1));
-  const pal = palette(spec.category);
+  const pal = productPalette(spec);
   const credits = images.length
     ? ` Photography: ${[...new Map(images.map((i) => [i.author, i])).values()].map((i) => `<a href="${esc(i.authorUrl)}" style="color:inherit">${esc(i.author)}</a>`).join(', ')} on <a href="https://unsplash.com/?utm_source=digistorify&utm_medium=referral" style="color:inherit">Unsplash</a>.`
     : '';
@@ -742,7 +819,7 @@ function previewSections(md) {
 function spec_label_for(md) { return /^:::template/m.test(md) ? 'Inside: copy-ready templates' : 'Inside: step-by-step checklists'; }
 
 function previewHtml(spec, block, label) {
-  const pal = palette(spec.category);
+  const pal = productPalette(spec);
   // Scroll the page so the first rich element (worksheet/table/template) sits near the top.
   const html = mdToHtml(block);
   return `<!doctype html><html><head><meta charset="utf-8"><style>${baseCss(pal)}
@@ -924,7 +1001,13 @@ async function publishOne(spec, { draft, update = false }) {
   const existing = await sb(`/rest/v1/products?select=id,vendor_id,is_published,published_at&slug=eq.${encodeURIComponent(spec.slug)}`);
   const updating = existing.length > 0;
   if (updating && !update) throw new Error('a product with this slug already exists (use --update to refresh it)');
-  if (updating && existing[0].vendor_id) throw new Error('refusing to update: that slug belongs to a vendor, not a first-party product');
+  if (updating && existing[0].vendor_id) {
+    const house = await sb(`/rest/v1/house_stores?select=vendor_id&vendor_id=eq.${existing[0].vendor_id}`).catch((err) => {
+      if (/PGRST205/.test(err.message)) throw new Error('product sits in a vendor store and the house_stores migration is not applied, so it cannot be verified as a house store');
+      throw err;
+    });
+    if (!house.length) throw new Error('refusing to update: that slug belongs to an independent seller, not a first-party or house-store product');
+  }
 
   const settings = await sb('/rest/v1/site_settings?select=max_product_file_bytes&id=eq.1');
   const cap = Number(settings[0]?.max_product_file_bytes || 5242880);
