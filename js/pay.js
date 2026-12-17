@@ -11,6 +11,7 @@ import { supabase } from './client.js';
 import { CONFIG } from './config.js';
 import { escapeHtml, finishPageLoader, getAccount, mountFooter, mountHeader, renderIcons, setButtonLoading, toast, redirectToAuth } from './ui.js';
 import { formatCurrency } from './currency.js';
+import { COUNTRIES } from './geo.js';
 
 const q = new URLSearchParams(location.search);
 const kind = q.get('funding') ? 'funding' : 'order';
@@ -34,6 +35,17 @@ const COIN_LABELS = {
   usdc: 'USDC', btc: 'Bitcoin (BTC)', eth: 'Ethereum (ETH)', sol: 'Solana (SOL)', ltc: 'Litecoin (LTC)', trx: 'TRON (TRX)',
   bnbbsc: 'BNB (BEP20)', doge: 'Dogecoin (DOGE)', ton: 'Toncoin (TON)', xrp: 'XRP',
 };
+/** Currencies in which Flutterwave offers mobile money and/or bank transfer (mirrors FW_MOMO + FW_BANK_CURRENCIES). */
+const LOCAL_METHOD_CURRENCIES = ['GHS', 'NGN', 'KES', 'UGX', 'RWF', 'TZS', 'ZMW', 'XOF', 'XAF'];
+/**
+ * Device timezone → country, used only when the buyer has no country on file.
+ * Shared zones (Africa/Abidjan covers several countries) are left out on purpose.
+ */
+const TZ_COUNTRY = {
+  'Africa/Accra': 'GH', 'Africa/Lagos': 'NG', 'Africa/Nairobi': 'KE', 'Africa/Kampala': 'UG', 'Africa/Kigali': 'RW',
+  'Africa/Dar_es_Salaam': 'TZ', 'Africa/Lusaka': 'ZM', 'Africa/Douala': 'CM', 'Africa/Dakar': 'SN',
+};
+let localCurrency = null; // the buyer's own currency when it unlocks mobile money / bank transfer
 const MOMO_LABELS = { MTN: 'MTN MoMo', VODAFONE: 'Telecel (Vodafone) Cash', AIRTELTIGO: 'AirtelTigo Money', MPESA: 'M-Pesa', AIRTEL: 'Airtel Money', VODACOM: 'Vodacom M-Pesa', TIGO: 'Tigo Pesa', HALOTEL: 'Halopesa', ZAMTEL: 'Zamtel Kwacha', ORANGE: 'Orange Money', MOOV: 'Moov Money', WAVE: 'Wave' };
 
 /* --------------------------------------------------------------------------
@@ -137,6 +149,16 @@ function applyMethodAvailability() {
     const first = Object.keys(avail).find((k) => avail[k]);
     if (first) selectMethod(first);
   }
+  // Mobile money and bank transfer only exist in local currencies: say how to unlock them.
+  const hint = $('#fw-local-hint');
+  if (hint) {
+    const locked = !avail.mobile_money && !avail.bank_transfer;
+    hint.innerHTML = !locked ? '' : localCurrency
+      ? `Paying with mobile money or bank transfer? <button type="button" class="pay-copy" data-local-currency="${localCurrency}">Pay in ${localCurrency}</button>`
+      : 'Paying with mobile money or bank transfer? Choose your local currency (GHS, NGN, KES, UGX…) under <b>Pay in</b>.';
+    show(hint, locked);
+  }
+
   const none = !Object.values(avail).some(Boolean);
   const warn = $('#fw-unavailable');
   warn.textContent = none ? `No payment methods support ${quote?.currency}. Choose another currency.` : '';
@@ -465,6 +487,33 @@ async function authorize() {
 /* --------------------------------------------------------------------------
    Boot
    -------------------------------------------------------------------------- */
+function countryFrom(text) {
+  const raw = String(text || '').trim().toLowerCase();
+  if (!raw) return null;
+  return COUNTRIES.find((c) => c.code !== 'OTHER' && (c.code.toLowerCase() === raw || c.name.toLowerCase() === raw)) || null;
+}
+
+/**
+ * The buyer's local currency, if paying in it unlocks mobile money or bank
+ * transfer. The first country we know wins: the order's billing country, then
+ * the profile, then the device timezone.
+ */
+async function buyerLocalCurrency(profile) {
+  let country = null;
+  if (kind === 'order') {
+    const { data } = await supabase.from('orders').select('billing').eq('id', targetId).maybeSingle();
+    country = countryFrom(data?.billing?.country);
+  }
+  country ||= countryFrom(profile?.country);
+  if (!country) {
+    let tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { /* no Intl */ }
+    country = countryFrom(TZ_COUNTRY[tz]);
+  }
+  const cur = country?.currency;
+  return cur && LOCAL_METHOD_CURRENCIES.includes(cur) && summary.currencies.includes(cur) ? cur : null;
+}
+
 function showEmpty(title, copy) {
   show($('#pay-grid'), false);
   $('#pay-empty-title').textContent = title;
@@ -479,7 +528,7 @@ async function boot() {
   mountFooter();
   if (kind === 'funding') show($('#checkout-progress'), false);
 
-  const { user } = await getAccount();
+  const { user, profile } = await getAccount();
   if (!user) {
     redirectToAuth('signin');
     return;
@@ -509,6 +558,12 @@ async function boot() {
   $('#pay-go').addEventListener('click', pay);
   $('#auth-submit').addEventListener('click', authorize);
   $('#auth-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); authorize(); } });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-local-currency]');
+    if (!b) return;
+    $('#pay-currency').value = b.dataset.localCurrency;
+    refreshQuote();
+  });
   document.addEventListener('click', async (e) => {
     const b = e.target.closest('[data-copy]');
     if (!b) return;
@@ -516,6 +571,8 @@ async function boot() {
   });
 
   // Default to a currency that unlocks local methods for the buyer's country, if we know it.
+  localCurrency = await buyerLocalCurrency(profile).catch(() => null);
+  if (localCurrency && !LOCAL_METHOD_CURRENCIES.includes(summary.currency)) $('#pay-currency').value = localCurrency;
   await refreshQuote();
 
   if (returnState === 'failed') banner('Your bank did not approve that payment. Try again or choose another method.', 'error');
