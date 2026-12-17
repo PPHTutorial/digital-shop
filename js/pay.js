@@ -12,6 +12,7 @@ import { CONFIG } from './config.js';
 import { escapeHtml, finishPageLoader, getAccount, mountFooter, mountHeader, renderIcons, setButtonLoading, toast, redirectToAuth } from './ui.js';
 import { formatCurrency } from './currency.js';
 import { COUNTRIES } from './geo.js';
+import { refreshSelect } from './select.js';
 
 const q = new URLSearchParams(location.search);
 const kind = q.get('funding') ? 'funding' : 'order';
@@ -46,6 +47,13 @@ const TZ_COUNTRY = {
   'Africa/Dar_es_Salaam': 'TZ', 'Africa/Lusaka': 'ZM', 'Africa/Douala': 'CM', 'Africa/Dakar': 'SN',
 };
 let localCurrency = null; // the buyer's own currency when it unlocks mobile money / bank transfer
+
+/** Sets "Pay in" from code; the styled dropdown only follows clicks, so it is told to re-read. */
+function setPayCurrency(cur) {
+  const sel = document.querySelector('#pay-currency');
+  sel.value = cur;
+  refreshSelect(sel);
+}
 const MOMO_LABELS = { MTN: 'MTN MoMo', VODAFONE: 'Telecel (Vodafone) Cash', AIRTELTIGO: 'AirtelTigo Money', MPESA: 'M-Pesa', AIRTEL: 'Airtel Money', VODACOM: 'Vodacom M-Pesa', TIGO: 'Tigo Pesa', HALOTEL: 'Halopesa', ZAMTEL: 'Zamtel Kwacha', ORANGE: 'Orange Money', MOOV: 'Moov Money', WAVE: 'Wave' };
 
 /* --------------------------------------------------------------------------
@@ -561,7 +569,7 @@ async function boot() {
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-local-currency]');
     if (!b) return;
-    $('#pay-currency').value = b.dataset.localCurrency;
+    setPayCurrency(b.dataset.localCurrency);
     refreshQuote();
   });
   document.addEventListener('click', async (e) => {
@@ -572,7 +580,7 @@ async function boot() {
 
   // Default to a currency that unlocks local methods for the buyer's country, if we know it.
   localCurrency = await buyerLocalCurrency(profile).catch(() => null);
-  if (localCurrency && !LOCAL_METHOD_CURRENCIES.includes(summary.currency)) $('#pay-currency').value = localCurrency;
+  if (localCurrency && !LOCAL_METHOD_CURRENCIES.includes(summary.currency)) setPayCurrency(localCurrency);
   await refreshQuote();
 
   if (returnState === 'failed') banner('Your bank did not approve that payment. Try again or choose another method.', 'error');
