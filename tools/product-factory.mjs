@@ -703,10 +703,17 @@ async function pickPhotos(spec, dir, want = 3) {
   const secondary = new Set([...wordsOf(spec.title), ...wordsOf((spec.tags || []).join(' '))].map(stemWord));
   const score = (p) => {
     if (/black and white|monochrome|grayscale|greyscale/.test(p.text)) return 0; // clashes with colour covers
+    // Whole-word matching on stems: a substring test let "car" match
+    // "headscarf" and "card", putting a meal photo on a car manual.
+    const words = new Set(p.text.split(/[^a-z0-9]+/).filter(Boolean).map(stemWord));
     let s = 0;
-    for (const w of primary) if (p.text.includes(w)) s += 2;
-    for (const w of secondary) if (!primary.has(w) && p.text.includes(w)) s += 1;
+    let prim = 0;
+    for (const w of primary) if (words.has(w)) { s += 2; prim += 1; }
+    for (const w of secondary) if (!primary.has(w) && words.has(w)) s += 1;
     if (s === 0) return 0;
+    // Title/tag-only matches (e.g. an abstract "youtube banner" wallpaper)
+    // never count as strong picks: they only fill gaps via ranked(1).
+    if (!prim) s = Math.min(s, 1);
     return s + (AUDIENCE.test(p.text) ? 1.5 : 0) + Math.min(p.likes, 500) / 1000;
   };
   const ranked = (min = 2) => pool.photos.filter((p) => !taken.has(p.id)).map((p) => ({ p, s: score(p) }))
