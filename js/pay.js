@@ -43,7 +43,11 @@ const networkLogo = (country, n) => (n in (NETWORK_LOGO_BY_COUNTRY[country] || {
 const COIN_LOGO = { usdttrc20: 'usdt', usdtbsc: 'usdt', usdterc20: 'usdt', usdc: 'usdc', btc: 'btc', eth: 'eth', sol: 'sol', ltc: 'ltc', trx: 'trx', bnbbsc: 'bnb', doge: 'doge', ton: 'ton', xrp: 'xrp' };
 const CARD_LOGO = { VISA: 'visa', MASTERCARD: 'mastercard', VERVE: 'verve', AMEX: 'amex' };
 
-/** Value of the checked tile in a radio-tile group (networks, coins). */
+/**
+ * Value of the checked tile in a radio-tile group (networks, coins). Tile
+ * radios carry data-enhanced="true" so ui.js doesn't add its own radio dot:
+ * the tile's border already shows the choice.
+ */
 const tileValue = (sel) => document.querySelector(`${sel} input:checked`)?.value || '';
 
 const COIN_LABELS = {
@@ -160,7 +164,7 @@ function renderSummary() {
   $('#crypto-coin').innerHTML = s.coins.map((c, i) => {
     const [name, chain = ''] = String(COIN_LABELS[c] || c.toUpperCase()).split(' · ');
     return `<label class="pay-tile">
-      <input type="radio" name="crypto-coin" value="${escapeHtml(c)}" ${i === 0 ? 'checked' : ''}>
+      <input type="radio" name="crypto-coin" value="${escapeHtml(c)}" data-enhanced="true" ${i === 0 ? 'checked' : ''}>
       <span class="pay-tile__logo">${logoOrBadge(COIN_LOGO[c], name)}</span>
       <span class="pay-tile__text"><span class="pay-tile__name">${escapeHtml(name)}</span>${chain ? `<span class="pay-tile__sub">${escapeHtml(chain)}</span>` : ''}</span>
     </label>`;
@@ -237,7 +241,7 @@ function renderMomoNetworks(countries) {
   const keep = tileValue('#momo-network');
   const pick = c.networks.includes(keep) ? keep : c.networks[0];
   $('#momo-network').innerHTML = c.networks.map((n) => `<label class="pay-tile">
-      <input type="radio" name="momo-network" value="${escapeHtml(n)}" ${n === pick ? 'checked' : ''}>
+      <input type="radio" name="momo-network" value="${escapeHtml(n)}" data-enhanced="true" ${n === pick ? 'checked' : ''}>
       <span class="pay-tile__logo">${logoOrBadge(networkLogo(c.code, n), momoLabel(c.code, n))}</span>
       <span class="pay-tile__name">${escapeHtml(momoLabel(c.code, n))}</span>
     </label>`).join('');
