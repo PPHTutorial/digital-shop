@@ -7,7 +7,8 @@
  *   node tools/product-factory.mjs status              where every queued product is in the pipeline
  *   node tools/product-factory.mjs generate [--limit=N] [--slug=x] [--concurrency=N]
  *   node tools/product-factory.mjs render   [--slug=x]
- *   node tools/product-factory.mjs publish  [--slug=x] [--draft]
+ *   node tools/product-factory.mjs publish  [--slug=x] [--draft] [--update] [--vendor=<house-store-slug>]
+ *   node tools/product-factory.mjs assign   --vendor=<house-store-slug|first-party> [--slug=x]
  *   node tools/product-factory.mjs blog     [--limit=N]
  *   node tools/product-factory.mjs all      [--limit=N]  generate → render → publish → blog
  *
@@ -773,6 +774,24 @@ ${spec.audience.charAt(0).toUpperCase() + spec.audience.slice(1)}.
 - Created by the Digistorify Studio with AI-assisted drafting. General education only, not professional legal, tax, financial, medical or immigration advice.`;
 }
 
+/**
+ * Resolve a house store by slug. Factory products may only go to first-party
+ * (no vendor) or a store an admin has marked as a house store — never into an
+ * independent seller's storefront.
+ */
+const vendorCache = new Map();
+async function resolveHouseStore(slug) {
+  if (!slug) return null;
+  if (vendorCache.has(slug)) return vendorCache.get(slug);
+  const [v] = await sb(`/rest/v1/vendors?select=id,display_name,status&slug=eq.${encodeURIComponent(slug)}`);
+  if (!v) throw new Error(`no store with slug "${slug}"`);
+  if (v.status !== 'approved') throw new Error(`store "${v.display_name}" is not approved`);
+  const house = await sb(`/rest/v1/house_stores?select=vendor_id&vendor_id=eq.${v.id}`);
+  if (!house.length) throw new Error(`"${v.display_name}" is not marked as a house store (Admin → Stores → Mark as house store)`);
+  vendorCache.set(slug, v);
+  return v;
+}
+
 async function publishOne(spec, { draft, update = false }) {
   const dir = dirOf(spec.slug);
   const meta = await readJson(path.join(dir, 'meta.json'), {});
@@ -824,7 +843,7 @@ async function publishOne(spec, { draft, update = false }) {
     [row] = await sb('/rest/v1/products', {
       method: 'POST',
       headers: { prefer: 'return=representation' },
-      body: { ...fields, slug: spec.slug, is_published: !draft, published_at: draft ? null : new Date().toISOString(), vendor_id: null },
+      body: { ...fields, slug: spec.slug, is_published: !draft, published_at: draft ? null : new Date().toISOString(), vendor_id: (await resolveHouseStore(flag('vendor') || spec.vendor))?.id ?? null },
     });
   }
   const prev = await readJson(path.join(dir, 'published.json'), {});
@@ -846,6 +865,27 @@ async function cmdPublish() {
     } catch (err) {
       console.log(`  ✗ ${spec.slug} — ${err.message.split('\n')[0]}`);
     }
+  }
+}
+
+/**
+ * assign --vendor=<house-store-slug> [--slug=x]   move published factory products to a house store
+ * assign --vendor=first-party [--slug=x]          move them back to first-party
+ */
+async function cmdAssign() {
+  serviceKey();
+  const target = flag('vendor');
+  if (!target || target === true) throw new Error('usage: assign --vendor=<house-store-slug|first-party> [--slug=x]');
+  const vendor = target === 'first-party' ? null : await resolveHouseStore(target);
+  const houseIds = new Set((await sb('/rest/v1/house_stores?select=vendor_id')).map((h) => h.vendor_id));
+  for (const spec of await readQueue()) {
+    const pub = await readJson(path.join(dirOf(spec.slug), 'published.json'));
+    if (!pub) continue;
+    const [row] = await sb(`/rest/v1/products?select=id,vendor_id,is_ad&id=eq.${pub.id}`);
+    if (!row) { console.log(`  ✗ ${spec.slug} — no longer exists`); continue; }
+    if (row.vendor_id && !houseIds.has(row.vendor_id)) { console.log(`  ✗ ${spec.slug} — belongs to an independent seller; skipped`); continue; }
+    await sb(`/rest/v1/products?id=eq.${row.id}`, { method: 'PATCH', body: { vendor_id: vendor?.id ?? null, updated_at: new Date().toISOString() } });
+    console.log(`  ✓ ${spec.slug} → ${vendor ? vendor.display_name : 'first-party'}`);
   }
 }
 
@@ -964,11 +1004,12 @@ const commands = {
   generate: cmdGenerate,
   render: cmdRender,
   publish: cmdPublish,
+  assign: cmdAssign,
   blog: cmdBlog,
   all: async () => { await cmdGenerate(); await cmdRender(); await cmdPublish(); await cmdBlog(); },
 };
 if (!commands[cmd]) {
-  console.log('usage: node tools/product-factory.mjs <research|status|generate|render|publish|blog|all> [--limit=N] [--slug=x] [--draft]');
+  console.log('usage: node tools/product-factory.mjs <research|status|generate|render|publish|assign|blog|all> [--limit=N] [--slug=x] [--draft]');
   process.exit(1);
 }
 await commands[cmd]();

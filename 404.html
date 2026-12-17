@@ -4,6 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <!-- GitHub Pages serves this file at ANY missing path (e.g. /product/x/y), so
+       every relative URL (CSS, JS, header links) must resolve from the root. -->
+  <base href="/">
 <!-- managed:head:start (tools/harden-pages.mjs) -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://esm.sh 'sha256-LGgC31/7Ke1d/HBhP8YXEzGDFDB9rNhuRP11TDAE5rc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://synnepvvxpluoydkmphb.supabase.co wss://synnepvvxpluoydkmphb.supabase.co https://synnepvvxpluoydkmphb.functions.supabase.co https://esm.sh https://open.er-api.com; frame-src 'self' blob: https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">

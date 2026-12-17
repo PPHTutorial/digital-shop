@@ -376,13 +376,17 @@ async function loadGovernance() {
 }
 
 async function loadPlatformAnalytics() {
-  const [{ data: vendorsAll }, { data: campaigns }, { data: walletTx }] = await Promise.all([
+  const [{ data: vendorsAll }, { data: campaigns }, { data: walletTx }, { data: houseRows }] = await Promise.all([
     supabase.from('vendors').select('id,user_id,slug,display_name,status,applied_at,approved_at,commission_rate,payout_currency,country,total_sales_count,bio'),
     supabase.from('ad_campaigns').select('id,name,status,spend,budget,currency,created_at').order('spend', { ascending: false }),
     supabase.from('ad_wallet_transactions').select('amount,type,created_at').eq('type', 'spend').order('created_at', { ascending: false }).limit(2000),
+    // Admin-only (RLS); an older database without the table just yields no rows.
+    supabase.from('house_stores').select('vendor_id,note'),
   ]);
   storesState.vendors = vendorsAll || [];
+  storesState.house = new Map((houseRows || []).map((h) => [h.vendor_id, h.note || '']));
   paintStores();
+  paintProducts(); // the Store column and "Assign to store" depend on house stores
 
   const vendors = vendorsAll || [];
   const admins = governanceProfiles.filter((p) => p.role === 'admin');
@@ -928,6 +932,13 @@ function paintProducts() {
       },
       { key: 'price', label: 'Price', render: (p) => p.original_price ? `<span style="text-decoration:line-through;color:var(--text-soft);font-size:.72rem">${money(p.original_price, p.currency)}</span> <strong>${money(p.price, p.currency)}</strong>` : `<strong>${money(p.price, p.currency)}</strong>` },
       { key: 'slug', label: 'Slug', render: (p) => `<span style="font-family:var(--font-mono);font-size:.72rem;color:var(--text-muted)">${escapeHtml(p.slug || '—')}</span>` },
+      {
+        key: 'vendor_id', label: 'Store', render: (p) => {
+          if (!p.vendor_id) return '<span style="font-size:.75rem;color:var(--text-muted)">First-party</span>';
+          const v = storesState.vendors.find((s) => s.id === p.vendor_id);
+          return `<span style="font-size:.75rem">${escapeHtml(v?.display_name || 'Seller')}${storesState.house.has(p.vendor_id) ? ' <span style="color:var(--text-soft)">(house)</span>' : ''}</span>`;
+        },
+      },
       { key: 'is_published', label: 'Status', render: (p) => statusBadge(p.is_published ? 'published' : 'draft') },
       { key: 'is_featured', label: 'Featured', render: (p) => p.is_featured ? '<span class="catalog-card__badge catalog-card__badge--featured">Featured</span>' : '<span style="color:var(--text-soft);font-size:.75rem">—</span>' },
     ],
@@ -940,6 +951,9 @@ function paintProducts() {
       { label: 'View product page', icon: 'external-link', act: 'view', id: p.slug || p.id },
       { label: 'Edit product', icon: 'pencil', act: 'edit', id: p.id },
       { label: 'Copy checkout link', icon: 'link', act: 'copy', id: p.slug || p.id },
+      ...(!p.is_ad && hasPerm('manage_admins') && (!p.vendor_id || storesState.house.has(p.vendor_id))
+        ? [{ label: 'Assign to store…', icon: 'store', act: 'assign', id: p.id }]
+        : []),
       ...(p.is_ad && p.ad_status === 'active'
         ? [{ label: 'Remove ad listing', icon: 'shield-x', act: 'removead', id: p.id }]
         : []),
@@ -956,6 +970,7 @@ function paintProducts() {
       toast('Checkout link copied.');
     },
     edit: (id) => openProductModal(productsState.products.find((p) => p.id === id)),
+    assign: (id) => openAssignStoreModal(productsState.products.find((p) => p.id === id)),
     removead: (id) => openAdTakedownModal(productsState.products.find((p) => p.id === id)),
     del: async (id) => {
       const ok = await confirmDialog({ title: 'Delete this product?', body: 'This removes it from the catalog permanently. Past orders are unaffected.', confirmLabel: 'Delete product' });
@@ -1567,7 +1582,7 @@ document.querySelector('#new-promo')?.addEventListener('click', () => openPromoM
    application Moderation Queue, which keeps owning pending/rejected).
    ========================================================================== */
 
-let storesState = { page: 1, pageSize: 10, vendors: [] };
+let storesState = { page: 1, pageSize: 10, vendors: [], house: new Map() };
 
 function paintStores() {
   const host = document.querySelector('#stores-table');
@@ -1579,7 +1594,7 @@ function paintStores() {
 
   renderDataTable(host, {
     columns: [
-      { key: 'display_name', label: 'Store', render: (v) => `<strong style="display:block;color:var(--text)">${escapeHtml(v.display_name)}</strong>` },
+      { key: 'display_name', label: 'Store', render: (v) => `<strong style="display:block;color:var(--text)">${escapeHtml(v.display_name)}</strong>${storesState.house.has(v.id) ? '<span style="font-size:.68rem;color:var(--text-muted)">House store · only admins see this</span>' : ''}` },
       { key: 'status', label: 'Status', render: (v) => statusBadge(v.status) },
       { key: 'applied_at', label: 'Applied', render: (v) => shortDate(v.applied_at) },
       { key: 'approved_at', label: 'Approved', render: (v) => shortDate(v.approved_at) },
@@ -1596,6 +1611,11 @@ function paintStores() {
       if (canManage) {
         items.push({ label: 'Adjust commission', icon: 'percent', act: 'commission', id: v.id });
         items.push({ label: 'Message seller', icon: 'mail', act: 'message', id: v.id });
+        if (hasPerm('manage_admins') && v.status === 'approved') {
+          items.push(storesState.house.has(v.id)
+            ? { label: 'Unmark house store', icon: 'home', act: 'unhouse', id: v.id }
+            : { label: 'Mark as house store', icon: 'home', act: 'house', id: v.id });
+        }
         items.push({ sep: true });
         items.push(v.status === 'approved'
           ? { label: 'Suspend store', icon: 'ban', act: 'suspend', id: v.id, danger: true }
@@ -1614,6 +1634,65 @@ function paintStores() {
     message: (id) => openStoreMessageModal(findStore(id)),
     suspend: (id) => openStoreStatusModal(findStore(id), 'suspended'),
     reinstate: (id) => openStoreStatusModal(findStore(id), 'approved'),
+    house: (id) => setHouseStore(findStore(id), true),
+    unhouse: (id) => setHouseStore(findStore(id), false),
+  });
+}
+
+/**
+ * House stores are vendor accounts the operator owns; only they can receive
+ * studio-made products via "Assign to store". The flag lives in the admin-only
+ * house_stores table, so it never shows on the public storefront.
+ */
+async function setHouseStore(vendor, isHouse) {
+  if (!vendor) return;
+  const ok = await confirmDialog({
+    title: isHouse ? `Mark “${vendor.display_name}” as a house store?` : `Unmark “${vendor.display_name}”?`,
+    body: isHouse
+      ? 'Use this only for storefronts you own. Admins can then assign first-party products to it. Buyers never see this flag; sales are booked to the store like any other seller.'
+      : 'It becomes an ordinary seller store again. Move its products back to first-party or another house store first.',
+    confirmLabel: isHouse ? 'Mark as house store' : 'Unmark',
+  });
+  if (!ok) return;
+  const { error } = await supabase.rpc('admin_set_house_store', { p_vendor_id: vendor.id, p_is_house: isHouse });
+  if (error) { toast(error.message, 'error'); return; }
+  toast(isHouse ? 'Marked as a house store.' : 'House store flag removed.');
+  await loadPlatformAnalytics();
+}
+
+/** Move a product between first-party and the operator's house stores. */
+function openAssignStoreModal(p) {
+  if (!p) return;
+  const houses = storesState.vendors.filter((v) => storesState.house.has(v.id) && v.status === 'approved');
+  const options = [
+    `<option value=""${p.vendor_id ? '' : ' selected'}>Digistorify Official (first-party)</option>`,
+    ...houses.map((v) => `<option value="${escapeHtml(v.id)}"${v.id === p.vendor_id ? ' selected' : ''}>${escapeHtml(v.display_name)}</option>`),
+  ].join('');
+  const { dialog } = openModal({
+    id: 'assign-store-modal',
+    title: `Assign “${p.title}”`,
+    body: `
+      <form id="assign-store-form">
+        <p style="font-size:.84rem;color:var(--text-muted)">Choose which storefront sells this product. Sales from the next paid order on are credited to that store; past orders are unaffected.</p>
+        ${houses.length ? '' : '<p style="font-size:.84rem;color:var(--text-muted);margin-top:10px">No house stores yet. Create a seller account you own, approve its store, then use <strong>Stores → Mark as house store</strong>.</p>'}
+        <label class="adm-field" style="margin-top:14px"><span class="label">Storefront</span><select class="field" name="vendor">${options}</select></label>
+        <p id="assign-store-feedback" class="status-line text-xs my-0" style="margin-top:10px"></p>
+      </form>`,
+    footer: `<button type="button" class="button" data-uk-cancel>Cancel</button><button type="submit" form="assign-store-form" class="button button-primary">Assign</button>`,
+  });
+  dialog.querySelector('[data-uk-cancel]').addEventListener('click', () => dialog.close());
+  dialog.querySelector('#assign-store-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const button = dialog.querySelector('button[form="assign-store-form"]');
+    const feedback = dialog.querySelector('#assign-store-feedback');
+    const vendorId = event.currentTarget.elements.vendor.value || null;
+    setBusy(button, true, 'Assigning…');
+    const { error } = await supabase.rpc('admin_assign_product', { p_product_id: p.id, p_vendor_id: vendorId });
+    setBusy(button, false);
+    if (error) { feedback.textContent = error.message; feedback.className = 'status-line error text-xs my-0'; return; }
+    dialog.close();
+    toast('Product assigned.');
+    await loadOverview(true);
   });
 }
 
