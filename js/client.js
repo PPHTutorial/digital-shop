@@ -6,12 +6,24 @@ import { CONFIG } from './config.js';
  * refreshes through a navigator.locks lock shared by every tab of the site. If
  * one tab ever holds it forever (a frozen tab, or a callback that re-enters the
  * client), every Supabase request in every tab queues behind it and pages hang
- * on their loader. After LOCK_WAIT_MS we proceed without the lock instead: a
- * rare duplicate refresh is far better than a dead site.
+ * on their loader.
+ *
+ * Here a page waits at most LOCK_WAIT_MS for the lock. If that ever times out,
+ * the lock is treated as stuck for the rest of this page's life: later calls
+ * take the lock only when it is free right now (ifAvailable) and otherwise run
+ * immediately, so a stuck tab costs one short delay, not one per request. A
+ * rare duplicate token refresh is far better than a dead site.
  */
-const LOCK_WAIT_MS = 10000;
+const LOCK_WAIT_MS = 3000;
+let lockLooksStuck = false;
+
 async function lockWithCeiling(name, _acquireTimeout, fn) {
   if (typeof navigator === 'undefined' || !navigator.locks?.request) return fn();
+
+  if (lockLooksStuck) {
+    return navigator.locks.request(name, { ifAvailable: true }, async (lock) => fn());
+  }
+
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), LOCK_WAIT_MS);
   try {
@@ -21,7 +33,8 @@ async function lockWithCeiling(name, _acquireTimeout, fn) {
     });
   } catch (err) {
     if (err?.name === 'AbortError') {
-      console.warn('[auth] session lock busy for 10s; continuing without it');
+      lockLooksStuck = true;
+      console.warn('[auth] session lock held by another tab; continuing without waiting for it');
       return fn();
     }
     throw err;
