@@ -49,6 +49,9 @@ async function api(action, extra = {}) {
       Authorization: `Bearer ${session?.access_token || ''}`,
     },
     body: JSON.stringify({ action, kind, id: targetId, ...extra }),
+    // A hung status/quote call must not freeze the page. 'start' and
+    // 'authorize' are never cut short: the charge may already exist.
+    ...(['start', 'authorize'].includes(action) ? {} : { signal: AbortSignal.timeout(25_000) }),
   });
   const body = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(body.error || `Payment service error (${res.status})`);
@@ -165,10 +168,28 @@ async function refreshQuote() {
   updateGoLabel();
 }
 
+/**
+ * The Pay button keeps its #pay-go-label span at all times: startPolling() and
+ * updateGoLabel() write into it. (The shared setButtonLoading() rewrites the
+ * button's contents, which deleted the span, so every in-app payment threw the
+ * moment it reached "approve on your phone" and the page never polled.)
+ */
+function setGoBusy(text) {
+  const btn = $('#pay-go');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span><span id="pay-go-label"></span>';
+  $('#pay-go-label').textContent = text;
+}
+
+function setGoIdle() {
+  $('#pay-go').innerHTML = '<span id="pay-go-label"></span>';
+  updateGoLabel();
+}
+
 function updateGoLabel() {
   const label = $('#pay-go-label');
   const btn = $('#pay-go');
-  if (!summary) return;
+  if (!summary || !label) return;
   btn.disabled = !summary.payable || busy;
   if (provider === 'nowpayments') {
     const coin = $('#crypto-coin').value;
@@ -365,7 +386,7 @@ function startPolling(ms) {
         hideNextBoxes();
         lockForm(false);
         summary.payable = true;
-        updateGoLabel();
+        setGoIdle();
         setError(s.reason === 'amount_mismatch'
           ? 'The amount received did not match. Our team has been notified and will contact you.'
           : 'The payment was declined or not completed. You can try again or choose another method.');
@@ -409,8 +430,7 @@ async function pay() {
   } catch (e) { setError(e.message); return; }
 
   busy = true;
-  const btn = $('#pay-go');
-  setButtonLoading(btn, true, provider === 'nowpayments' ? 'Creating payment address…' : 'Processing securely…');
+  setGoBusy(provider === 'nowpayments' ? 'Creating payment address…' : 'Processing securely…');
   try {
     const res = await api('start', payload);
     clearCardFields();
@@ -419,8 +439,8 @@ async function pay() {
     setError(e.message);
   } finally {
     busy = false;
-    setButtonLoading(btn, false);
-    if (!pollTimer) updateGoLabel();
+    // While polling, the button keeps its spinner and "Waiting for confirmation…".
+    if (!pollTimer) setGoIdle();
   }
 }
 
