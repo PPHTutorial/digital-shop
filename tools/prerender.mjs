@@ -129,7 +129,7 @@ function injectSocial(shell, social) {
     .map(([key]) => `  <link rel="me" href="${escapeHtml(social[key])}">`)
     .join('\n');
 
-  const footerNav = `<nav class="footer-social" aria-label="DigiStore on social media">`
+  const footerNav = `<nav class="footer-social" aria-label="Digistorify on social media">`
     + entries
       .map(([key, label]) =>
         `<a href="${escapeHtml(social[key])}" target="_blank" rel="noopener noreferrer me" `
@@ -209,7 +209,7 @@ function renderPost(shell, post) {
 
   const safeBody = sanitizeArticle(body);
   html = headMeta(html, {
-    title: `${post.seo_title || post.title} | DigiStore Journal`,
+    title: `${post.seo_title || post.title} | Digistorify Journal`,
     description: post.seo_description || post.excerpt,
     canonical: clean,
     jsonLd: {
@@ -226,8 +226,8 @@ function renderPost(shell, post) {
           inLanguage: 'en',
           wordCount: wordCount(safeBody),
           ...(Array.isArray(post.tags) && post.tags.length ? { keywords: post.tags.join(', '), articleSection: post.tags[0] } : {}),
-          author: { '@type': 'Organization', name: 'DigiStore Editorial', url: `${SITE}/about` },
-          publisher: { '@id': `${SITE}/#organization`, '@type': 'Organization', name: 'DigiStore', logo: { '@type': 'ImageObject', url: `${SITE}/img/brand/icon-512.png` } },
+          author: { '@type': 'Organization', name: 'Digistorify Editorial', url: `${SITE}/about` },
+          publisher: { '@id': `${SITE}/#organization`, '@type': 'Organization', name: 'Digistorify', logo: { '@type': 'ImageObject', url: `${SITE}/img/brand/icon-512.png` } },
           mainEntityOfPage: clean,
           isPartOf: { '@id': `${SITE}/#website` },
         },
@@ -277,7 +277,7 @@ function renderProduct(shell, p) {
   let html = shell.replace(PAGE_LOADER, '');
 
   html = headMeta(html, {
-    title: `${p.title} | DigiStore`,
+    title: `${p.title} | Digistorify`,
     description: p.short_description,
     canonical: clean,
     jsonLd: {
@@ -291,13 +291,13 @@ function renderProduct(shell, p) {
       description: p.short_description || '',
       image: p.cover_url || `${SITE}/img/brand/og-image.png`,
       category: p.category || undefined,
-      brand: { '@type': 'Brand', name: 'DigiStore' },
+      brand: { '@type': 'Brand', name: 'Digistorify' },
       offers: {
         '@type': 'Offer', price: Number(p.price).toFixed(2), priceCurrency: p.currency,
         availability: 'https://schema.org/InStock', url: clean,
         itemCondition: 'https://schema.org/NewCondition',
         priceValidUntil: new Date(Date.now() + 365 * 86_400_000).toISOString().slice(0, 10),
-        seller: { '@id': `${SITE}/#organization`, '@type': 'Organization', name: 'DigiStore' },
+        seller: { '@id': `${SITE}/#organization`, '@type': 'Organization', name: 'Digistorify' },
         hasMerchantReturnPolicy: {
           '@type': 'MerchantReturnPolicy',
           applicableCountry: 'US',

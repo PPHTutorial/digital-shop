@@ -41,10 +41,10 @@ const STATIC_PATHS = [
   { loc: '/affiliate', priority: '0.7', changefreq: 'monthly' },
 ];
 
-const CATEGORY_NAMES = [
-  'Ebooks & Guides', 'Software & Tools', 'Templates & Themes',
-  'Online Courses', 'Audio & Media', 'Design & Graphics',
-];
+// Category landing pages are derived from live products (see build()): only a
+// category with at least one published product is submitted. A hardcoded list
+// drifted from the real `categories` table, and an empty category page is thin
+// content Google files as a soft 404.
 
 const LEGAL_DOCS = [
   'terms', 'privacy', 'cookies', 'refunds', 'licence', 'acceptable-use',
@@ -90,13 +90,15 @@ function urlEntry({ loc, lastmod, changefreq, priority, image, imageTitle }) {
 async function build() {
   const creds = await resolveCredentials();
   const [products, posts] = await Promise.all([
-    fetchRows(creds, 'products?select=slug,id,title,cover_url,updated_at&is_published=eq.true'),
+    fetchRows(creds, 'products?select=slug,id,title,category,cover_url,updated_at&is_published=eq.true'),
     fetchRows(creds, 'blog_posts?select=slug,title,cover_url,updated_at&status=eq.published'),
   ]);
 
+  const categoryNames = [...new Set(products.map((row) => row.category?.trim()).filter(Boolean))].sort();
+
   const entries = [
     ...STATIC_PATHS.map((p) => ({ ...p, loc: `${SITE}${p.loc}` })),
-    ...CATEGORY_NAMES.map((name) => ({
+    ...categoryNames.map((name) => ({
       loc: `${SITE}/store?category=${encodeURIComponent(name)}`,
       changefreq: 'weekly',
       priority: '0.6',

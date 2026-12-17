@@ -1,6 +1,6 @@
 # Blog autopilot and search indexing
 
-DigiStore publishes AI-written journal posts on a schedule and tells search engines about every new or changed page automatically.
+Digistorify publishes AI-written journal posts on a schedule and tells search engines about every new or changed page automatically.
 
 ## How it fits together
 

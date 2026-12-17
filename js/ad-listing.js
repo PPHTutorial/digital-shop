@@ -4,7 +4,7 @@
  * A listing whose end product is an external URL rather than a file we deliver
  * is an ad. Ads never appear in the ordinary catalog: buyers only reach them
  * through the listing's own detail page (or a sponsored slot), where the CTA is
- * a click-through guarded by a "you're leaving DigiStore" interstitial instead
+ * a click-through guarded by a "you're leaving Digistorify" interstitial instead
  * of an Add to cart / checkout.
  *
  * Everything here is inert until CONFIG.ADS_LIVE is set — see js/config.js for
@@ -66,20 +66,20 @@ export function openLeavingInterstitial({ url, title = '' } = {}) {
   const host = destinationHost(url);
 
   const { dialog, close } = openModal({
-    title: 'You’re leaving DigiStore',
+    title: 'You’re leaving Digistorify',
     danger: true,
     body: `
       <div class="leaving-int">
-        <p class="leaving-int__lead">${title ? `<strong>${escapeHtml(title)}</strong> is an external listing. ` : ''}It sends you to a website DigiStore does not operate or control.</p>
+        <p class="leaving-int__lead">${title ? `<strong>${escapeHtml(title)}</strong> is an external listing. ` : ''}It sends you to a website Digistorify does not operate or control.</p>
         <p class="leaving-int__dest">${icon('external-link', 15)}<span>${escapeHtml(host)}</span></p>
         <ul class="leaving-int__tips">
-          <li>Never enter your DigiStore password or payment details on the site you land on.</li>
-          <li>DigiStore cannot verify, deliver, or refund anything obtained there.</li>
+          <li>Never enter your Digistorify password or payment details on the site you land on.</li>
+          <li>Digistorify cannot verify, deliver, or refund anything obtained there.</li>
           <li>Leave immediately if it asks you to install software or grant unusual permissions.</li>
         </ul>
       </div>`,
     footer: `
-      <button type="button" class="button" data-uk-cancel>Stay on DigiStore</button>
+      <button type="button" class="button" data-uk-cancel>Stay on Digistorify</button>
       <button type="button" class="button button-primary" data-uk-go>Continue to ${escapeHtml(host)}</button>
     `,
   });

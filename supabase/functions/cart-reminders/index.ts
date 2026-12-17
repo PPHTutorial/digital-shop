@@ -53,7 +53,7 @@ function render(d: Due, unsub: string) {
       <p style="margin:0 0 16px;font-size:15px;line-height:1.55">${escapeHtml(intro)}</p>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #dee5e4;border-bottom:1px solid #dee5e4">${rows}</table>${more}
       <p style="margin:20px 0 0"><a href="${escapeHtml(cartUrl)}" style="display:inline-block;background:#0f766e;color:#ffffff;font-weight:600;padding:12px 20px;border-radius:6px;text-decoration:none">Return to your cart</a></p>`,
-    footer: `You’re getting this because you opted in to emails from DigiStore. <a href="${escapeHtml(unsub)}" style="color:#738e8a">Unsubscribe</a> · <a href="${SITE_URL}/account" style="color:#738e8a">Email preferences</a>`,
+    footer: `You’re getting this because you opted in to emails from Digistorify. <a href="${escapeHtml(unsub)}" style="color:#738e8a">Unsubscribe</a> · <a href="${SITE_URL}/account" style="color:#738e8a">Email preferences</a>`,
   });
   const text = [
     `Hi ${first},`, '', intro, '',

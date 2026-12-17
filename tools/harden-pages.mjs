@@ -50,7 +50,10 @@ const ORG_GRAPH = {
     {
       '@type': 'Organization',
       '@id': `${SITE}/#organization`,
-      name: 'DigiStore',
+      name: 'Digistorify',
+      // The marketplace traded as "DigiStore" before the rename; alternateName
+      // ties searches for the old name to this entity (Knowledge Graph, site name).
+      alternateName: ['DigiStore', 'Digi Store', 'Digistorify.com'],
       url: `${SITE}/`,
       logo: { '@type': 'ImageObject', url: `${SITE}/img/brand/icon-512.png`, width: 512, height: 512 },
       description: 'Global marketplace for premium digital products — ebooks, templates, courses and software — with instant delivery and buyer protection.',
@@ -61,7 +64,8 @@ const ORG_GRAPH = {
       '@type': 'WebSite',
       '@id': `${SITE}/#website`,
       url: `${SITE}/`,
-      name: 'DigiStore',
+      name: 'Digistorify',
+      alternateName: ['DigiStore', 'Digistorify.com'],
       inLanguage: 'en',
       publisher: { '@id': `${SITE}/#organization` },
       potentialAction: {

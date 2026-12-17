@@ -116,7 +116,7 @@ function wireSubscribeForm() {
       if (status) { status.textContent = 'Unable to subscribe. Please try again.'; status.className = 'status-line error px-6 pb-4'; }
       toast('Unable to subscribe. Please try again.', 'error');
     } else {
-      if (status) { status.textContent = 'Thank you for subscribing to DigiStore updates!'; status.className = 'status-line success px-6 pb-4'; }
+      if (status) { status.textContent = 'Thank you for subscribing to Digistorify updates!'; status.className = 'status-line success px-6 pb-4'; }
       e.currentTarget.reset();
     }
   });
@@ -323,7 +323,7 @@ async function toggleSave() {
 
 async function shareArticle() {
   const url = window.location.href;
-  const title = document.querySelector('#blog-article-title')?.textContent || 'DigiStore Journal';
+  const title = document.querySelector('#blog-article-title')?.textContent || 'Digistorify Journal';
   if (navigator.share) {
     try { await navigator.share({ title, url }); } catch { /* user cancelled */ }
     return;
@@ -465,12 +465,12 @@ async function loadArticle(slug) {
 
   currentPostId = data.id;
 
-  document.title = `${data.title} | DigiStore Journal`;
+  document.title = `${data.title} | Digistorify Journal`;
   const descMeta = document.querySelector('meta[name="description"]');
   if (descMeta && data.excerpt) descMeta.setAttribute('content', data.excerpt);
-  document.querySelector('meta[property="og:title"]')?.setAttribute('content', `${data.title} | DigiStore`);
+  document.querySelector('meta[property="og:title"]')?.setAttribute('content', `${data.title} | Digistorify`);
   document.querySelector('meta[property="og:description"]')?.setAttribute('content', data.excerpt || '');
-  document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', `${data.title} | DigiStore`);
+  document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', `${data.title} | Digistorify`);
   document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', data.excerpt || '');
 
   // Articles live at /blog/<slug>; claim that as the canonical (otherwise
@@ -486,10 +486,10 @@ async function loadArticle(slug) {
     image: data.cover_url || `${SITE_ORIGIN}/img/brand/og-image.png`,
     datePublished: data.published_at,
     dateModified: data.published_at,
-    author: { '@type': 'Organization', name: 'DigiStore', url: SITE_ORIGIN },
+    author: { '@type': 'Organization', name: 'Digistorify', url: SITE_ORIGIN },
     publisher: {
       '@type': 'Organization',
-      name: 'DigiStore',
+      name: 'Digistorify',
       logo: { '@type': 'ImageObject', url: `${SITE_ORIGIN}/img/brand/icon-192.png` },
     },
     mainEntityOfPage: articleUrl,

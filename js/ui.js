@@ -541,7 +541,7 @@ export async function mountHeader() {
     drawer.setAttribute('aria-label', 'Menu');
     drawer.innerHTML = `
       <div class="mobile-drawer-head">
-        <strong>DigiStore</strong>
+        <strong>Digistorify</strong>
         <button id="mobile-menu-close" aria-label="Close menu">${icon('x', 22)}</button>
       </div>
       <nav>
@@ -764,7 +764,7 @@ export function mountFooter() {
     <div class="shell space-y-12">
       <div class="seller-strip">
         <div>
-          <span class="seller-strip__eyebrow">Sell on DigiStore</span>
+          <span class="seller-strip__eyebrow">Sell on Digistorify</span>
           <h3 class="seller-strip__title">Turn what you make into income</h3>
           <p class="seller-strip__body">
             Publish your templates, ebooks, courses or software. We handle checkout, payment
@@ -781,12 +781,12 @@ export function mountFooter() {
           <div class="flex items-center gap-3">
             <span class="brand-mark">D</span>
             <div>
-              <span class="text-xl font-bold tracking-tight" style="color:var(--text);font-family:var(--font-display)">DigiStore</span>
+              <span class="text-xl font-bold tracking-tight" style="color:var(--text);font-family:var(--font-display)">Digistorify</span>
               <span class="block text-[11px] font-medium uppercase tracking-wider" style="color:var(--text-muted)">by Codeink Technologies</span>
             </div>
           </div>
           <p class="text-xs leading-relaxed max-w-sm" style="color:var(--text-muted)">
-            DigiStore is a global marketplace for premium digital products — ebooks, software, templates, online courses and design assets — from verified independent creators. Human-reviewed listings, instant secure delivery, and buyer protection on every order.
+            Digistorify is a global marketplace for premium digital products — ebooks, software, templates, online courses and design assets — from verified independent creators. Human-reviewed listings, instant secure delivery, and buyer protection on every order.
           </p>
           <div class="pt-2 flex flex-wrap gap-2 items-center text-[11px]" style="color:var(--text-muted)">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md font-medium" style="background:var(--surface-sunken)">
@@ -857,7 +857,7 @@ export function mountFooter() {
       <div class="pt-8 flex flex-wrap items-center justify-between gap-6 text-xs" style="border-top:1px solid var(--border);color:var(--text-soft)">
         <div>
           <p>© ${year} <strong style="color:var(--text-muted)">Codeink Technologies</strong>. All rights reserved.</p>
-          <p class="text-[11px] mt-0.5">DigiStore is a registered digital-commerce platform operated by Codeink Technologies.</p>
+          <p class="text-[11px] mt-0.5">Digistorify is a registered digital-commerce platform operated by Codeink Technologies.</p>
           <div id="footer-social" class="footer-social"></div>
         </div>
         <div class="flex flex-wrap items-center gap-5 sm:gap-6">

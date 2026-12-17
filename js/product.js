@@ -130,7 +130,7 @@ function renderInfo() {
   document.querySelector('#pd-crumb-title').textContent = product.title;
   document.querySelector('#pd-crumb-category').textContent = product.category || 'Shop';
   document.querySelector('#pd-crumb-category').href = `./store?category=${encodeURIComponent(product.category || '')}`;
-  document.title = `${product.title} | DigiStore`;
+  document.title = `${product.title} | Digistorify`;
 
   // Products live at /product/<slug> — pin the canonical there (otherwise
   // Google folds every product into /product) and expose Product/Offer
@@ -139,9 +139,9 @@ function renderInfo() {
   setCanonical(productUrl);
   const descMeta = document.querySelector('meta[name="description"]');
   if (descMeta && product.short_description) descMeta.setAttribute('content', product.short_description);
-  document.querySelector('meta[property="og:title"]')?.setAttribute('content', `${product.title} | DigiStore`);
+  document.querySelector('meta[property="og:title"]')?.setAttribute('content', `${product.title} | Digistorify`);
   document.querySelector('meta[property="og:description"]')?.setAttribute('content', product.short_description || '');
-  document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', `${product.title} | DigiStore`);
+  document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', `${product.title} | Digistorify`);
   document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', product.short_description || '');
   setJsonLd({
     '@context': 'https://schema.org',
@@ -150,7 +150,7 @@ function renderInfo() {
     description: product.short_description || '',
     image: product.cover_url || `${SITE_ORIGIN}/img/brand/og-image.png`,
     category: product.category || undefined,
-    brand: { '@type': 'Brand', name: (vendor && vendor.display_name) || 'DigiStore' },
+    brand: { '@type': 'Brand', name: (vendor && vendor.display_name) || 'Digistorify' },
     offers: {
       '@type': 'Offer',
       price: Number(product.price).toFixed(2),
@@ -172,7 +172,7 @@ function renderInfo() {
     vendorLink.textContent = vendor.display_name;
     vendorLink.href = `./store?vendor=${encodeURIComponent(vendor.vendor_slug)}`;
   } else {
-    vendorLink.textContent = 'DigiStore Official';
+    vendorLink.textContent = 'Digistorify Official';
     vendorLink.removeAttribute('href');
   }
 
@@ -193,10 +193,10 @@ function renderInfo() {
     document.querySelector('#pd-price-save').classList.remove('hidden');
   }
   document.querySelector('#pd-price-note').textContent = adListing
-    ? 'External listing — you leave DigiStore to visit the seller’s own site. DigiStore does not process this transaction or deliver files for it.'
+    ? 'External listing — you leave Digistorify to visit the seller’s own site. Digistorify does not process this transaction or deliver files for it.'
     : product.delivery_note
       ? product.delivery_note
-      : 'Instant delivery to your secure DigiStore vault after payment.';
+      : 'Instant delivery to your secure Digistorify vault after payment.';
 
   const specs = [];
   specs.push({ icon: 'file-badge-2', label: 'License', value: (product.license_type || 'single-seat').replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) + ' License' });
@@ -240,7 +240,7 @@ function renderInfo() {
     ? renderMarkdown(product.description)
     : '<p>No description provided for this product yet.</p>';
   document.querySelector('#pd-description').classList.toggle('is-muted', !product.description);
-  document.querySelector('#pd-included').textContent = product.delivery_note || `${product.title} — delivered instantly as a ${product.file_type ? String(product.file_type).toUpperCase() : 'digital'} file to your DigiStore account after payment.`;
+  document.querySelector('#pd-included').textContent = product.delivery_note || `${product.title} — delivered instantly as a ${product.file_type ? String(product.file_type).toUpperCase() : 'digital'} file to your Digistorify account after payment.`;
 
   renderIcons();
 }

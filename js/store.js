@@ -94,7 +94,7 @@ function createCardHtml(p) {
   const discountPct = hasDiscount ? Math.round((1 - Number(p.price) / Number(p.original_price)) * 100) : 0;
   const href = `./product/${encodeURIComponent(p.slug || p.id)}`;
   const blurb = p.short_description || p.description || '';
-  const vendorLabel = p.vendor_id ? (p.vendor?.display_name || 'Marketplace Seller') : 'DigiStore Official';
+  const vendorLabel = p.vendor_id ? (p.vendor?.display_name || 'Marketplace Seller') : 'Digistorify Official';
 
   // The whole card is the link. A single stretched anchor covers it, so the
   // title, image, price and empty space all lead to checkout without nesting
@@ -637,7 +637,7 @@ async function renderVendorStore(slug) {
   renderVendorBadges(vendor);
   wireVendorFollow(vendor);
 
-  document.title = `${vendor.display_name} | DigiStore`;
+  document.title = `${vendor.display_name} | Digistorify`;
   setCanonical(`/store?vendor=${encodeURIComponent(slug)}`);
   document.querySelector('#product-loading')?.classList.add('hidden');
 

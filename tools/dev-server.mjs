@@ -91,5 +91,5 @@ const server = createServer(async (req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`DigiStore dev server → http://${HOST}:${PORT}`);
+  console.log(`Digistorify dev server → http://${HOST}:${PORT}`);
 });

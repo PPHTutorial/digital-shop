@@ -1,26 +1,15 @@
-# DigiStore — https://digistorify.com
+# Digistorify — https://digistorify.com
 # Public catalog, product pages and the Journal are open to every search
 # engine and AI answer engine. Account, checkout, payment and admin screens
-# are private and also carry <meta name="robots" content="noindex">.
+# are private and carry <meta name="robots" content="noindex">.
+#
+# Those private pages are deliberately NOT disallowed here: a crawler that is
+# blocked from a URL never sees its noindex, so Google kept /auth, /account and
+# /cart in the index as snippet-less results (impressions, 0% CTR). Letting
+# Googlebot fetch them is what makes the noindex take effect.
 
 User-agent: *
 Allow: /
-Disallow: /admin
-Disallow: /admin.html
-Disallow: /account
-Disallow: /account.html
-Disallow: /auth
-Disallow: /auth.html
-Disallow: /cart
-Disallow: /cart.html
-Disallow: /checkout
-Disallow: /checkout.html
-Disallow: /pay
-Disallow: /pay.html
-Disallow: /success
-Disallow: /success.html
-Disallow: /vendor
-Disallow: /vendor.html
 Disallow: /*?*token=
 Disallow: /*?*order_id=
 

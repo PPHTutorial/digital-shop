@@ -24,7 +24,7 @@ id = "fc37ce2443eb48e487f6721ef8de15c8"
 binding = "UNROUTED"
 id = "c4b3ad20d55742ba8672b0beee19290d"
 
-# Reference prefix -> destination. DigiStore: DS- (orders), ADFUND- (ad-wallet
+# Reference prefix -> destination. Digistorify: DS- (orders), ADFUND- (ad-wallet
 # top-ups), pt_ (vendor payouts); V4-signed events only.
 [vars]
 ROUTES = '''

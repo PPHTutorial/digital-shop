@@ -793,7 +793,7 @@
                                             },
                                             {
                                                 "id": "1:3909",
-                                                "name": "DigiStore",
+                                                "name": "Digistorify",
                                                 "type": "TEXT",
                                                 "scrollBehavior": "SCROLLS",
                                                 "blendMode": "PASS_THROUGH",
@@ -832,7 +832,7 @@
                                                 "layoutGrow": 0,
                                                 "layoutSizingHorizontal": "HUG",
                                                 "layoutSizingVertical": "HUG",
-                                                "characters": "DigiStore",
+                                                "characters": "Digistorify",
                                                 "characterStyleOverrides": [
                                                     0,
                                                     0,
@@ -5805,7 +5805,7 @@
                                                     },
                                                     {
                                                         "id": "1:3989",
-                                                        "name": "DigiStore",
+                                                        "name": "Digistorify",
                                                         "type": "TEXT",
                                                         "scrollBehavior": "SCROLLS",
                                                         "blendMode": "PASS_THROUGH",
@@ -5844,7 +5844,7 @@
                                                         "layoutGrow": 0,
                                                         "layoutSizingHorizontal": "HUG",
                                                         "layoutSizingVertical": "HUG",
-                                                        "characters": "DigiStore",
+                                                        "characters": "Digistorify",
                                                         "characterStyleOverrides": [],
                                                         "styleOverrideTable": {},
                                                         "lineTypes": [
@@ -5920,7 +5920,7 @@
                                             },
                                             {
                                                 "id": "1:3990",
-                                                "name": "DigiStore is the world's leading decentralized marketplace for creator-built digital goods. Over 15,000 verified makers. Fast, secure, and compliant.",
+                                                "name": "Digistorify is the world's leading decentralized marketplace for creator-built digital goods. Over 15,000 verified makers. Fast, secure, and compliant.",
                                                 "type": "TEXT",
                                                 "scrollBehavior": "SCROLLS",
                                                 "blendMode": "PASS_THROUGH",
@@ -5959,7 +5959,7 @@
                                                 "layoutGrow": 0,
                                                 "layoutSizingHorizontal": "FILL",
                                                 "layoutSizingVertical": "HUG",
-                                                "characters": "DigiStore is the world's leading decentralized marketplace for creator-built digital goods. Over 15,000 verified makers. Fast, secure, and compliant.",
+                                                "characters": "Digistorify is the world's leading decentralized marketplace for creator-built digital goods. Over 15,000 verified makers. Fast, secure, and compliant.",
                                                 "characterStyleOverrides": [],
                                                 "styleOverrideTable": {},
                                                 "lineTypes": [
@@ -7264,7 +7264,7 @@
                                 "children": [
                                     {
                                         "id": "1:4010",
-                                        "name": "© 2026 DigiStore Inc. All rights reserved.",
+                                        "name": "© 2026 Digistorify Inc. All rights reserved.",
                                         "type": "TEXT",
                                         "scrollBehavior": "SCROLLS",
                                         "blendMode": "PASS_THROUGH",
@@ -7303,7 +7303,7 @@
                                         "layoutGrow": 0,
                                         "layoutSizingHorizontal": "HUG",
                                         "layoutSizingVertical": "HUG",
-                                        "characters": "© 2026 DigiStore Inc. All rights reserved.",
+                                        "characters": "© 2026 Digistorify Inc. All rights reserved.",
                                         "characterStyleOverrides": [],
                                         "styleOverrideTable": {},
                                         "lineTypes": [

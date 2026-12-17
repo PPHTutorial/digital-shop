@@ -9,7 +9,7 @@ export const CONFIG = {
   // External-link ("ad") listings. Migration 20260827160000
   // (products.is_ad / external_url / ad_status) is applied on remote as of
   // 2026-08-31, so this is live: the catalog hides is_ad rows, their detail
-  // page shows a "leaving DigiStore" click-through instead of a checkout, and
+  // page shows a "leaving Digistorify" click-through instead of a checkout, and
   // checkout refuses them. Keep this TRUE so any existing is_ad rows stay
   // handled — it does not, by itself, let sellers create new ones.
   ADS_LIVE: true,

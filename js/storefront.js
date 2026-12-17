@@ -304,7 +304,7 @@ document.querySelector('#subscribe-form')?.addEventListener('submit', async (e) 
     toast('Unable to subscribe. Please try again.', 'error');
   } else {
     if (status) {
-      status.textContent = 'Thank you for subscribing to DigiStore updates!';
+      status.textContent = 'Thank you for subscribing to Digistorify updates!';
       status.className = 'status-line success';
     }
     toast('Subscribed! Watch your inbox for new releases.', 'success');

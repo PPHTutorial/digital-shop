@@ -80,9 +80,9 @@ async function load() {
   const doc = data.published || {};
   const title = data.title || DOC_TITLES[slug] || 'Legal document';
 
-  document.title = `${title} | DigiStore`;
+  document.title = `${title} | Digistorify`;
   document.querySelector('#legal-hero-title').textContent = title;
-  document.querySelector('#legal-hero-sub').textContent = doc.summary || 'The agreements that govern buying, selling, and browsing on DigiStore.';
+  document.querySelector('#legal-hero-sub').textContent = doc.summary || 'The agreements that govern buying, selling, and browsing on Digistorify.';
   document.querySelector('#legal-title').textContent = title;
   document.querySelector('#legal-summary').textContent = doc.summary || '';
   document.querySelector('#legal-summary').classList.toggle('hidden', !doc.summary);
@@ -97,7 +97,7 @@ async function load() {
     const { data: settings } = await supabase.from('site_settings').select('refund_rate_percent').eq('id', 1).maybeSingle();
     const rate = settings?.refund_rate_percent;
     if (rate != null) {
-      body += `<h2>Partial refunds</h2><p>Where a full refund is not appropriate but a good-faith gesture is warranted, DigiStore may issue a partial refund of ${Number(rate)}% of the order value, at the support team's discretion.</p>`;
+      body += `<h2>Partial refunds</h2><p>Where a full refund is not appropriate but a good-faith gesture is warranted, Digistorify may issue a partial refund of ${Number(rate)}% of the order value, at the support team's discretion.</p>`;
     }
   }
   document.querySelector('#legal-doc-body').innerHTML = body;

@@ -75,7 +75,7 @@ export function planTransfer(a: PayoutAccount, amount: number, currency: string,
     if (local.length < 7) return { manual: 'mobile money number missing' };
     return {
       body: {
-        action: 'instant', type: 'mobile_money', reference, narration: 'DigiStore vendor payout',
+        action: 'instant', type: 'mobile_money', reference, narration: 'Digistorify vendor payout',
         payment_instruction: instruction({
           ...(name ? { name } : {}),
           mobile_money: { network, msisdn: `${dial}${local}`, ...(NEEDS_COUNTRY.has(ccy) ? { country } : {}) },
@@ -89,7 +89,7 @@ export function planTransfer(a: PayoutAccount, amount: number, currency: string,
     if (!a.account_number || !a.bank_code) return { manual: 'bank account number or bank code missing' };
     return {
       body: {
-        action: 'instant', type: 'bank', reference, narration: 'DigiStore vendor payout',
+        action: 'instant', type: 'bank', reference, narration: 'Digistorify vendor payout',
         payment_instruction: instruction({
           ...(name ? { name } : {}),
           bank: { account_number: a.account_number, code: a.bank_code, ...(a.branch_code ? { branch: a.branch_code } : {}) },

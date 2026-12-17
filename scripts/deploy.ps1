@@ -60,7 +60,7 @@ if (-not $SkipSecrets) {
     PUBLIC_SITE_URL = $SiteUrl
     ALLOWED_ORIGINS = (Secret 'ALLOWED_ORIGINS' -Optional)
     SUPABASE_FUNCTIONS_URL = "https://$ProjectRef.supabase.co/functions/v1"
-    STORE_NAME = 'DigiStore'
+    STORE_NAME = 'Digistorify'
     CRON_SECRET = (Secret 'CRON_SECRET')
     # In-app payments — Flutterwave V4 (card / mobile money / bank transfer)
     FLUTTERWAVE_ENV = (Secret 'FLUTTERWAVE_ENV' -Optional)
@@ -125,7 +125,7 @@ if (-not $SkipGitHub) {
 
   git add --all
   $changes = git status --porcelain
-  if ($changes) { git commit -m 'Deploy DigiStore' }
+  if ($changes) { git commit -m 'Deploy Digistorify' }
   git push origin $Branch
   Write-Host 'GitHub deployment pushed. Ensure GitHub Pages is configured to serve the repository root from this branch.' -ForegroundColor Green
 }

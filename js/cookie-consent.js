@@ -157,7 +157,7 @@ function renderBanner() {
   bar.setAttribute('aria-label', 'Cookie consent');
   bar.innerHTML = `
     <p class="dcc-bar__text">
-      We use necessary cookies to run DigiStore, and optional analytics and
+      We use necessary cookies to run Digistorify, and optional analytics and
       marketing cookies to improve it. See our
       <a href="/legal?doc=cookies">Cookie Policy</a>.
     </p>

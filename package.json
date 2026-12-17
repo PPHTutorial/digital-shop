@@ -2,7 +2,7 @@
   "name": "digistore",
   "version": "2.0.0",
   "private": true,
-  "description": "DigiStore — digital commerce storefront, admin console, and content studio for Codeink Technologies.",
+  "description": "Digistorify — digital commerce storefront, admin console, and content studio for Codeink Technologies.",
   "type": "module",
   "engines": {
     "node": ">=20.11"

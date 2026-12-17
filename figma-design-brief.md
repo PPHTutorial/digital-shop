@@ -1,8 +1,8 @@
-# DigiStore — Full-Site UI/UX Design Brief for Figma
+# Digistorify — Full-Site UI/UX Design Brief for Figma
 
 **Purpose of this document:** This is a design prompt to feed into Figma (or a Figma AI design tool), alongside a reference image whose visual *structure/layout language* we want to borrow. The reference supplies the aesthetic direction; everything below supplies the **real content, data, and flow** that must be mapped onto that structure. The goal is a premium, best-in-class digital-goods marketplace UI — visually competitive with Gumroad, Etsy, Amazon, Shopify storefronts, and Stripe's dashboard polish — built from our actual data model, not placeholder content.
 
-DigiStore is a **multi-vendor digital marketplace**: first-party + third-party sellers list downloadable products (ebooks, courses, templates, software, design assets, audio, etc.). Three audiences need full UI coverage: **Buyers** (storefront), **Vendors/Sellers** (seller console), and **Admins** (back-office).
+Digistorify is a **multi-vendor digital marketplace**: first-party + third-party sellers list downloadable products (ebooks, courses, templates, software, design assets, audio, etc.). Three audiences need full UI coverage: **Buyers** (storefront), **Vendors/Sellers** (seller console), and **Admins** (back-office).
 
 ---
 
@@ -18,7 +18,7 @@ DigiStore is a **multi-vendor digital marketplace**: first-party + third-party s
 ## 1. Data Model (source of truth for every field shown in the UI)
 
 ### Product (`products`)
-id, slug, title, category, description, short_description, price, original_price (strike-through "deal" price), currency, cover_url, gallery_urls[], file_type, file_size, license_type (e.g. "single-seat"), delivery_note, is_featured, tags[], vendor_id (null = first-party "DigiStore Official"), purchase_count, view_count, rating_average / rating_count, last_purchased_at, created/updated timestamps.
+id, slug, title, category, description, short_description, price, original_price (strike-through "deal" price), currency, cover_url, gallery_urls[], file_type, file_size, license_type (e.g. "single-seat"), delivery_note, is_featured, tags[], vendor_id (null = first-party "Digistorify Official"), purchase_count, view_count, rating_average / rating_count, last_purchased_at, created/updated timestamps.
 - Derived rails: Featured, New Arrivals, Bestsellers, Trending, Deals, Top Rated — plus category-specific rails (Ebooks, Software, Templates, Courses, Audio…).
 - Search/filter facets: category, tags, price range, sort (relevance / newest / price asc-desc / best-selling / title).
 
@@ -94,7 +94,7 @@ balance, currency, lifetime_topup, lifetime_spend; transaction ledger (topup/cha
    - Category jumbotron (20 category tiles, icon + label, bare-icon compact style per current site).
    - "Have something worth selling?" seller CTA band.
    - Product rails (each: eyebrow label, H2 title, left/right scroll arrows, "See all (count)" link, horizontal-scroll product cards): **Featured Releases, New Arrivals, Bestsellers, Trending, Deals**, then category rails (Ebooks, Software, Templates, Courses, Audio…).
-   - Product card anatomy: cover image, badge (New/Bestseller/Deal %), title, vendor name (or "DigiStore Official"), rating stars + count, price (+ strikethrough original price if on deal), quick-add-to-cart / wishlist-heart icon.
+   - Product card anatomy: cover image, badge (New/Bestseller/Deal %), title, vendor name (or "Digistorify Official"), rating stars + count, price (+ strikethrough original price if on deal), quick-add-to-cart / wishlist-heart icon.
    - Full-bleed gradient promo banner: "Instant Digital Downloads Delivered Securely to Your Vault."
    - Newsletter subscribe panel.
    - Footer: sitemap columns, social links, payment-method badges, legal links.

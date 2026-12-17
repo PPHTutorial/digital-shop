@@ -805,7 +805,7 @@
                                             },
                                             {
                                                 "id": "3:2676",
-                                                "name": "DigiStore",
+                                                "name": "Digistorify",
                                                 "type": "TEXT",
                                                 "scrollBehavior": "SCROLLS",
                                                 "blendMode": "PASS_THROUGH",
@@ -844,7 +844,7 @@
                                                 "layoutGrow": 0,
                                                 "layoutSizingHorizontal": "HUG",
                                                 "layoutSizingVertical": "HUG",
-                                                "characters": "DigiStore",
+                                                "characters": "Digistorify",
                                                 "characterStyleOverrides": [
                                                     0,
                                                     0,
@@ -2781,7 +2781,7 @@
                                     },
                                     {
                                         "id": "3:2707",
-                                        "name": "We believe that high-quality assets speed up creation, development, and growth. DigiStore verifies every author and runs detailed checks on all listed assets. This ensures every transaction is safe, clean, and immediately productive.",
+                                        "name": "We believe that high-quality assets speed up creation, development, and growth. Digistorify verifies every author and runs detailed checks on all listed assets. This ensures every transaction is safe, clean, and immediately productive.",
                                         "type": "TEXT",
                                         "scrollBehavior": "SCROLLS",
                                         "blendMode": "PASS_THROUGH",
@@ -2820,7 +2820,7 @@
                                         "layoutGrow": 0,
                                         "layoutSizingHorizontal": "FILL",
                                         "layoutSizingVertical": "HUG",
-                                        "characters": "We believe that high-quality assets speed up creation, development, and growth. DigiStore verifies every author and runs detailed checks on all listed assets. This ensures every transaction is safe, clean, and immediately productive.",
+                                        "characters": "We believe that high-quality assets speed up creation, development, and growth. Digistorify verifies every author and runs detailed checks on all listed assets. This ensures every transaction is safe, clean, and immediately productive.",
                                         "characterStyleOverrides": [],
                                         "styleOverrideTable": {},
                                         "lineTypes": [
@@ -4193,7 +4193,7 @@
                                     },
                                     {
                                         "id": "3:2728",
-                                        "name": "DigiStore spans across borders, aggregating unique talent and robust tools built by operators from Silicon Valley to Tokyo.",
+                                        "name": "Digistorify spans across borders, aggregating unique talent and robust tools built by operators from Silicon Valley to Tokyo.",
                                         "type": "TEXT",
                                         "scrollBehavior": "SCROLLS",
                                         "blendMode": "PASS_THROUGH",
@@ -4232,7 +4232,7 @@
                                         "layoutGrow": 0,
                                         "layoutSizingHorizontal": "FILL",
                                         "layoutSizingVertical": "HUG",
-                                        "characters": "DigiStore spans across borders, aggregating unique talent and robust tools built by operators from Silicon Valley to Tokyo.",
+                                        "characters": "Digistorify spans across borders, aggregating unique talent and robust tools built by operators from Silicon Valley to Tokyo.",
                                         "characterStyleOverrides": [],
                                         "styleOverrideTable": {},
                                         "lineTypes": [
@@ -5130,7 +5130,7 @@
                                     },
                                     {
                                         "id": "3:2744",
-                                        "name": "Here is what digital creators and agencies say about DigiStore.",
+                                        "name": "Here is what digital creators and agencies say about Digistorify.",
                                         "type": "TEXT",
                                         "scrollBehavior": "SCROLLS",
                                         "blendMode": "PASS_THROUGH",
@@ -5169,7 +5169,7 @@
                                         "layoutGrow": 0,
                                         "layoutSizingHorizontal": "HUG",
                                         "layoutSizingVertical": "HUG",
-                                        "characters": "Here is what digital creators and agencies say about DigiStore.",
+                                        "characters": "Here is what digital creators and agencies say about Digistorify.",
                                         "characterStyleOverrides": [],
                                         "styleOverrideTable": {},
                                         "lineTypes": [
@@ -5772,7 +5772,7 @@
                                             },
                                             {
                                                 "id": "3:2753",
-                                                "name": "\"DigiStore has changed how we kickstart our client UI work. Aether dark theme template saved us roughly 40 hours.\"",
+                                                "name": "\"Digistorify has changed how we kickstart our client UI work. Aether dark theme template saved us roughly 40 hours.\"",
                                                 "type": "TEXT",
                                                 "scrollBehavior": "SCROLLS",
                                                 "blendMode": "PASS_THROUGH",
@@ -5811,7 +5811,7 @@
                                                 "layoutGrow": 0,
                                                 "layoutSizingHorizontal": "FILL",
                                                 "layoutSizingVertical": "HUG",
-                                                "characters": "\"DigiStore has changed how we kickstart our client UI work. Aether dark theme template saved us roughly 40 hours.\"",
+                                                "characters": "\"Digistorify has changed how we kickstart our client UI work. Aether dark theme template saved us roughly 40 hours.\"",
                                                 "characterStyleOverrides": [],
                                                 "styleOverrideTable": {},
                                                 "lineTypes": [
@@ -6741,7 +6741,7 @@
                                             },
                                             {
                                                 "id": "3:2766",
-                                                "name": "\"Selling my NextJS startup boilerplates on DigiStore allowed me to focus purely on engineering while they handle payment VAT.\"",
+                                                "name": "\"Selling my NextJS startup boilerplates on Digistorify allowed me to focus purely on engineering while they handle payment VAT.\"",
                                                 "type": "TEXT",
                                                 "scrollBehavior": "SCROLLS",
                                                 "blendMode": "PASS_THROUGH",
@@ -6780,7 +6780,7 @@
                                                 "layoutGrow": 0,
                                                 "layoutSizingHorizontal": "FILL",
                                                 "layoutSizingVertical": "HUG",
-                                                "characters": "\"Selling my NextJS startup boilerplates on DigiStore allowed me to focus purely on engineering while they handle payment VAT.\"",
+                                                "characters": "\"Selling my NextJS startup boilerplates on Digistorify allowed me to focus purely on engineering while they handle payment VAT.\"",
                                                 "characterStyleOverrides": [],
                                                 "styleOverrideTable": {},
                                                 "lineTypes": [
@@ -8490,7 +8490,7 @@
                                                 "children": [
                                                     {
                                                         "id": "3:2792",
-                                                        "name": "How are products verified on DigiStore?",
+                                                        "name": "How are products verified on Digistorify?",
                                                         "type": "TEXT",
                                                         "scrollBehavior": "SCROLLS",
                                                         "blendMode": "PASS_THROUGH",
@@ -8529,7 +8529,7 @@
                                                         "layoutGrow": 1,
                                                         "layoutSizingHorizontal": "FILL",
                                                         "layoutSizingVertical": "HUG",
-                                                        "characters": "How are products verified on DigiStore?",
+                                                        "characters": "How are products verified on Digistorify?",
                                                         "characterStyleOverrides": [],
                                                         "styleOverrideTable": {},
                                                         "lineTypes": [
@@ -8844,7 +8844,7 @@
                                                 "children": [
                                                     {
                                                         "id": "3:2797",
-                                                        "name": "What is the lifetime DigiStore Vault storage?",
+                                                        "name": "What is the lifetime Digistorify Vault storage?",
                                                         "type": "TEXT",
                                                         "scrollBehavior": "SCROLLS",
                                                         "blendMode": "PASS_THROUGH",
@@ -8883,7 +8883,7 @@
                                                         "layoutGrow": 1,
                                                         "layoutSizingHorizontal": "FILL",
                                                         "layoutSizingVertical": "HUG",
-                                                        "characters": "What is the lifetime DigiStore Vault storage?",
+                                                        "characters": "What is the lifetime Digistorify Vault storage?",
                                                         "characterStyleOverrides": [],
                                                         "styleOverrideTable": {},
                                                         "lineTypes": [
@@ -10512,7 +10512,7 @@
                                                     },
                                                     {
                                                         "id": "3:2820",
-                                                        "name": "DigiStore",
+                                                        "name": "Digistorify",
                                                         "type": "TEXT",
                                                         "scrollBehavior": "SCROLLS",
                                                         "blendMode": "PASS_THROUGH",
@@ -10551,7 +10551,7 @@
                                                         "layoutGrow": 0,
                                                         "layoutSizingHorizontal": "HUG",
                                                         "layoutSizingVertical": "HUG",
-                                                        "characters": "DigiStore",
+                                                        "characters": "Digistorify",
                                                         "characterStyleOverrides": [],
                                                         "styleOverrideTable": {},
                                                         "lineTypes": [
@@ -10627,7 +10627,7 @@
                                             },
                                             {
                                                 "id": "3:2821",
-                                                "name": "DigiStore is the world's leading decentralized marketplace for creator-built digital goods. Over 15,000 verified makers. Fast, secure, and compliant.",
+                                                "name": "Digistorify is the world's leading decentralized marketplace for creator-built digital goods. Over 15,000 verified makers. Fast, secure, and compliant.",
                                                 "type": "TEXT",
                                                 "scrollBehavior": "SCROLLS",
                                                 "blendMode": "PASS_THROUGH",
@@ -10666,7 +10666,7 @@
                                                 "layoutGrow": 0,
                                                 "layoutSizingHorizontal": "FILL",
                                                 "layoutSizingVertical": "HUG",
-                                                "characters": "DigiStore is the world's leading decentralized marketplace for creator-built digital goods. Over 15,000 verified makers. Fast, secure, and compliant.",
+                                                "characters": "Digistorify is the world's leading decentralized marketplace for creator-built digital goods. Over 15,000 verified makers. Fast, secure, and compliant.",
                                                 "characterStyleOverrides": [],
                                                 "styleOverrideTable": {},
                                                 "lineTypes": [
@@ -12770,7 +12770,7 @@
                                                 "children": [
                                                     {
                                                         "id": "3:2852",
-                                                        "name": "About DigiStore",
+                                                        "name": "About Digistorify",
                                                         "type": "TEXT",
                                                         "scrollBehavior": "SCROLLS",
                                                         "blendMode": "PASS_THROUGH",
@@ -12809,7 +12809,7 @@
                                                         "layoutGrow": 0,
                                                         "layoutSizingHorizontal": "HUG",
                                                         "layoutSizingVertical": "HUG",
-                                                        "characters": "About DigiStore",
+                                                        "characters": "About Digistorify",
                                                         "characterStyleOverrides": [],
                                                         "styleOverrideTable": {},
                                                         "lineTypes": [
@@ -13529,7 +13529,7 @@
                                 "children": [
                                     {
                                         "id": "3:2862",
-                                        "name": "© 2026 DigiStore Inc. All digital creations copyright their respective verified owners.",
+                                        "name": "© 2026 Digistorify Inc. All digital creations copyright their respective verified owners.",
                                         "type": "TEXT",
                                         "scrollBehavior": "SCROLLS",
                                         "blendMode": "PASS_THROUGH",
@@ -13568,7 +13568,7 @@
                                         "layoutGrow": 0,
                                         "layoutSizingHorizontal": "HUG",
                                         "layoutSizingVertical": "HUG",
-                                        "characters": "© 2026 DigiStore Inc. All digital creations copyright their respective verified owners.",
+                                        "characters": "© 2026 Digistorify Inc. All digital creations copyright their respective verified owners.",
                                         "characterStyleOverrides": [],
                                         "styleOverrideTable": {},
                                         "lineTypes": [

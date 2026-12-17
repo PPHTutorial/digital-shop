@@ -137,7 +137,7 @@ function priority(entry) {
 
 async function isLive(url) {
   try {
-    const res = await fetch(url, { redirect: 'follow', headers: { 'user-agent': 'DigiStore-Indexer/1.0' } });
+    const res = await fetch(url, { redirect: 'follow', headers: { 'user-agent': 'Digistorify-Indexer/1.0' } });
     if (res.status !== 200) return false;
     // Post and product pages are prerendered; the SPA fallback lacks this
     // marker, so its presence proves the static page itself has deployed.
@@ -153,7 +153,7 @@ async function isLive(url) {
 
 async function isGone(url) {
   try {
-    const res = await fetch(url, { redirect: 'follow', headers: { 'user-agent': 'DigiStore-Indexer/1.0' } });
+    const res = await fetch(url, { redirect: 'follow', headers: { 'user-agent': 'Digistorify-Indexer/1.0' } });
     return res.status === 404 || res.status === 410;
   } catch {
     return false;

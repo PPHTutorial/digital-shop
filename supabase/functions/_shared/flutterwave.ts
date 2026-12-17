@@ -260,7 +260,7 @@ export async function startCharge(o: {
         currency,
         account_type: 'dynamic',
         expiry: 3600,
-        narration: 'DigiStore payment',
+        narration: 'Digistorify payment',
       },
     });
     const d = j.data || {};

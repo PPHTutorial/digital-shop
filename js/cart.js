@@ -10,7 +10,7 @@ function lineTotal(row) {
 
 function cartRowHtml(row) {
   const p = row.product;
-  const vendorLabel = p.vendor_id ? (p.vendor?.display_name || 'Marketplace Seller') : 'DigiStore Official';
+  const vendorLabel = p.vendor_id ? (p.vendor?.display_name || 'Marketplace Seller') : 'Digistorify Official';
   return `
     <div class="cart-item-row" data-cart-row="${row.id}">
       ${p.cover_url ? `<img src="${escapeHtml(p.cover_url)}" alt="${escapeHtml(p.title)}">` : `<span class="cart-item-row__details" style="width:80px"></span>`}

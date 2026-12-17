@@ -2,7 +2,7 @@
  * In-app payment API — the backend of /pay (pay.html + js/pay.js).
  *
  * Every payment (product orders AND ad-wallet top-ups) is collected inside
- * DigiStore's own page: no hosted checkout redirect, no gateway SDK. The
+ * Digistorify's own page: no hosted checkout redirect, no gateway SDK. The
  * browser only ever names WHAT it is paying for (kind + id) and HOW (method);
  * amounts, currency conversion and verification all happen here.
  *
@@ -135,7 +135,7 @@ Deno.serve(browserApi(async (request) => {
         try {
           const p = await createCryptoPayment({
             amount: t.amount, currency: t.currency, payCurrency: body.pay_currency, reference,
-            description: `DigiStore ${t.label}`,
+            description: `Digistorify ${t.label}`,
             ipnUrl: `${functionsBase()}/${kind === 'order' ? 'nowpayments-ipn' : 'ad-funding-ipn'}`,
           });
           await recordProgress(db, t, reference, { charge_id: p.chargeId, details: { ...p.details, reference } });

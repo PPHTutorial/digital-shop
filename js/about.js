@@ -54,7 +54,7 @@ async function init() {
       if (status) { status.textContent = 'Unable to subscribe. Please try again.'; status.className = 'status-line error px-6 pb-4'; }
       toast('Unable to subscribe. Please try again.', 'error');
     } else {
-      if (status) { status.textContent = 'Thank you for subscribing to DigiStore updates!'; status.className = 'status-line success px-6 pb-4'; }
+      if (status) { status.textContent = 'Thank you for subscribing to Digistorify updates!'; status.className = 'status-line success px-6 pb-4'; }
       e.currentTarget.reset();
     }
   });

@@ -54,8 +54,8 @@ function rowHtml(r, unit) {
     ? `<img src="${escapeHtml(r.avatar_url)}" alt="" class="lb-row__avatar">`
     : `<span class="lb-row__avatar lb-row__avatar--initial">${escapeHtml((r.name || '?').charAt(0).toUpperCase())}</span>`;
   const name = r.slug
-    ? `<a href="./store?vendor=${encodeURIComponent(r.slug)}">${escapeHtml(r.name || 'DigiStore member')}</a>`
-    : escapeHtml(r.name || 'DigiStore member');
+    ? `<a href="./store?vendor=${encodeURIComponent(r.slug)}">${escapeHtml(r.name || 'Digistorify member')}</a>`
+    : escapeHtml(r.name || 'Digistorify member');
   const you = r.is_viewer ? '<span class="lb-row__you">You</span>' : '';
   return `
     <div class="lb-row${medal}">

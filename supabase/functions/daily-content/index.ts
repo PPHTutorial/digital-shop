@@ -99,7 +99,7 @@ async function openrouter(messages: unknown[], strict: boolean) {
       Authorization: `Bearer ${Deno.env.get('OPENROUTER_API_KEY')}`,
       'Content-Type': 'application/json',
       'HTTP-Referer': SITE_URL,
-      'X-Title': 'DigiStore Journal',
+      'X-Title': 'Digistorify Journal',
     },
     body: JSON.stringify({
       model,
@@ -150,12 +150,12 @@ Deno.serve(async (request) => {
   const keywords = String(body.keywords || '').slice(0, 200);
 
   const system =
-    'You are the senior editor of the DigiStore Journal (digistorify.com), a marketplace for ebooks, templates, courses and software. ' +
+    'You are the senior editor of the Digistorify Journal (digistorify.com), a marketplace for ebooks, templates, courses and software. ' +
     'Write genuinely useful, original, people-first articles for creators and buyers of digital products. ' +
     'Follow E-E-A-T: practical steps, concrete numbers only when well-known or clearly framed as examples, no fabricated statistics, quotes, studies or names. ' +
     'Optimise for both classic search and AI answer engines: answer the core question in the first paragraph, use descriptive H2/H3 headings phrased the way people search, ' +
     'short paragraphs, at least one list, and a "Key takeaways" list near the end. Aim for 900-1300 words. Write in clear US English. ' +
-    'Where natural, suggest readers browse relevant products using relative links like <a href="/store">the DigiStore catalog</a> or <a href="/categories">categories</a>. ' +
+    'Where natural, suggest readers browse relevant products using relative links like <a href="/store">the Digistorify catalog</a> or <a href="/categories">categories</a>. ' +
     'Never include scripts, iframes, inline styles, images or an H1. Return only JSON matching the schema.';
   const user =
     `Topic: ${topic}` +

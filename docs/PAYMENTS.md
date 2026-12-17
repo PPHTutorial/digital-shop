@@ -1,6 +1,6 @@
 # In-app payments
 
-All payments, both product orders and ad-wallet top-ups, are collected on DigiStore's own page, `/pay`. There is no redirect to a hosted gateway page and no gateway SDK in the browser. The flow mirrors client-portal's `/pay`, styled with DigiStore's design system.
+All payments, both product orders and ad-wallet top-ups, are collected on Digistorify's own page, `/pay`. There is no redirect to a hosted gateway page and no gateway SDK in the browser. The flow mirrors client-portal's `/pay`, styled with Digistorify's design system.
 
 ```
 checkout ──create_order()──▶ /pay?order=<id> ──▶ pay (Edge Function) ──▶ Flutterwave V4 /orchestration/direct-charges
@@ -31,7 +31,7 @@ Every attempt gets its own reference in `payment_attempts`. If a buyer abandons 
 
 ## Flutterwave dashboard setup
 
-1. **Settings → Webhooks.** The account's single webhook URL is the `fwwebhook` Cloudflare Worker (`https://fwwebhook.otengs167252.workers.dev`), shared by client-portal, Quervix and DigiStore. It relays each event **unchanged** (raw body plus the `flutterwave-signature` header) to `https://synnepvvxpluoydkmphb.supabase.co/functions/v1/flutterwave-callback`, which verifies the base64 HMAC-SHA256 itself with `FLUTTERWAVE_V4_WEBHOOK_HASH`. Only V4 signatures are accepted; `verif-hash` (V3) and the bare hash are rejected.
+1. **Settings → Webhooks.** The account's single webhook URL is the `fwwebhook` Cloudflare Worker (`https://fwwebhook.otengs167252.workers.dev`), shared by client-portal, Quervix and Digistorify. It relays each event **unchanged** (raw body plus the `flutterwave-signature` header) to `https://synnepvvxpluoydkmphb.supabase.co/functions/v1/flutterwave-callback`, which verifies the base64 HMAC-SHA256 itself with `FLUTTERWAVE_V4_WEBHOOK_HASH`. Only V4 signatures are accepted; `verif-hash` (V3) and the bare hash are rejected.
 2. **Sandbox testing.** `.env` holds both credential sets: `FLUTTERWAVE_V4_*` (live) and `FLUTTERWAVE_V4_TEST_*` (sandbox). Set `FLUTTERWAVE_ENV=sandbox` and the functions use the test set; `live` never reads it. The scratchpad harness that exercises every flow (card, PIN/OTP, mobile money, virtual accounts, saved cards, payouts, settlements, webhook signatures) runs the real `_shared` modules under Node against the sandbox.
 
 ## Deploy

@@ -120,7 +120,7 @@ form.addEventListener('submit', async (event) => {
   }
 
   if (mode === 'signup' && !result.data.session) {
-    notice.textContent = 'Check your email to confirm your DigiStore account, then sign in.';
+    notice.textContent = 'Check your email to confirm your Digistorify account, then sign in.';
     notice.className = 'status-line success';
     return;
   }

@@ -161,7 +161,7 @@ async function load() {
   document.querySelector('#acct-welcome-title').textContent = `Welcome back, ${name}!`;
   document.querySelector('#acct-welcome-sub').textContent = profile?.created_at
     ? `Member since ${new Date(profile.created_at).toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}`
-    : 'A private overview of your DigiStore activity.';
+    : 'A private overview of your Digistorify activity.';
   document.querySelector('#acct-avatar').textContent = name[0]?.toUpperCase() || '?';
   document.querySelector('#acct-admin-link-wrap').classList.toggle('hidden', profile?.role !== 'admin');
 
@@ -463,7 +463,7 @@ load();
 
 /* ==========================================================================
    Saved cards — RLS shows only this user's active cards (display columns
-   only) and lets them delete their own. Removing a card here means DigiStore
+   only) and lets them delete their own. Removing a card here means Digistorify
    never charges that token again.
    ========================================================================== */
 const CARD_NETWORKS = { visa: 'Visa', mastercard: 'Mastercard', verve: 'Verve', amex: 'Amex', 'american express': 'Amex', discover: 'Discover' };

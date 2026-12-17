@@ -1006,7 +1006,7 @@ function openProductModal(product = null) {
               ${icon('megaphone', 15)}
               <div>
                 <strong>External-link listings are ad placements.</strong>
-                <p>The destination is reviewed. Buyers see a "leaving DigiStore" warning first. These are funded from your ad wallet.</p>
+                <p>The destination is reviewed. Buyers see a "leaving Digistorify" warning first. These are funded from your ad wallet.</p>
               </div>
             </div>
             <div class="adm-wallet-line" id="v-wallet-line" hidden>

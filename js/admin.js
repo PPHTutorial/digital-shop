@@ -1134,7 +1134,7 @@ function openProductModal(product = null) {
               ${icon('megaphone', 15)}
               <div>
                 <strong>External-link listings are ad placements.</strong>
-                <p>The destination is reviewed. Buyers are shown a "leaving DigiStore" warning before they continue. Sellers fund these from their ad wallet; platform listings are published directly.</p>
+                <p>The destination is reviewed. Buyers are shown a "leaving Digistorify" warning before they continue. Sellers fund these from their ad wallet; platform listings are published directly.</p>
               </div>
             </div>
             <div class="adm-wallet-line" id="p-wallet-line" hidden>
@@ -3146,7 +3146,7 @@ async function loadRecognition() {
   queueHost.innerHTML = queue.length ? queue.map((r) => `
     <div class="reward-card" data-reward="${escapeHtml(r.id)}">
       <div class="reward-card__body">
-        <div class="reward-card__title">${escapeHtml(r.name || 'DigiStore member')} — ${escapeHtml(r.source)}</div>
+        <div class="reward-card__title">${escapeHtml(r.name || 'Digistorify member')} — ${escapeHtml(r.source)}</div>
         <div class="reward-card__meta">${escapeHtml([r.ship_to_name, r.ship_to_address, r.ship_to_country].filter(Boolean).join(', ') || 'Awaiting address from recipient')} · ${escapeHtml(r.status)}</div>
       </div>
       ${r.status === 'active'
