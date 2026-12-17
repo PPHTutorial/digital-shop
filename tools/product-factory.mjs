@@ -79,9 +79,9 @@ async function supabaseUrl() {
 }
 
 function serviceKey() {
-  const key = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+  const key = (process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || '').trim();
   if (!key) {
-    throw new Error('SUPABASE_SERVICE_ROLE_KEY is not set. Add it to .env (Supabase dashboard → Project Settings → API keys → service_role / secret key). .env is gitignored.');
+    throw new Error('SUPABASE_SERVICE_ROLE_KEY is not set. Add it to .env (Supabase dashboard → Project Settings → API Keys → Secret key, sb_secret_…; or the legacy service_role key). .env is gitignored.');
   }
   return key;
 }
@@ -119,13 +119,17 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
    OpenRouter (free models, rotated)
    ========================================================================== */
 
+// Measured on real runs: the Nemotron Ultra/Super models write the longest,
+// most structured products; small/fast models (lightning, flint, 26B MoE)
+// produce thin ones, so they are never used for products.
 const PREFERRED_MODELS = [
-  'z-ai/glm-5.3:free',
   'nvidia/nemotron-3-ultra-550b-a55b:free',
   'nvidia/nemotron-3.5-super-vl:free',
   'google/gemma-4-31b-it:free',
-  'nvidia/nemotron-3.5-lightning:free',
+  'z-ai/glm-5.3:free',
 ];
+const WEAK_MODELS = /toolcall|1\.7b|nano|lightning|flint|26b|mini|small/i;
+const MIN_WORDS = 5000;
 
 let modelCache = null;
 async function freeModels() {
@@ -144,8 +148,8 @@ async function freeModels() {
   const byId = new Map(live.map((m) => [m.id, m]));
   const ranked = [
     ...order.filter((id) => !live.length || byId.has(id)).map((id) => byId.get(id) || { id, maxOut: 32000 }),
-    ...live.filter((m) => !order.includes(m.id) && !/toolcall|1\.7b|nano/i.test(m.id)),
-  ];
+    ...live.filter((m) => !order.includes(m.id) && !WEAK_MODELS.test(m.id)),
+  ].filter((m) => fromEnv.includes(m.id) || !WEAK_MODELS.test(m.id));
   modelCache = ranked;
   return ranked;
 }
@@ -233,7 +237,10 @@ function scrubBanks(text) {
 
 /** Strip reasoning blocks, wrapper fences and chatty preambles. */
 function cleanMarkdown(text) {
-  let t = String(text).replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+  // Models emit non-breaking hyphens (U+2011) and odd spaces; normalise them so
+  // headings like "Quick-reference summary" are matchable and render cleanly.
+  let t = String(text).replace(/[‐‑‒]/g, '-').replace(/[  ]/g, ' ')
+    .replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
   t = t.replace(/^```(?:markdown|md)?\s*\n/i, '').replace(/\n```\s*$/i, '');
   const firstHeading = t.search(/^#\s+/m);
   if (firstHeading > 0) t = t.slice(firstHeading);
@@ -320,24 +327,41 @@ async function generateOne(spec, startAt) {
     first = more;
   }
 
-  // Expand a complete-but-thin answer.
-  if (words(text) < 4500) {
+  // Expand a complete-but-thin answer (up to twice).
+  for (let pass = 0; pass < 2 && words(text) < MIN_WORDS; pass += 1) {
     const more = await chat([
       ...messages,
       { role: 'assistant', content: text },
-      { role: 'user', content: `This is too short for a paid product (${words(text)} words). Write 3 additional "## " chapters that go deeper (advanced techniques, common mistakes and fixes, a fully worked case study), plus 3 more :::worksheet blocks and 2 more tables, in the same format. Output only the new chapters, then <!-- END -->.` },
-    ], { startAt: first.modelIndex + 1, label: `${spec.slug} (expand)` });
+      { role: 'user', content: pass === 0
+        ? `This is too short for a paid product (${words(text)} words). Write 3 additional "## " chapters that go deeper (advanced techniques, common mistakes and fixes, a fully worked case study), plus 3 more :::worksheet blocks and 2 more tables, in the same format. At least 2,000 words. Output only the new chapters, then <!-- END -->.`
+        : `Still too short (${words(text)} words). Write 2 more "## " chapters: "Real-life scenarios" (4 detailed scenarios, each with a filled-in table and the reasoning) and "Templates and printables" (at least 4 :::worksheet or :::template blocks the reader can use straight away). At least 1,800 words. Output only the new chapters, then <!-- END -->.` },
+    ], { startAt: first.modelIndex + 1 + pass, label: `${spec.slug} (expand)` });
     calls.push({ model: more.model, finish: more.finish, step: 'expand' });
     const extra = cleanMarkdown(more.text).replace(/^#\s+.*\n/, '');
     text = text.replace(/<!--\s*END\s*-->\s*$/, '').replace(/(\n##\s+Quick-reference summary)/i, `\n\n${extra.replace(/<!--\s*END\s*-->/g, '')}\n$1`);
     if (!/Quick-reference summary/i.test(text)) text += `\n\n${extra}`;
   }
 
-  text = scrubBanks(text.replace(/<!--\s*END\s*-->/g, '').trim());
+  text = normalizeContent(scrubBanks(text.replace(/<!--\s*END\s*-->/g, '').trim()));
   await writeFile(path.join(dir, 'content.md'), `${text}\n`);
   const stats = contentStats(text);
   await writeJson(path.join(dir, 'meta.json'), { slug: spec.slug, generatedAt: new Date().toISOString(), calls, ...stats });
   return stats;
+}
+
+/**
+ * Final shape of a product: normalised characters, and the closing sections
+ * ("Quick-reference summary", "Next steps") always last — expansion passes can
+ * otherwise land after them.
+ */
+function normalizeContent(md) {
+  const text = cleanMarkdown(md);
+  const [head, ...sections] = text.split(/\n(?=##\s)/);
+  const isClosing = (s) => /^##\s+(quick.?reference|next steps)/i.test(s);
+  const order = (s) => (/^##\s+quick.?reference/i.test(s) ? 0 : 1);
+  const body = sections.filter((s) => !isClosing(s));
+  const closing = sections.filter(isClosing).sort((a, b) => order(a) - order(b));
+  return [head, ...body, ...closing].map((s) => s.trim()).join('\n\n');
 }
 
 function contentStats(md) {
@@ -635,7 +659,8 @@ async function pdfPageCount(file) {
 
 async function renderOne(spec) {
   const dir = dirOf(spec.slug);
-  const md = await readFile(path.join(dir, 'content.md'), 'utf8');
+  const md = normalizeContent(await readFile(path.join(dir, 'content.md'), 'utf8'));
+  await writeFile(path.join(dir, 'content.md'), `${md}\n`);
   const stats = contentStats(md);
 
   // Two passes: the first PDF tells us the page count, which the cover shows.
@@ -688,7 +713,9 @@ async function sb(pathname, { method = 'GET', body, headers = {}, raw } = {}) {
   const key = serviceKey();
   const res = await fetch(`${url}${pathname}`, {
     method,
-    headers: { apikey: key, authorization: `Bearer ${key}`, ...(raw ? {} : { 'content-type': 'application/json' }), ...headers },
+    // New-style secret keys (sb_secret_…) go in `apikey` only; legacy
+    // service_role JWTs also go in Authorization.
+    headers: { apikey: key, ...(key.startsWith('eyJ') ? { authorization: `Bearer ${key}` } : {}), ...(raw ? {} : { 'content-type': 'application/json' }), ...headers },
     body: raw ?? (body === undefined ? undefined : JSON.stringify(body)),
   });
   const text = await res.text();
@@ -705,7 +732,10 @@ async function upload(bucket, objectPath, file, contentType) {
 function listingMarkdown(spec, md, meta) {
   const toc = [];
   mdToHtml(md, toc);
-  const chapters = toc.map((t) => t.text).filter((t) => !/^how to use|^quick-reference|^next steps/i.test(t));
+  const chapters = toc
+    .map((t) => t.text.replace(/^(chapter\s+)?\d+[.):]?\s*[-–—:]?\s*/i, '').replace(/\*\*/g, ''))
+    .filter((t) => !/^how to use|^quick.?reference|^next steps/i.test(t));
+  const count = (n, label) => (n ? `**${n} ${label}**` : '');
   const what = {
     guide: 'a practical, step-by-step guide',
     workbook: 'a printable workbook that teaches, then makes you do the work',
@@ -718,11 +748,14 @@ function listingMarkdown(spec, md, meta) {
 
 ### What's inside
 
-- **${meta.pages} pages** (${meta.words.toLocaleString('en-US')} words), A4 PDF — print it or fill it in on your phone, tablet or PC
-- **${meta.chapters} chapters** with an action step at the end of each
-- **${meta.worksheets} fill-in worksheets** and **${meta.tables} tables** with realistic sample data
-- **${meta.checklists} checklist items**${meta.templates ? ` and **${meta.templates} copy-ready ${spec.format === 'prompts' ? 'prompt sets' : 'templates and scripts'}**` : ''}
-- **${meta.examples} worked examples** that show the method in action
+${[
+    `- **${meta.pages} pages** (${meta.words.toLocaleString('en-US')} words), A4 PDF — print it or fill it in on your phone, tablet or PC`,
+    `- **${chapters.length} chapters** with an action step at the end of each`,
+    (meta.worksheets || meta.tables) && `- ${[count(meta.worksheets, 'fill-in worksheets'), count(meta.tables, 'tables')].filter(Boolean).join(' and ')} with realistic sample data`,
+    meta.checklists && `- ${count(meta.checklists, 'checklist items')} you can tick off`,
+    meta.templates && `- ${count(meta.templates, spec.format === 'prompts' ? 'copy-ready prompt sets' : 'copy-ready templates and scripts')}`,
+    meta.examples && `- ${count(meta.examples, 'worked examples')} that show the method in action`,
+  ].filter(Boolean).join('\n')}
 
 ### Chapters
 
@@ -739,14 +772,16 @@ ${spec.audience.charAt(0).toUpperCase() + spec.audience.slice(1)}.
 - Created by the Digistorify Studio with AI-assisted drafting. General education only, not professional legal, tax, financial, medical or immigration advice.`;
 }
 
-async function publishOne(spec, { draft }) {
+async function publishOne(spec, { draft, update = false }) {
   const dir = dirOf(spec.slug);
   const meta = await readJson(path.join(dir, 'meta.json'), {});
   const md = await readFile(path.join(dir, 'content.md'), 'utf8');
   const pdf = path.join(dir, 'book.pdf');
 
-  const existing = await sb(`/rest/v1/products?select=id&slug=eq.${encodeURIComponent(spec.slug)}`);
-  if (existing.length) throw new Error('a product with this slug already exists');
+  const existing = await sb(`/rest/v1/products?select=id,vendor_id,is_published,published_at&slug=eq.${encodeURIComponent(spec.slug)}`);
+  const updating = existing.length > 0;
+  if (updating && !update) throw new Error('a product with this slug already exists (use --update to refresh it)');
+  if (updating && existing[0].vendor_id) throw new Error('refusing to update: that slug belongs to a vendor, not a first-party product');
 
   const settings = await sb('/rest/v1/site_settings?select=max_product_file_bytes&id=eq.1');
   const cap = Number(settings[0]?.max_product_file_bytes || 5242880);
@@ -756,51 +791,57 @@ async function publishOne(spec, { draft }) {
   const filePath = `files/${stamp}-${spec.slug}.pdf`;
   await upload('books', filePath, pdf, 'application/pdf');
   const coverUrl = await upload('product-images', `covers/${stamp}-${spec.slug}.png`, path.join(dir, 'cover.png'), 'image/png');
-  const gallery = [coverUrl];
+  const gallery = []; // the product page already leads with cover_url
   for (let k = 1; k <= (meta.previews || 0); k += 1) {
     gallery.push(await upload('product-images', `gallery/${stamp}-${spec.slug}-${k}.png`, path.join(dir, `preview-${k}.png`), 'image/png'));
   }
 
   const description = listingMarkdown(spec, md, meta);
   const shortDescription = `${spec.subtitle}. ${meta.pages}-page PDF with ${meta.worksheets} worksheets, ${meta.tables} tables and worked examples.`;
-  const [row] = await sb('/rest/v1/products', {
-    method: 'POST',
-    headers: { prefer: 'return=representation' },
-    body: {
-      slug: spec.slug,
-      title: spec.title,
-      category: spec.category,
-      description,
-      short_description: shortDescription.slice(0, 280),
-      price: spec.price,
-      currency: 'USD',
-      cover_url: coverUrl,
-      gallery_urls: gallery,
-      file_path: filePath,
-      file_type: 'pdf',
-      file_size_bytes: meta.pdfBytes,
-      license_type: 'single-seat',
-      delivery_note: `${spec.title} — ${meta.pages}-page PDF, delivered instantly to your Digistorify vault.`,
-      tags: spec.tags || [],
-      seo: { title: `${spec.title} — ${spec.subtitle}`.slice(0, 70), description: shortDescription.slice(0, 160) },
-      is_published: !draft,
-      published_at: draft ? null : new Date().toISOString(),
-      vendor_id: null,
-    },
-  });
-  await writeJson(path.join(dir, 'published.json'), { id: row.id, slug: row.slug, url: `${SITE}/product/${row.slug}`, coverUrl, filePath, publishedAt: new Date().toISOString(), draft: !!draft });
+  const fields = {
+    title: spec.title,
+    category: spec.category,
+    description,
+    short_description: shortDescription.slice(0, 280),
+    price: spec.price,
+    currency: 'USD',
+    cover_url: coverUrl,
+    gallery_urls: gallery,
+    file_path: filePath,
+    file_type: 'pdf',
+    file_size_bytes: meta.pdfBytes,
+    license_type: 'single-seat',
+    delivery_note: `${spec.title} — ${meta.pages}-page PDF, delivered instantly to your Digistorify vault.`,
+    tags: spec.tags || [],
+    seo: { title: `${spec.title} — ${spec.subtitle}`.slice(0, 70), description: shortDescription.slice(0, 160) },
+  };
+  let row;
+  if (updating) {
+    // Refresh content/files only; keep its publish state, sales and stats.
+    [row] = await sb(`/rest/v1/products?id=eq.${existing[0].id}`, { method: 'PATCH', headers: { prefer: 'return=representation' }, body: fields });
+  } else {
+    [row] = await sb('/rest/v1/products', {
+      method: 'POST',
+      headers: { prefer: 'return=representation' },
+      body: { ...fields, slug: spec.slug, is_published: !draft, published_at: draft ? null : new Date().toISOString(), vendor_id: null },
+    });
+  }
+  const prev = await readJson(path.join(dir, 'published.json'), {});
+  await writeJson(path.join(dir, 'published.json'), { ...prev, id: row.id, slug: row.slug, url: `${SITE}/product/${row.slug}`, coverUrl, filePath, publishedAt: prev.publishedAt || new Date().toISOString(), updatedAt: updating ? new Date().toISOString() : undefined, draft: !row.is_published });
   return row;
 }
 
 async function cmdPublish() {
   serviceKey();
   const draft = !!flag('draft');
+  const update = !!flag('update');
   for (const spec of await readQueue()) {
     const dir = dirOf(spec.slug);
-    if (!(await fileExists(path.join(dir, 'book.pdf'))) || (await fileExists(path.join(dir, 'published.json')))) continue;
+    if (!(await fileExists(path.join(dir, 'book.pdf')))) continue;
+    if (!update && (await fileExists(path.join(dir, 'published.json')))) continue;
     try {
-      const row = await publishOne(spec, { draft });
-      console.log(`  ✓ ${spec.slug} — ${draft ? 'draft' : 'live'} at ${SITE}/product/${row.slug}`);
+      const row = await publishOne(spec, { draft, update });
+      console.log(`  ✓ ${spec.slug} — ${update ? 'updated' : draft ? 'draft' : 'live'} at ${SITE}/product/${row.slug}`);
     } catch (err) {
       console.log(`  ✗ ${spec.slug} — ${err.message.split('\n')[0]}`);
     }

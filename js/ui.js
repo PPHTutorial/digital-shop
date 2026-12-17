@@ -470,7 +470,7 @@ export async function mountHeader() {
         <div class="main-nav">
           <a href="./" class="brand">
             <span class="brand-mark">D</span>
-            <span>Digi<em>Store</em></span>
+            <span>Digi<em>storify</em></span>
           </a>
           <form id="header-search-form" class="nav-search" role="search">
             <span class="nav-search__icon">${icon('search', 16)}</span>
