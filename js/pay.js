@@ -31,6 +31,21 @@ let pollTimer = null;
 let pollUntil = 0;
 let busy = false;
 
+/* Real brand logos (img/pay/, sources and licences in img/pay/LICENSES.md). */
+const LOGO = (name) => `./img/pay/${name}.svg`;
+const logoImg = (name, alt = '') => `<img src="${LOGO(name)}" alt="${escapeHtml(alt)}" width="38" height="24" loading="lazy" decoding="async">`;
+/** Brands with no public logo show their name in a neutral badge instead. */
+const logoOrBadge = (name, label) => (name ? logoImg(name) : `<span class="pay-tile__badge">${escapeHtml(label.split(/[\s(]/)[0])}</span>`);
+const NETWORK_LOGO = { MTN: 'mtn', AIRTEL: 'airtel', MPESA: 'mpesa', ORANGE: 'orange', ORANGEMONEY: 'orange', MOOV: 'moov', WAVE: 'wave', ZAMTEL: 'zamtel', MOBICASH: 'mobicash', FREEMONEY: 'free' };
+/** Same API value, different brand by country. null = no public logo (Telecel Cash, Tigo Pesa, E-Money). */
+const NETWORK_LOGO_BY_COUNTRY = { GH: { AIRTEL: 'airteltigo', VODAFONE: null }, TZ: { VODAFONE: 'mpesa', TIGO: null }, SN: { EMONEY: null } };
+const networkLogo = (country, n) => (n in (NETWORK_LOGO_BY_COUNTRY[country] || {}) ? NETWORK_LOGO_BY_COUNTRY[country][n] : (NETWORK_LOGO[n] || null));
+const COIN_LOGO = { usdttrc20: 'usdt', usdtbsc: 'usdt', usdterc20: 'usdt', usdc: 'usdc', btc: 'btc', eth: 'eth', sol: 'sol', ltc: 'ltc', trx: 'trx', bnbbsc: 'bnb', doge: 'doge', ton: 'ton', xrp: 'xrp' };
+const CARD_LOGO = { VISA: 'visa', MASTERCARD: 'mastercard', VERVE: 'verve', AMEX: 'amex' };
+
+/** Value of the checked tile in a radio-tile group (networks, coins). */
+const tileValue = (sel) => document.querySelector(`${sel} input:checked`)?.value || '';
+
 const COIN_LABELS = {
   usdttrc20: 'USDT · TRON (TRC20) — lowest fees', usdtbsc: 'USDT · BNB Chain (BEP20)', usdterc20: 'USDT · Ethereum (ERC20)',
   usdc: 'USDC', btc: 'Bitcoin (BTC)', eth: 'Ethereum (ETH)', sol: 'Solana (SOL)', ltc: 'Litecoin (LTC)', trx: 'TRON (TRX)',
@@ -142,7 +157,14 @@ function renderSummary() {
   cur.innerHTML = s.currencies.map((c) => `<option value="${c}">${c}${c === s.currency ? ' (price currency)' : ''}</option>`).join('');
   cur.value = s.currency;
 
-  $('#crypto-coin').innerHTML = s.coins.map((c) => `<option value="${c}">${escapeHtml(COIN_LABELS[c] || c.toUpperCase())}</option>`).join('');
+  $('#crypto-coin').innerHTML = s.coins.map((c, i) => {
+    const [name, chain = ''] = String(COIN_LABELS[c] || c.toUpperCase()).split(' · ');
+    return `<label class="pay-tile">
+      <input type="radio" name="crypto-coin" value="${escapeHtml(c)}" ${i === 0 ? 'checked' : ''}>
+      <span class="pay-tile__logo">${logoOrBadge(COIN_LOGO[c], name)}</span>
+      <span class="pay-tile__text"><span class="pay-tile__name">${escapeHtml(name)}</span>${chain ? `<span class="pay-tile__sub">${escapeHtml(chain)}</span>` : ''}</span>
+    </label>`;
+  }).join('');
 }
 
 function selectProvider(p) {
@@ -212,9 +234,13 @@ function renderMomoCountries(mm) {
 
 function renderMomoNetworks(countries) {
   const c = countries.find((x) => x.code === $('#momo-country').value) || countries[0];
-  const net = $('#momo-network');
-  net.innerHTML = c.networks.map((n) => `<option value="${n}">${escapeHtml(momoLabel(c.code, n))}</option>`).join('');
-  refreshSelect(net);
+  const keep = tileValue('#momo-network');
+  const pick = c.networks.includes(keep) ? keep : c.networks[0];
+  $('#momo-network').innerHTML = c.networks.map((n) => `<label class="pay-tile">
+      <input type="radio" name="momo-network" value="${escapeHtml(n)}" ${n === pick ? 'checked' : ''}>
+      <span class="pay-tile__logo">${logoOrBadge(networkLogo(c.code, n), momoLabel(c.code, n))}</span>
+      <span class="pay-tile__name">${escapeHtml(momoLabel(c.code, n))}</span>
+    </label>`).join('');
   $('#momo-prefix').textContent = `+${c.dial}`;
   $('#momo-phone').placeholder = MOMO_PLACEHOLDER[c.code] || '';
 }
@@ -263,7 +289,7 @@ function updateGoLabel() {
   if (!summary || !label) return;
   btn.disabled = !summary.payable || busy;
   if (provider === 'nowpayments') {
-    const coin = $('#crypto-coin').value;
+    const coin = tileValue('#crypto-coin');
     label.textContent = `Pay ${formatCurrency(summary.amount, summary.currency)} in ${(COIN_LABELS[coin] || coin).split(' ')[0]}`;
     return;
   }
@@ -288,7 +314,10 @@ function wireCardInputs() {
   num.addEventListener('input', () => {
     const digits = num.value.replace(/\D/g, '').slice(0, 19);
     num.value = digits.replace(/(\d{4})(?=\d)/g, '$1 ');
-    $('#card-brand').textContent = cardBrand(digits);
+    const brand = cardBrand(digits);
+    const badge = $('#card-brand');
+    badge.innerHTML = CARD_LOGO[brand] ? logoImg(CARD_LOGO[brand], brand) : escapeHtml(brand);
+    badge.classList.toggle('pay-brand--logo', Boolean(CARD_LOGO[brand]));
   });
   const exp = $('#card-expiry');
   exp.addEventListener('input', () => {
@@ -361,7 +390,7 @@ function collectMethod() {
   if (method === 'mobile_money') {
     const phone = $('#momo-phone').value.replace(/\D/g, '');
     if (phone.length < 7) throw new Error('Enter your mobile money number.');
-    return { type: 'mobile_money', country: $('#momo-country').value || undefined, network: $('#momo-network').value, phone };
+    return { type: 'mobile_money', country: $('#momo-country').value || undefined, network: tileValue('#momo-network'), phone };
   }
   return { type: 'bank_transfer' };
 }
@@ -382,7 +411,7 @@ function kv(label, value, copy = true) {
 }
 
 function lockForm(locked) {
-  document.querySelectorAll('#fw-panel input, #fw-panel select, #fw-panel button, #np-panel select, .pay-provider').forEach((el) => { el.disabled = locked; });
+  document.querySelectorAll('#fw-panel input, #fw-panel select, #fw-panel button, #np-panel input, .pay-provider').forEach((el) => { el.disabled = locked; });
   if (!locked) applyMethodAvailability();
 }
 
@@ -493,7 +522,7 @@ async function pay() {
   let payload;
   try {
     payload = provider === 'nowpayments'
-      ? { provider, pay_currency: $('#crypto-coin').value }
+      ? { provider, pay_currency: tileValue('#crypto-coin') }
       : {
         provider, currency: $('#pay-currency').value, method: collectMethod(), name: summary.name,
         save_card: method === 'card' && !savedCardId && Boolean($('#save-card')?.checked),

@@ -926,23 +926,9 @@ export function mountFooter() {
               <text x="26" y="17" fill="#00E5FF" font-family="system-ui, sans-serif" font-weight="800" font-size="11.5" letter-spacing="0.2">NOWPayments</text>
             </svg>
           </div>
-          <div class="flex items-center gap-1.5 opacity-80 hover:opacity-100 transition cursor-default" title="Mobile Money (GHS / KES / UGX / RWF)">
-            <svg class="h-4 w-auto" viewBox="0 0 105 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="10" cy="13" r="8" fill="#FFCC00"/>
-              <path d="M7 10H13V16H7V10Z" fill="#000000"/>
-              <text x="22" y="17" fill="#FFCC00" font-family="system-ui, sans-serif" font-weight="800" font-size="11.5">MoMo &amp; M-Pesa</text>
-            </svg>
-          </div>
-          <div class="flex items-center opacity-80 hover:opacity-100 transition cursor-default" title="Visa">
-            <svg class="h-4 w-auto" viewBox="0 0 45 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <text x="2" y="14" fill="#60A5FA" font-family="system-ui, sans-serif" font-weight="900" font-style="italic" font-size="16" letter-spacing="1">VISA</text>
-            </svg>
-          </div>
-          <div class="flex items-center opacity-80 hover:opacity-100 transition cursor-default" title="Mastercard">
-            <svg class="h-4 w-auto" viewBox="0 0 34 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="10" cy="10" r="9" fill="#EB001B"/>
-              <circle cx="24" cy="10" r="9" fill="#F79E1B" fill-opacity="0.85"/>
-            </svg>
+          <div class="flex items-center gap-1" aria-label="Accepted: Visa, Mastercard, Verve, MTN MoMo, M-Pesa, Airtel Money, Orange Money, USDT, Bitcoin">
+            ${[['visa', 'Visa'], ['mastercard', 'Mastercard'], ['verve', 'Verve'], ['mtn', 'MTN MoMo'], ['mpesa', 'M-Pesa'], ['airtel', 'Airtel Money'], ['orange', 'Orange Money'], ['usdt', 'USDT'], ['btc', 'Bitcoin']]
+              .map(([f, t]) => `<img src="/img/pay/${f}.svg" alt="" title="${t}" width="38" height="24" loading="lazy" decoding="async" style="height:20px;width:auto;display:block">`).join('')}
           </div>
         </div>
       </div>

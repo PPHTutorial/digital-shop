@@ -23,7 +23,7 @@
   <meta name="theme-color" content="#072220">
   <link rel="canonical" href="https://digistorify.com/pay">
   <script>try{var t=localStorage.getItem("digistore-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-  <link rel="stylesheet" href="./css/app.css?v=ea55379a">
+  <link rel="stylesheet" href="./css/app.css?v=3cc9ba79">
   <link rel="stylesheet" href="./css/tailwind.css?v=d3468eaa">
 </head>
 <body style="background:var(--bg);color:var(--text)">
@@ -63,11 +63,19 @@
         <div class="pay-providers" id="pay-providers" role="tablist" aria-label="Payment provider">
           <button type="button" class="pay-provider" role="tab" data-provider="flutterwave" aria-selected="true">
             <span class="pay-provider__icon"><i data-lucide="credit-card" width="20" height="20"></i></span>
-            <span class="pay-provider__meta"><b>Card, mobile money or bank</b><span>Visa · Mastercard · Verve · MoMo · M-Pesa · Transfer</span></span>
+            <span class="pay-provider__meta"><b>Card, mobile money or bank</b>
+              <span class="pay-logos" aria-label="Visa, Mastercard, Verve, MTN MoMo, M-Pesa, Airtel Money, Orange Money, bank transfer">
+                <img src="./img/pay/visa.svg" alt="" width="38" height="24"><img src="./img/pay/mastercard.svg" alt="" width="38" height="24"><img src="./img/pay/verve.svg" alt="" width="38" height="24"><img src="./img/pay/mtn.svg" alt="" width="38" height="24"><img src="./img/pay/mpesa.svg" alt="" width="38" height="24"><img src="./img/pay/airtel.svg" alt="" width="38" height="24"><img src="./img/pay/orange.svg" alt="" width="38" height="24"><img src="./img/pay/bank.svg" alt="" width="38" height="24">
+              </span>
+            </span>
           </button>
           <button type="button" class="pay-provider" role="tab" data-provider="nowpayments" aria-selected="false">
             <span class="pay-provider__icon"><i data-lucide="bitcoin" width="20" height="20"></i></span>
-            <span class="pay-provider__meta"><b>Cryptocurrency</b><span>USDT · USDC · BTC · ETH · SOL and more</span></span>
+            <span class="pay-provider__meta"><b>Cryptocurrency</b>
+              <span class="pay-logos" aria-label="USDT, USDC, Bitcoin, Ethereum, Solana and more">
+                <img src="./img/pay/usdt.svg" alt="" width="38" height="24"><img src="./img/pay/usdc.svg" alt="" width="38" height="24"><img src="./img/pay/btc.svg" alt="" width="38" height="24"><img src="./img/pay/eth.svg" alt="" width="38" height="24"><img src="./img/pay/sol.svg" alt="" width="38" height="24">
+              </span>
+            </span>
           </button>
         </div>
 
@@ -94,7 +102,12 @@
           <div id="fw-card-fields" class="pay-fields">
             <div id="saved-cards" class="pay-saved pay-field--full" role="radiogroup" aria-label="Saved cards" hidden></div>
             <div class="form-field pay-field--full" data-new-card>
-              <label for="card-number">Card number</label>
+              <div class="pay-label-row">
+                <label for="card-number">Card number</label>
+                <span class="pay-logos pay-logos--sm" aria-label="Visa, Mastercard, Verve, American Express accepted">
+                  <img src="./img/pay/visa.svg" alt="" width="38" height="24"><img src="./img/pay/mastercard.svg" alt="" width="38" height="24"><img src="./img/pay/verve.svg" alt="" width="38" height="24"><img src="./img/pay/amex.svg" alt="" width="38" height="24">
+                </span>
+              </div>
               <div class="pay-input-wrap">
                 <input id="card-number" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="23" class="pay-mono">
                 <span class="pay-brand" id="card-brand">CARD</span>
@@ -120,11 +133,11 @@
               <label for="momo-country">Country of your mobile money account</label>
               <select id="momo-country"></select>
             </div>
-            <div class="form-field">
-              <label for="momo-network">Network</label>
-              <select id="momo-network"></select>
+            <div class="form-field pay-field--full">
+              <span class="pay-label" id="momo-network-label">Network</span>
+              <div id="momo-network" class="pay-tiles" role="radiogroup" aria-labelledby="momo-network-label"></div>
             </div>
-            <div class="form-field">
+            <div class="form-field pay-field--full">
               <label for="momo-phone">Mobile money number</label>
               <div class="pay-input-wrap pay-input-wrap--prefix">
                 <span class="pay-prefix" id="momo-prefix">+233</span>
@@ -134,15 +147,15 @@
             <p class="pay-note pay-field--full"><i data-lucide="bell-ring" width="12" height="12"></i> You'll get a prompt on your phone to approve the payment.</p>
           </div>
 
-          <p id="fw-bank-hint" class="pay-note" hidden><i data-lucide="info" width="12" height="12"></i> You'll receive a one-time account number to transfer the exact amount into. It confirms automatically.</p>
+          <p id="fw-bank-hint" class="pay-note" hidden><img src="./img/pay/bank.svg" alt="" width="38" height="24" class="pay-note__logo"> You'll receive a one-time account number to transfer the exact amount into. It confirms automatically.</p>
           <p id="fw-unavailable" class="pay-warn" hidden></p>
         </div>
 
         <!-- NOWPayments (in-app) -->
         <div id="np-panel" class="pay-panel" hidden>
           <div class="form-field">
-            <label for="crypto-coin">Cryptocurrency</label>
-            <select id="crypto-coin"></select>
+            <span class="pay-label" id="crypto-coin-label">Cryptocurrency</span>
+            <div id="crypto-coin" class="pay-tiles pay-tiles--coins" role="radiogroup" aria-labelledby="crypto-coin-label"></div>
           </div>
           <p class="pay-note"><i data-lucide="info" width="12" height="12"></i> We'll show a payment address and the exact amount. Your order completes automatically after network confirmation.</p>
         </div>
