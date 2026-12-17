@@ -1302,6 +1302,45 @@ TAGS: <3–5 comma-separated tags>
   }
 }
 
+/**
+ * article --file=<path> --slugs=a,b,c
+ * Publish a hand-written Journal article (same TITLE/EXCERPT/TAGS/--- format
+ * the blog command expects from the model) and mark the linked products as
+ * blogged. Used when the free model quota is spent.
+ */
+async function cmdArticle() {
+  serviceKey();
+  const file = flag('file');
+  const slugs = String(flag('slugs', '')).split(',').map((s) => s.trim()).filter(Boolean);
+  if (!file || file === true || !slugs.length) throw new Error('usage: article --file=<path> --slugs=a,b,c');
+  const text = await readFile(file, 'utf8');
+  const title = text.match(/^TITLE:\s*(.+)$/m)?.[1]?.trim();
+  const excerpt = text.match(/^EXCERPT:\s*(.+)$/m)?.[1]?.trim();
+  const tags = (text.match(/^TAGS:\s*(.+)$/m)?.[1] || '').split(',').map((t) => t.trim()).filter(Boolean).slice(0, 5);
+  const html = text.split(/^---\s*$/m).slice(1).join('---').trim();
+  if (!title || !excerpt || words(html) < 900) throw new Error(`article needs TITLE, EXCERPT and 900+ words (has ${words(html)})`);
+  const items = [];
+  for (const slug of slugs) {
+    const pub = await readJson(path.join(dirOf(slug), 'published.json'));
+    if (!pub || pub.draft) throw new Error(`${slug} is not published`);
+    if (!html.includes(`/product/${slug}`)) throw new Error(`article does not link /product/${slug}`);
+    items.push({ slug, pub });
+  }
+  const postSlug = `${slugify(title)}-${Date.now().toString(36).slice(-4)}`;
+  await sb('/rest/v1/blog_posts', {
+    method: 'POST',
+    body: {
+      slug: postSlug, title, excerpt, content: html, cover_url: items[0].pub.coverUrl,
+      status: 'published', published_at: new Date().toISOString(), tags,
+      seo_title: title.slice(0, 65), seo_description: excerpt.slice(0, 160),
+    },
+  });
+  await mkdir(BLOG_DIR, { recursive: true });
+  await writeFile(path.join(BLOG_DIR, `${postSlug}.html`), html);
+  for (const { slug, pub } of items) await writeJson(path.join(dirOf(slug), 'published.json'), { ...pub, blogged: postSlug });
+  console.log(`  ✓ article "${title}" (${words(html)} words) → ${SITE}/blog/${postSlug} (${items.length} products linked)`);
+}
+
 /* ==========================================================================
    research / status
    ========================================================================== */
@@ -1355,6 +1394,7 @@ const commands = {
   assign: cmdAssign,
   blog: cmdBlog,
   photos: cmdPhotos,
+  article: cmdArticle,
   all: async () => { await cmdGenerate(); await cmdRender(); await cmdPublish(); await cmdBlog(); },
 };
 if (!commands[cmd]) {

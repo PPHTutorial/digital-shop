@@ -22,7 +22,8 @@
         "google sheets",
         "personal finance"
       ],
-      "image_query": "african man budget notebook"
+      "image_query": "african man budget notebook",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "couples-budget-planner",
@@ -44,7 +45,8 @@
         "marriage",
         "planner"
       ],
-      "image_query": "black couple planning finances"
+      "image_query": "black couple planning finances",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "low-income-budget-playbook",
@@ -67,7 +69,8 @@
         "ghana",
         "nigeria"
       ],
-      "image_query": "african woman counting money"
+      "image_query": "african woman counting money",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "small-business-income-expense-tracker",
@@ -90,7 +93,8 @@
         "small business",
         "income tracker"
       ],
-      "image_query": "small business owner bookkeeping"
+      "image_query": "small business owner bookkeeping",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "inventory-stock-taking-workbook",
@@ -112,7 +116,8 @@
         "excel",
         "retail"
       ],
-      "image_query": "small shop shelves inventory"
+      "image_query": "small shop shelves inventory",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "investment-tracker-and-beginners-guide",
@@ -134,7 +139,8 @@
         "personal finance",
         "beginners"
       ],
-      "image_query": "black woman investing laptop"
+      "image_query": "black woman investing laptop",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "30-day-money-reset-workbook",
@@ -156,7 +162,8 @@
         "money",
         "beginners"
       ],
-      "image_query": "african woman writing journal"
+      "image_query": "african woman writing journal",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "debt-payoff-planner",
@@ -177,7 +184,8 @@
         "printable",
         "personal finance"
       ],
-      "image_query": "black man paying bills"
+      "image_query": "black man paying bills",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "mobile-money-business-starter-kit",
@@ -200,7 +208,8 @@
         "momo",
         "ghana"
       ],
-      "image_query": "african mobile phone payment"
+      "image_query": "african mobile phone payment",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "40-low-capital-business-ideas-ghana",
@@ -223,7 +232,8 @@
         "small business",
         "startup"
       ],
-      "image_query": "african market small business"
+      "image_query": "african market small business",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "start-a-business-in-ghana-guide",
@@ -245,7 +255,8 @@
         "entrepreneur",
         "startup"
       ],
-      "image_query": "african entrepreneur shop"
+      "image_query": "african entrepreneur shop",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "jumia-jiji-sellers-playbook",
@@ -267,7 +278,8 @@
         "ecommerce",
         "selling online"
       ],
-      "image_query": "online seller packing parcels"
+      "image_query": "online seller packing parcels",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "make-money-with-your-phone-ghana-nigeria",
@@ -290,7 +302,8 @@
         "nigeria",
         "side hustle"
       ],
-      "image_query": "african student smartphone"
+      "image_query": "african student smartphone",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "business-plan-and-proposal-template-pack",
@@ -312,7 +325,8 @@
         "template",
         "small business"
       ],
-      "image_query": "african business meeting"
+      "image_query": "african business meeting",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "invoice-receipt-quotation-templates",
@@ -334,7 +348,8 @@
         "quotation",
         "template"
       ],
-      "image_query": "invoice paperwork desk"
+      "image_query": "invoice paperwork desk",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "product-pricing-workbook",
@@ -356,7 +371,8 @@
         "profit",
         "workbook"
       ],
-      "image_query": "handmade products price tags"
+      "image_query": "handmade products price tags",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "fashion-designer-pricing-order-book",
@@ -377,7 +393,8 @@
         "pricing",
         "order book"
       ],
-      "image_query": "african tailor sewing fabric"
+      "image_query": "african tailor sewing fabric",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "resume-templates-for-freshers",
@@ -400,7 +417,8 @@
         "freshers",
         "job search"
       ],
-      "image_query": "african graduate job interview"
+      "image_query": "african graduate job interview",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "nursing-midwifery-interview-questions",
@@ -423,7 +441,8 @@
         "interview",
         "career"
       ],
-      "image_query": "black nurse"
+      "image_query": "black nurse",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "teacher-interview-questions-and-demo-lesson",
@@ -444,7 +463,8 @@
         "lesson plan",
         "career"
       ],
-      "image_query": "african teacher classroom"
+      "image_query": "african teacher classroom",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "accountant-interview-prep",
@@ -465,7 +485,8 @@
         "career",
         "finance jobs"
       ],
-      "image_query": "black accountant office"
+      "image_query": "black accountant office",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "admin-assistant-receptionist-interview-kit",
@@ -487,7 +508,8 @@
         "career"
       ],
       "image_query": "african woman office reception",
-      "photo_pool": "careers"
+      "photo_pool": "careers",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "job-application-tracker-and-strategy",
@@ -510,7 +532,8 @@
         "linkedin"
       ],
       "image_query": "african woman job search laptop",
-      "photo_pool": "careers"
+      "photo_pool": "careers",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "virtual-assistant-starter-kit",
@@ -533,7 +556,8 @@
         "templates"
       ],
       "image_query": "black woman remote work laptop",
-      "photo_pool": "freelance"
+      "photo_pool": "freelance",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "freelancing-for-beginners-first-client",
@@ -558,7 +582,8 @@
         "fiverr"
       ],
       "image_query": "african freelancer laptop",
-      "photo_pool": "freelance"
+      "photo_pool": "freelance",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "get-clients-as-a-graphic-designer",
@@ -580,7 +605,8 @@
         "portfolio"
       ],
       "image_query": "black graphic designer workspace",
-      "photo_pool": "creative"
+      "photo_pool": "creative",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "get-clients-as-a-video-editor",
@@ -602,7 +628,8 @@
         "youtube"
       ],
       "image_query": "video editor editing studio",
-      "photo_pool": "creative"
+      "photo_pool": "creative",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "social-media-manager-client-kit",
@@ -625,7 +652,8 @@
         "marketing"
       ],
       "image_query": "african woman social media smartphone",
-      "photo_pool": "marketing"
+      "photo_pool": "marketing",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "web-developer-client-playbook",
@@ -647,7 +675,8 @@
         "proposals"
       ],
       "image_query": "black web developer coding",
-      "photo_pool": "tech"
+      "photo_pool": "tech",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "freelance-contract-and-proposal-templates",
@@ -669,7 +698,8 @@
         "templates"
       ],
       "image_query": "business contract signing handshake",
-      "photo_pool": "freelance"
+      "photo_pool": "freelance",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "chatgpt-prompts-for-teachers",
@@ -691,7 +721,8 @@
         "education"
       ],
       "image_query": "african teacher laptop",
-      "photo_pool": "education"
+      "photo_pool": "education",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "ai-photo-prompts-headshots-birthday",
@@ -715,7 +746,8 @@
         "chatgpt"
       ],
       "image_query": "african portrait studio photography",
-      "photo_pool": "creative"
+      "photo_pool": "creative",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "chatgpt-prompts-for-students",
@@ -738,7 +770,8 @@
         "ai prompts"
       ],
       "image_query": "african student laptop studying",
-      "photo_pool": "education"
+      "photo_pool": "education",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "ai-prompts-for-flyer-graphic-design",
@@ -761,7 +794,8 @@
         "canva"
       ],
       "image_query": "graphic design poster creative",
-      "photo_pool": "creative"
+      "photo_pool": "creative",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "chatgpt-prompts-for-business-and-sales",
@@ -783,7 +817,8 @@
         "ai prompts"
       ],
       "image_query": "african business team meeting laptop",
-      "photo_pool": "business"
+      "photo_pool": "business",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "make-money-with-ai-no-experience",
@@ -806,7 +841,8 @@
         "chatgpt"
       ],
       "image_query": "black man laptop artificial intelligence",
-      "photo_pool": "tech"
+      "photo_pool": "tech",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "chatgpt-prompts-for-research-papers",
@@ -828,7 +864,8 @@
         "students"
       ],
       "image_query": "african university student library",
-      "photo_pool": "education"
+      "photo_pool": "education",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "social-media-content-calendar-365-ideas",
@@ -852,7 +889,8 @@
         "post ideas"
       ],
       "image_query": "content creator planning calendar",
-      "photo_pool": "marketing"
+      "photo_pool": "marketing",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "instagram-growth-strategy-workbook",
@@ -875,7 +913,8 @@
         "reels"
       ],
       "image_query": "black woman content creator phone",
-      "photo_pool": "marketing"
+      "photo_pool": "marketing",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "tiktok-for-business-first-sales",
@@ -899,7 +938,8 @@
         "video"
       ],
       "image_query": "african small business filming phone",
-      "photo_pool": "marketing"
+      "photo_pool": "marketing",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "email-marketing-for-small-business",
@@ -922,7 +962,8 @@
         "sales"
       ],
       "image_query": "email marketing laptop",
-      "photo_pool": "marketing"
+      "photo_pool": "marketing",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "digital-marketing-for-beginners-workbook",
@@ -946,7 +987,8 @@
         "workbook"
       ],
       "image_query": "digital marketing analytics laptop",
-      "photo_pool": "marketing"
+      "photo_pool": "marketing",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "start-a-youtube-channel-90-day-plan",
@@ -969,7 +1011,8 @@
         "plan"
       ],
       "image_query": "black youtuber camera filming",
-      "photo_pool": "creative"
+      "photo_pool": "creative",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "adhd-adult-planner",
@@ -991,7 +1034,8 @@
         "printable"
       ],
       "image_query": "planner desk organized",
-      "photo_pool": "planning"
+      "photo_pool": "planning",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "student-study-planner-revision-system",
@@ -1015,7 +1059,8 @@
         "exams"
       ],
       "image_query": "african student studying notes",
-      "photo_pool": "education"
+      "photo_pool": "education",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "2027-yearly-planner-work-life",
@@ -1038,7 +1083,8 @@
         "printable"
       ],
       "image_query": "yearly planner desk coffee",
-      "photo_pool": "planning"
+      "photo_pool": "planning",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "wedding-planning-checklist-budget",
@@ -1062,7 +1108,8 @@
         "nigeria"
       ],
       "image_query": "african wedding celebration",
-      "photo_pool": "lifestyle"
+      "photo_pool": "lifestyle",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "visa-application-document-checklists",
@@ -1086,7 +1133,8 @@
         "travel checklist"
       ],
       "image_query": "passport travel documents",
-      "photo_pool": "lifestyle"
+      "photo_pool": "lifestyle",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "ghanaian-weight-loss-meal-plan",
@@ -1109,7 +1157,8 @@
         "health"
       ],
       "image_query": "healthy african food plate",
-      "photo_pool": "lifestyle"
+      "photo_pool": "lifestyle",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "moving-and-travel-checklists-bundle",
@@ -1132,7 +1181,8 @@
         "printable"
       ],
       "image_query": "travel suitcase packing",
-      "photo_pool": "lifestyle"
+      "photo_pool": "lifestyle",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "trading-journal-pre-trade-checklist",
@@ -1155,7 +1205,8 @@
         "risk management"
       ],
       "image_query": "trading charts screen",
-      "photo_pool": "finance"
+      "photo_pool": "finance",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "learn-coding-12-week-roadmap",
@@ -1178,7 +1229,8 @@
         "roadmap"
       ],
       "image_query": "black programmer learning code laptop",
-      "photo_pool": "tech"
+      "photo_pool": "tech",
+      "vendor": "xumwell-mczenith"
     },
     {
       "slug": "car-maintenance-checklist-service-log",
@@ -1201,7 +1253,8 @@
         "drivers"
       ],
       "image_query": "car mechanic maintenance",
-      "photo_pool": "lifestyle"
+      "photo_pool": "lifestyle",
+      "vendor": "xumwell-mczenith"
     }
   ]
 }
