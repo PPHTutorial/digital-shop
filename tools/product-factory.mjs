@@ -495,6 +495,7 @@ function mdToHtml(md, toc = []) {
     }
     if (/^\s*([-*+]|\d+[.)])\s+/.test(line)) {
       const ordered = /^\s*\d+[.)]/.test(line);
+      const start = ordered ? Number(line.match(/^\s*(\d+)/)[1]) : 1; // keep numbering across blocks (prompt packs)
       const items = [];
       while (i < lines.length && /^\s*([-*+]|\d+[.)])\s+/.test(lines[i])) {
         let item = lines[i].replace(/^\s*([-*+]|\d+[.)])\s+/, '');
@@ -507,7 +508,7 @@ function mdToHtml(md, toc = []) {
         out.push(`<ul class="checklist">${items.map((t) => `<li><span class="cb"></span>${inline(t.replace(/^\[[ xX]\]\s*/, ''))}</li>`).join('')}</ul>`);
       } else {
         const tag = ordered ? 'ol' : 'ul';
-        out.push(`<${tag}>${items.map((t) => `<li>${inline(t.replace(/^\[[ xX]\]\s*/, '☐ '))}</li>`).join('')}</${tag}>`);
+        out.push(`<${tag}${ordered && start !== 1 ? ` start="${start}"` : ''}>${items.map((t) => `<li>${inline(t.replace(/^\[[ xX]\]\s*/, '☐ '))}</li>`).join('')}</${tag}>`);
       }
       continue;
     }
