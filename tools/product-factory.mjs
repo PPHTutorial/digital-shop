@@ -578,19 +578,102 @@ function baseCss([dark, accent, tint]) {
   `;
 }
 
-function coverHtml(spec, stats, pages, { standalone }) {
+/* ==========================================================================
+   Stock photography (Unsplash)
+   --------------------------------------------------------------------------
+   One search per product (spec.image_query), free-licence photos only
+   (Unsplash+ / premium results are skipped), each chosen photo's
+   download_location is triggered as the API guidelines require, the
+   photographer is credited inside the PDF, and files are cached in
+   <slug>/images/ so re-renders cost no API calls. The demo-tier key allows
+   50 requests/hour (~4 per product); on the limit, rendering stops and the
+   next run resumes.
+   ========================================================================== */
+
+async function unsplash(pathAndQuery) {
+  const res = await fetch(`https://api.unsplash.com${pathAndQuery}`, {
+    headers: { authorization: `Client-ID ${process.env.UNSPLASH_ACCESS_KEY}`, 'accept-version': 'v1' },
+  });
+  if (res.status === 403 || res.status === 429) {
+    throw Object.assign(new Error('Unsplash hourly request limit reached; run again in about an hour'), { imageQuota: true });
+  }
+  if (!res.ok) throw new Error(`Unsplash ${res.status}: ${(await res.text()).slice(0, 120)}`);
+  return res.json();
+}
+
+const imageQuery = (spec) => spec.image_query || `${spec.title.split(/[:—–-]/)[0]} ${spec.tags?.[0] || ''}`.trim();
+
+async function productImages(spec, dir) {
+  const file = path.join(dir, 'images.json');
+  const cached = await readJson(file);
+  if (cached) return cached;
+  if (!process.env.UNSPLASH_ACCESS_KEY) return [];
+
+  const data = await unsplash(`/search/photos?${new URLSearchParams({ query: imageQuery(spec), per_page: '20', content_filter: 'high', orientation: 'landscape' })}`);
+  // Search ranking alone lets off-topic photos through ("a person holding a
+  // kite" for tailoring), so require the photo's own description to share a
+  // keyword with the query. Fewer relevant photos beat more irrelevant ones.
+  const STOP = new Set(['and', 'the', 'for', 'with', 'of', 'a', 'an', 'to', 'in', 'on']);
+  const keywords = imageQuery(spec).toLowerCase().split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
+  const stem = (w) => w.replace(/(ing|ers|er|es|s)$/, '');
+  const score = (r) => {
+    const text = `${r.alt_description || ''} ${r.description || ''} ${(r.tags || []).map((t) => t.title).join(' ')}`.toLowerCase();
+    return keywords.filter((w) => text.includes(stem(w))).length;
+  };
+  const usable = (data.results || [])
+    .filter((r) => !r.premium && !r.plus
+      && !/plus\.unsplash\.com/.test(r.urls?.raw || '')
+      && r.user?.name && !/unavailable/i.test(r.user.name))
+    .map((r, rank) => ({ r, s: score(r), rank }))
+    .filter((x) => x.s > 0)
+    .sort((a, b) => b.s - a.s || a.rank - b.rank)
+    .map((x) => x.r);
+  await mkdir(path.join(dir, 'images'), { recursive: true });
+  const images = [];
+  for (const [k, r] of usable.slice(0, 3).entries()) {
+    const dl = new URL(r.links.download_location);
+    await unsplash(`${dl.pathname}${dl.search}`); // required: register the download
+    const size = k === 0 ? '&w=1400&h=1750&q=66' : '&w=1400&h=600&q=66';
+    const res = await fetch(`${r.urls.raw}&fm=jpg&fit=crop&crop=entropy${size}`);
+    if (!res.ok) continue;
+    const rel = `images/photo-${k + 1}.jpg`;
+    await writeFile(path.join(dir, rel), Buffer.from(await res.arrayBuffer()));
+    images.push({
+      id: r.id, file: rel, alt: r.alt_description || '', author: r.user.name,
+      authorUrl: `${r.user.links.html}?utm_source=digistorify&utm_medium=referral`,
+      photoUrl: `${r.links.html}?utm_source=digistorify&utm_medium=referral`,
+    });
+  }
+  await writeJson(file, images);
+  return images;
+}
+
+const rgba = (hex, a) => {
+  const n = parseInt(hex.slice(1), 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+};
+
+function coverHtml(spec, stats, pages, { standalone, photo }) {
   const [dark, accent] = palette(spec.category);
+  const background = photo
+    ? `background:${dark} url('${photo}') center/cover no-repeat`
+    : `background:linear-gradient(160deg, ${dark} 0%, ${dark} 55%, ${accent} 140%)`;
+  const decor = photo
+    ? `<div style="position:absolute;inset:0;background:linear-gradient(180deg, ${rgba(dark, 0.62)} 0%, ${rgba(dark, 0.22)} 14%, ${rgba(dark, 0.30)} 28%, ${rgba(dark, 0.82)} 44%, ${rgba(dark, 0.95)} 56%, ${dark} 100%)"></div>
+       <div style="position:absolute;left:0;top:0;bottom:0;width:${standalone ? 14 : 4}px;background:${accent}"></div>`
+    : `<div style="position:absolute;right:-18%;top:-12%;width:75%;height:62%;border-radius:50%;background:${accent};opacity:.35"></div>
+       <div style="position:absolute;left:-20%;bottom:-25%;width:80%;height:55%;border-radius:50%;background:#ffffff;opacity:.06"></div>`;
   return `
-  <div class="cover" style="width:${standalone ? '1200px' : '210mm'};height:${standalone ? '1500px' : '297mm'};background:linear-gradient(160deg, ${dark} 0%, ${dark} 55%, ${accent} 140%);color:#fff;position:relative;overflow:hidden;font-family:'Segoe UI',Arial,sans-serif;${standalone ? '' : 'break-after:page;'}">
-    <div style="position:absolute;right:-18%;top:-12%;width:75%;height:62%;border-radius:50%;background:${accent};opacity:.35"></div>
-    <div style="position:absolute;left:-20%;bottom:-25%;width:80%;height:55%;border-radius:50%;background:#ffffff;opacity:.06"></div>
-    <div style="position:absolute;inset:${standalone ? '90px 90px' : '22mm 20mm'};display:flex;flex-direction:column">
-      <div style="font-weight:700;letter-spacing:.22em;font-size:${standalone ? 26 : 11}px;text-transform:uppercase;opacity:.85">${esc(spec.category)}</div>
+  <div class="cover" style="width:${standalone ? '1200px' : '210mm'};height:${standalone ? '1500px' : '297mm'};${background};color:#fff;position:relative;overflow:hidden;font-family:'Segoe UI',Arial,sans-serif;${standalone ? '' : 'break-after:page;'}">
+    ${decor}
+    <div style="position:absolute;inset:${standalone ? '90px 90px' : '22mm 20mm'};display:flex;flex-direction:column;text-shadow:${photo ? '0 2px 18px rgba(0,0,0,.35)' : 'none'}">
+      <div style="font-weight:700;letter-spacing:.22em;font-size:${standalone ? 26 : 11}px;text-transform:uppercase;opacity:.9">${esc(spec.category)}</div>
       <div style="flex:1"></div>
+      ${photo ? `<div style="width:${standalone ? 120 : 40}px;height:${standalone ? 8 : 3}px;background:${accent};margin-bottom:${standalone ? 34 : 12}px"></div>` : ''}
       <div style="font-family:Georgia,serif;font-weight:700;font-size:${standalone ? (spec.title.length > 48 ? 84 : 100) : (spec.title.length > 48 ? 34 : 40)}px;line-height:1.08;text-wrap:balance">${esc(spec.title)}</div>
       <div style="margin-top:${standalone ? 34 : 14}px;font-size:${standalone ? 40 : 16}px;line-height:1.35;opacity:.92;max-width:92%">${esc(spec.subtitle)}</div>
       <div style="margin-top:${standalone ? 60 : 24}px;display:flex;gap:${standalone ? 18 : 8}px;flex-wrap:wrap">
-        ${[`${pages || '–'} pages`, `${stats.worksheets} worksheets`, `${stats.tables} tables`, spec.format === 'prompts' ? 'copy-ready prompts' : `${stats.checklists} checklist items`].map((t) => `<span style="border:2px solid rgba(255,255,255,.55);border-radius:999px;padding:${standalone ? '10px 26px' : '3px 10px'};font-size:${standalone ? 28 : 11}px;font-weight:600">${t}</span>`).join('')}
+        ${[`${pages || '–'} pages`, stats.worksheets && `${stats.worksheets} worksheets`, stats.tables && `${stats.tables} tables`, spec.format === 'prompts' ? 'copy-ready prompts' : (stats.templates ? `${stats.templates} templates` : stats.checklists && `${stats.checklists} checklist items`)].filter(Boolean).map((t) => `<span style="border:2px solid rgba(255,255,255,.6);background:${photo ? 'rgba(0,0,0,.22)' : 'transparent'};border-radius:999px;padding:${standalone ? '10px 26px' : '3px 10px'};font-size:${standalone ? 28 : 11}px;font-weight:600">${t}</span>`).join('')}
       </div>
       <div style="flex:.35"></div>
       <div style="display:flex;justify-content:space-between;align-items:flex-end;font-size:${standalone ? 30 : 12}px">
@@ -601,23 +684,45 @@ function coverHtml(spec, stats, pages, { standalone }) {
   </div>`;
 }
 
-function bookHtml(spec, md, stats, pages) {
+/** Put interior photos under the opening heading of chosen chapters. */
+function withChapterPhotos(body, photos) {
+  if (!photos.length) return body;
+  const heads = [...body.matchAll(/<h2 id="[^"]*">[\s\S]*?<\/h2>/g)];
+  if (heads.length < 3) return body;
+  // Skip "How to use…" (index 0); spread the photos through the book.
+  const targets = photos.map((_, k) => Math.max(1, Math.round(((k + 1) * (heads.length - 2)) / (photos.length + 1)))).filter((v, i, a) => a.indexOf(v) === i);
+  let out = body;
+  for (let k = targets.length - 1; k >= 0; k -= 1) {
+    const h = heads[targets[k]];
+    if (!h) continue;
+    const at = h.index + h[0].length;
+    out = `${out.slice(0, at)}<figure class="photo"><img src="${photos[k].file}" alt="${esc(photos[k].alt)}"></figure>${out.slice(at)}`;
+  }
+  return out;
+}
+
+function bookHtml(spec, md, stats, pages, images = []) {
   const toc = [];
-  const body = mdToHtml(md.replace(/^#\s+.*\n/, ''), toc);
+  const body = withChapterPhotos(mdToHtml(md.replace(/^#\s+.*\n/, ''), toc), images.slice(1));
   const pal = palette(spec.category);
+  const credits = images.length
+    ? ` Photography: ${[...new Map(images.map((i) => [i.author, i])).values()].map((i) => `<a href="${esc(i.authorUrl)}" style="color:inherit">${esc(i.author)}</a>`).join(', ')} on <a href="https://unsplash.com/?utm_source=digistorify&utm_medium=referral" style="color:inherit">Unsplash</a>.`
+    : '';
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(spec.title)}</title><style>${baseCss(pal)}
   .toc li { display:flex; gap:8pt; border-bottom:1px dotted #c6ccd6; padding:4pt 0; list-style:none; }
   .toc ol { margin:0; padding:0; counter-reset: ch; }
   .toc li::before { counter-increment: ch; content: counter(ch, decimal-leading-zero); color:${pal[1]}; font-weight:700; min-width:22pt; }
   .front h2 { break-before: auto; }
+  .photo { margin: 0 0 14pt; break-inside: avoid; }
+  .photo img { display:block; width:100%; height:64mm; object-fit:cover; border-radius:6px; }
   </style></head><body>
-  ${coverHtml(spec, stats, pages, { standalone: false })}
+  ${coverHtml(spec, stats, pages, { standalone: false, photo: images[0]?.file })}
   <div class="front">
     <h1>${esc(spec.title)}</h1>
     <p style="font-size:13pt;color:#4a5568;margin-bottom:16pt">${esc(spec.subtitle)}</p>
     <h2>Contents</h2>
     <nav class="toc"><ol>${toc.map((t) => `<li><a href="#${t.id}" style="color:inherit;text-decoration:none">${inline(t.text)}</a></li>`).join('')}</ol></nav>
-    <p style="margin-top:22pt;font-size:8.6pt;color:#6b7280">© ${new Date().getFullYear()} Digistorify (digistorify.com). Single-user licence: for your personal or internal business use; please don't resell or share this file. Created by the Digistorify Studio with AI-assisted drafting. This product is general education, not professional legal, tax, financial, medical or immigration advice — confirm current rules, fees and requirements with the official source before acting.</p>
+    <p style="margin-top:22pt;font-size:8.6pt;color:#6b7280">© ${new Date().getFullYear()} Digistorify (digistorify.com). Single-user licence: for your personal or internal business use; please don't resell or share this file. Created by the Digistorify Studio with AI-assisted drafting. This product is general education, not professional legal, tax, financial, medical or immigration advice — confirm current rules, fees and requirements with the official source before acting.${credits}</p>
   </div>
   ${body}
   </body></html>`;
@@ -664,19 +769,28 @@ async function renderOne(spec) {
   const md = normalizeContent(await readFile(path.join(dir, 'content.md'), 'utf8'));
   await writeFile(path.join(dir, 'content.md'), `${md}\n`);
   const stats = contentStats(md);
+  let images = [];
+  try {
+    images = await productImages(spec, dir);
+  } catch (err) {
+    // Outside --images mode, ship without photos; a later `render --images`
+    // pass (no images.json yet) adds them once the hourly limit resets.
+    if (!err.imageQuota || flag('images')) throw err;
+    console.log(`  · ${spec.slug}: photos deferred (Unsplash hourly limit)`);
+  }
 
   // Two passes: the first PDF tells us the page count, which the cover shows.
   const htmlFile = path.join(dir, 'book.html');
   const pdfFile = path.join(dir, 'book.pdf');
   let pages = 0;
   for (let pass = 0; pass < 2; pass += 1) {
-    await writeFile(htmlFile, bookHtml(spec, md, stats, pages));
+    await writeFile(htmlFile, bookHtml(spec, md, stats, pages, images));
     await chrome(['--no-pdf-header-footer', `--print-to-pdf=${pdfFile}`, pathToFileURL(htmlFile).href]);
     pages = await pdfPageCount(pdfFile);
   }
 
   const coverFile = path.join(dir, 'cover.html');
-  await writeFile(coverFile, `<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>${coverHtml(spec, stats, pages, { standalone: true })}</body></html>`);
+  await writeFile(coverFile, `<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0}</style></head><body>${coverHtml(spec, stats, pages, { standalone: true, photo: images[0]?.file })}</body></html>`);
   await chrome(['--window-size=1200,1500', `--screenshot=${path.join(dir, 'cover.png')}`, pathToFileURL(coverFile).href]);
 
   const previews = previewSections(md);
@@ -688,20 +802,29 @@ async function renderOne(spec) {
 
   const size = (await stat(pdfFile)).size;
   const meta = await readJson(path.join(dir, 'meta.json'), {});
-  await writeJson(path.join(dir, 'meta.json'), { ...meta, ...stats, pages, pdfBytes: size, previews: previews.length, renderedAt: new Date().toISOString() });
-  return { pages, size, previews: previews.length };
+  await writeJson(path.join(dir, 'meta.json'), { ...meta, ...stats, pages, pdfBytes: size, previews: previews.length, photos: images.length, renderedAt: new Date().toISOString() });
+  return { pages, size, previews: previews.length, photos: images.length };
 }
 
+/**
+ * render                 products with content but no PDF yet
+ * render --force         re-render everything (cached photos, no API cost)
+ * render --images        re-render only products that have no photos yet;
+ *                        safe to repeat hourly until all have photos
+ */
 async function cmdRender() {
   for (const spec of await readQueue()) {
     const dir = dirOf(spec.slug);
     if (!(await fileExists(path.join(dir, 'content.md')))) continue;
-    if (!flag('force') && (await fileExists(path.join(dir, 'book.pdf'))) && (await fileExists(path.join(dir, 'cover.png')))) continue;
+    const hasPhotos = await fileExists(path.join(dir, 'images.json'));
+    const rendered = (await fileExists(path.join(dir, 'book.pdf'))) && (await fileExists(path.join(dir, 'cover.png')));
+    if (flag('images') ? hasPhotos : (!flag('force') && rendered)) continue;
     try {
       const r = await renderOne(spec);
-      console.log(`  ✓ ${spec.slug} — ${r.pages} pages, ${(r.size / 1024).toFixed(0)} KB, ${r.previews} previews`);
+      console.log(`  ✓ ${spec.slug} — ${r.pages} pages, ${(r.size / 1024).toFixed(0)} KB, ${r.photos} photos, ${r.previews} previews`);
     } catch (err) {
       console.log(`  ✗ ${spec.slug} — ${err.message.split('\n')[0]}`);
+      if (err.imageQuota) break;
     }
   }
 }
@@ -858,7 +981,14 @@ async function cmdPublish() {
   for (const spec of await readQueue()) {
     const dir = dirOf(spec.slug);
     if (!(await fileExists(path.join(dir, 'book.pdf')))) continue;
-    if (!update && (await fileExists(path.join(dir, 'published.json')))) continue;
+    const pubInfo = await readJson(path.join(dir, 'published.json'));
+    if (!update && pubInfo) continue;
+    if (update && pubInfo && !flag('force')) {
+      // Only refresh products re-rendered since their last upload.
+      const meta = await readJson(path.join(dir, 'meta.json'), {});
+      const lastUpload = pubInfo.updatedAt || pubInfo.publishedAt;
+      if (!meta.renderedAt || (lastUpload && meta.renderedAt <= lastUpload)) continue;
+    }
     try {
       const row = await publishOne(spec, { draft, update });
       console.log(`  ✓ ${spec.slug} — ${update ? 'updated' : draft ? 'draft' : 'live'} at ${SITE}/product/${row.slug}`);

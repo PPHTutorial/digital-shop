@@ -9,9 +9,20 @@
       "price": 5,
       "format": "workbook",
       "audience": "salaried workers paid every two weeks or twice a month, including first-jobbers",
-      "demand": ["budget template for biweekly pay", "how to budget your paycheck", "how to budget your salary", "budget template for google sheets"],
+      "demand": [
+        "budget template for biweekly pay",
+        "how to budget your paycheck",
+        "how to budget your salary",
+        "budget template for google sheets"
+      ],
       "must_include": "paycheck-to-bills mapping method, a 26-paycheck year calendar, a sinking-funds planner, exact Google Sheets column layout with the formulas to type, 3 fully worked example budgets (low, middle, higher income)",
-      "tags": ["budget", "paycheck", "google sheets", "personal finance"]
+      "tags": [
+        "budget",
+        "paycheck",
+        "google sheets",
+        "personal finance"
+      ],
+      "image_query": "budget planning notebook calculator"
     },
     {
       "slug": "couples-budget-planner",
@@ -21,9 +32,19 @@
       "price": 5,
       "format": "workbook",
       "audience": "married and engaged couples, and couples moving in together",
-      "demand": ["budget template for couples", "budget template for couples google sheets", "how to budget and save money"],
+      "demand": [
+        "budget template for couples",
+        "budget template for couples google sheets",
+        "how to budget and save money"
+      ],
       "must_include": "the three account models (joint, separate, hybrid) with pros and cons, a money-date agenda, shared goals worksheet, fair-split calculator (proportional to income) with worked examples, monthly couples budget sheet, conflict scripts",
-      "tags": ["budget", "couples", "marriage", "planner"]
+      "tags": [
+        "budget",
+        "couples",
+        "marriage",
+        "planner"
+      ],
+      "image_query": "couple planning finances together"
     },
     {
       "slug": "low-income-budget-playbook",
@@ -33,9 +54,20 @@
       "price": 4,
       "format": "guide",
       "audience": "people on a low or irregular income, students and young workers in Africa and beyond",
-      "demand": ["how to budget money on low income", "how to budget money for beginners", "how to budget and save money"],
+      "demand": [
+        "how to budget money on low income",
+        "how to budget money for beginners",
+        "how to budget and save money"
+      ],
       "must_include": "zero-based budget on a small income, irregular-income budgeting, food and transport savings tactics, emergency fund micro-steps, susu and savings group pros and cons, mobile money saving habits, 30-day challenge tracker",
-      "tags": ["budget", "low income", "saving", "ghana", "nigeria"]
+      "tags": [
+        "budget",
+        "low income",
+        "saving",
+        "ghana",
+        "nigeria"
+      ],
+      "image_query": "african woman saving money budget"
     },
     {
       "slug": "small-business-income-expense-tracker",
@@ -45,9 +77,20 @@
       "price": 6,
       "format": "templates",
       "audience": "small shop owners, freelancers and side hustlers who keep records in a notebook",
-      "demand": ["excel template for income and expenses", "spreadsheet to track income and expenses", "excel template for bookkeeping", "excel template for small business"],
+      "demand": [
+        "excel template for income and expenses",
+        "spreadsheet to track income and expenses",
+        "excel template for bookkeeping",
+        "excel template for small business"
+      ],
       "must_include": "chart of income and expense categories, daily sales log, expense log, monthly profit and loss summary with formulas, cash vs mobile money vs bank reconciliation, worked month of example data, how to separate business and personal money",
-      "tags": ["bookkeeping", "excel", "small business", "income tracker"]
+      "tags": [
+        "bookkeeping",
+        "excel",
+        "small business",
+        "income tracker"
+      ],
+      "image_query": "small business owner bookkeeping"
     },
     {
       "slug": "inventory-stock-taking-workbook",
@@ -57,9 +100,19 @@
       "price": 6,
       "format": "templates",
       "audience": "provision shops, boutiques, pharmacies, spare-parts dealers and online sellers",
-      "demand": ["excel template for inventory", "excel template for stock taking", "spreadsheet to track"],
+      "demand": [
+        "excel template for inventory",
+        "excel template for stock taking",
+        "spreadsheet to track"
+      ],
       "must_include": "stock register layout with formulas, reorder level calculation, monthly stock-take procedure, shrinkage and theft checks, slow-moving stock report, FIFO explanation, printable count sheets, worked example",
-      "tags": ["inventory", "stock taking", "excel", "retail"]
+      "tags": [
+        "inventory",
+        "stock taking",
+        "excel",
+        "retail"
+      ],
+      "image_query": "small shop shelves inventory"
     },
     {
       "slug": "investment-tracker-and-beginners-guide",
@@ -69,9 +122,19 @@
       "price": 7,
       "format": "workbook",
       "audience": "beginners starting to invest small amounts",
-      "demand": ["spreadsheet to track investments", "guide to investing pdf", "personal finance for beginners"],
+      "demand": [
+        "spreadsheet to track investments",
+        "guide to investing pdf",
+        "personal finance for beginners"
+      ],
       "must_include": "plain-language explanations of treasury bills, fixed deposits, mutual funds, stocks and ETFs, risk vs return, compounding with worked numbers, an investment tracker layout with formulas, goal-based allocation worksheet, scam red-flag checklist. Educational only, not financial advice.",
-      "tags": ["investing", "tracker", "personal finance", "beginners"]
+      "tags": [
+        "investing",
+        "tracker",
+        "personal finance",
+        "beginners"
+      ],
+      "image_query": "investment growth chart notebook"
     },
     {
       "slug": "30-day-money-reset-workbook",
@@ -81,9 +144,19 @@
       "price": 6,
       "format": "workbook",
       "audience": "beginners who feel disorganised with money",
-      "demand": ["personal finance for beginners", "personal finance pdf", "how to budget"],
+      "demand": [
+        "personal finance for beginners",
+        "personal finance pdf",
+        "how to budget"
+      ],
       "must_include": "30 daily lessons each with a task and a worksheet, net worth statement, spending audit, subscription audit, debt list, savings goal planner, end-of-month review",
-      "tags": ["personal finance", "workbook", "money", "beginners"]
+      "tags": [
+        "personal finance",
+        "workbook",
+        "money",
+        "beginners"
+      ],
+      "image_query": "personal finance planning desk"
     },
     {
       "slug": "debt-payoff-planner",
@@ -93,9 +166,18 @@
       "price": 4,
       "format": "workbook",
       "audience": "anyone paying off loans, credit, or money owed to family and friends",
-      "demand": ["how to budget and save money", "spreadsheet to track monthly expenses"],
+      "demand": [
+        "how to budget and save money",
+        "spreadsheet to track monthly expenses"
+      ],
       "must_include": "debt inventory, snowball vs avalanche with full worked examples, payoff calendar, negotiation scripts for lenders, colour-in progress trackers, avoiding new debt checklist",
-      "tags": ["debt", "planner", "printable", "personal finance"]
+      "tags": [
+        "debt",
+        "planner",
+        "printable",
+        "personal finance"
+      ],
+      "image_query": "paying bills calculator planning"
     },
     {
       "slug": "mobile-money-business-starter-kit",
@@ -105,9 +187,20 @@
       "price": 9,
       "format": "templates",
       "audience": "people starting or running a mobile money agent business in Ghana, Uganda, Zambia, Kenya or Nigeria",
-      "demand": ["mobile money business in ghana", "mobile money business plan", "mobile money business names", "mobile money business in uganda requirements"],
+      "demand": [
+        "mobile money business in ghana",
+        "mobile money business plan",
+        "mobile money business names",
+        "mobile money business in uganda requirements"
+      ],
       "must_include": "how the agent model and commissions work in general terms, a complete one-page business plan template plus a filled example, startup cost worksheet, float and cash management rules, daily transaction ledger, fraud and scam prevention checklist, 40 business name ideas, location scouting checklist. Tell the reader to confirm current requirements with their network operator.",
-      "tags": ["mobile money", "business plan", "momo", "ghana"]
+      "tags": [
+        "mobile money",
+        "business plan",
+        "momo",
+        "ghana"
+      ],
+      "image_query": "african mobile phone payment"
     },
     {
       "slug": "40-low-capital-business-ideas-ghana",
@@ -117,9 +210,20 @@
       "price": 5,
       "format": "guide",
       "audience": "students, young graduates and women looking for a small business to start",
-      "demand": ["small business ideas in ghana", "small business ideas in ghana for ladies", "small business ideas for students", "how to start a business in ghana"],
+      "demand": [
+        "small business ideas in ghana",
+        "small business ideas in ghana for ladies",
+        "small business ideas for students",
+        "how to start a business in ghana"
+      ],
       "must_include": "40 ideas, each with what it is, typical startup items, how to get the first 10 customers, main risks; an idea-scoring matrix; a startup cost worksheet; a 30-day launch plan. Give cost ranges only as rough illustrations and tell readers to price locally.",
-      "tags": ["business ideas", "ghana", "small business", "startup"]
+      "tags": [
+        "business ideas",
+        "ghana",
+        "small business",
+        "startup"
+      ],
+      "image_query": "african market small business"
     },
     {
       "slug": "start-a-business-in-ghana-guide",
@@ -129,9 +233,19 @@
       "price": 8,
       "format": "guide",
       "audience": "first-time entrepreneurs in Ghana",
-      "demand": ["how to start a business in ghana", "how to start a business", "small business"],
+      "demand": [
+        "how to start a business in ghana",
+        "how to start a business",
+        "small business"
+      ],
       "must_include": "validating an idea, choosing a business structure (sole proprietorship vs company) in general terms, the registration process at a high level with a document checklist, opening a business account, basic tax registration awareness, pricing, first customers, simple record keeping. Always tell readers to confirm current fees and forms with the Office of the Registrar of Companies and the GRA; do not state specific fees.",
-      "tags": ["ghana", "business registration", "entrepreneur", "startup"]
+      "tags": [
+        "ghana",
+        "business registration",
+        "entrepreneur",
+        "startup"
+      ],
+      "image_query": "african entrepreneur shop owner"
     },
     {
       "slug": "jumia-jiji-sellers-playbook",
@@ -141,9 +255,19 @@
       "price": 6,
       "format": "guide",
       "audience": "people who want to sell products online in Ghana, Nigeria and Kenya",
-      "demand": ["how to sell on jumia ghana", "how to sell on jiji ghana for free", "how to sell on jumia"],
+      "demand": [
+        "how to sell on jumia ghana",
+        "how to sell on jiji ghana for free",
+        "how to sell on jumia"
+      ],
       "must_include": "choosing what to sell, product photo setup with a phone, writing titles and descriptions (with templates), pricing for fees and delivery, handling buyer messages (scripts), avoiding scams, a listing checklist and a weekly sales tracker. Tell readers to check each marketplace's current fees and rules.",
-      "tags": ["jumia", "jiji", "ecommerce", "selling online"]
+      "tags": [
+        "jumia",
+        "jiji",
+        "ecommerce",
+        "selling online"
+      ],
+      "image_query": "online seller packing parcels"
     },
     {
       "slug": "make-money-with-your-phone-ghana-nigeria",
@@ -153,9 +277,20 @@
       "price": 5,
       "format": "guide",
       "audience": "students and young people with a smartphone and little or no capital",
-      "demand": ["how to make money with your phone in ghana", "how to make money with your phone as a student", "how to make money with my phone without investment"],
+      "demand": [
+        "how to make money with your phone in ghana",
+        "how to make money with your phone as a student",
+        "how to make money with my phone without investment"
+      ],
       "must_include": "25 methods each with skills needed, realistic earning expectations described qualitatively, first steps and risks; a scam red-flags chapter (investment doubling, task scams, fake jobs); a weekly action plan and earnings tracker",
-      "tags": ["make money online", "phone", "ghana", "nigeria", "side hustle"]
+      "tags": [
+        "make money online",
+        "phone",
+        "ghana",
+        "nigeria",
+        "side hustle"
+      ],
+      "image_query": "african student smartphone"
     },
     {
       "slug": "business-plan-and-proposal-template-pack",
@@ -165,9 +300,19 @@
       "price": 8,
       "format": "templates",
       "audience": "small business owners applying for loans, grants or investment",
-      "demand": ["business plan template for small business", "business plan template free download pdf", "small business proposal sample pdf"],
+      "demand": [
+        "business plan template for small business",
+        "business plan template free download pdf",
+        "small business proposal sample pdf"
+      ],
       "must_include": "full business plan template with guidance under every heading, a completed sample plan for a fictional bakery, one-page lean plan, funding proposal template, simple 12-month cash flow projection layout, pitch checklist",
-      "tags": ["business plan", "proposal", "template", "small business"]
+      "tags": [
+        "business plan",
+        "proposal",
+        "template",
+        "small business"
+      ],
+      "image_query": "business plan meeting documents"
     },
     {
       "slug": "invoice-receipt-quotation-templates",
@@ -177,9 +322,19 @@
       "price": 4,
       "format": "templates",
       "audience": "small businesses and freelancers who need to send professional documents",
-      "demand": ["invoice template ghana", "invoice template word", "invoice template pdf"],
+      "demand": [
+        "invoice template ghana",
+        "invoice template word",
+        "invoice template pdf"
+      ],
       "must_include": "6 invoice layouts, 3 receipt layouts, 3 quotation layouts, a delivery note, a payment reminder letter sequence, numbering system, what every invoice must show, how to recreate each in Word/Google Docs",
-      "tags": ["invoice", "receipt", "quotation", "template"]
+      "tags": [
+        "invoice",
+        "receipt",
+        "quotation",
+        "template"
+      ],
+      "image_query": "invoice paperwork desk"
     },
     {
       "slug": "product-pricing-workbook",
@@ -189,9 +344,19 @@
       "price": 6,
       "format": "workbook",
       "audience": "makers, food vendors, crafters and small retailers",
-      "demand": ["how to price a product", "how to price your product small business", "how to price your product"],
+      "demand": [
+        "how to price a product",
+        "how to price your product small business",
+        "how to price your product"
+      ],
       "must_include": "cost-plus, value-based and competitor pricing with worked examples, cost of goods worksheet, overhead allocation, profit margin vs markup table, break-even calculator, discount impact table, price increase communication scripts",
-      "tags": ["pricing", "small business", "profit", "workbook"]
+      "tags": [
+        "pricing",
+        "small business",
+        "profit",
+        "workbook"
+      ],
+      "image_query": "handmade products price tags"
     },
     {
       "slug": "fashion-designer-pricing-order-book",
@@ -201,9 +366,18 @@
       "price": 5,
       "format": "templates",
       "audience": "tailors, seamstresses and fashion designers",
-      "demand": ["how to price as a fashion designer", "how to price your product small business"],
+      "demand": [
+        "how to price as a fashion designer",
+        "how to price your product small business"
+      ],
       "must_include": "garment costing sheet (fabric, accessories, labour hours, overhead), pricing formula with worked examples for 3 garment types, client measurement sheets, order tracking sheet, deposit and balance policy template, fitting appointment log",
-      "tags": ["fashion", "tailoring", "pricing", "order book"]
+      "tags": [
+        "fashion",
+        "tailoring",
+        "pricing",
+        "order book"
+      ],
+      "image_query": "african tailor sewing fabric"
     },
     {
       "slug": "resume-templates-for-freshers",
@@ -213,9 +387,20 @@
       "price": 5,
       "format": "templates",
       "audience": "fresh graduates, national service personnel, students and school leavers",
-      "demand": ["resume template for freshers with no experience", "resume template for college student", "resume template for high school students", "resume template for internship"],
+      "demand": [
+        "resume template for freshers with no experience",
+        "resume template for college student",
+        "resume template for high school students",
+        "resume template for internship"
+      ],
       "must_include": "8 complete resume layouts with filled example content for different fields, how to turn school projects, volunteering and national service into experience bullets, 150 action verbs, a skills section guide, cover letter templates, ATS checklist",
-      "tags": ["resume", "cv", "freshers", "job search"]
+      "tags": [
+        "resume",
+        "cv",
+        "freshers",
+        "job search"
+      ],
+      "image_query": "young graduate job interview"
     },
     {
       "slug": "nursing-midwifery-interview-questions",
@@ -225,9 +410,20 @@
       "price": 6,
       "format": "guide",
       "audience": "nurses, midwives and nursing or midwifery students preparing for interviews",
-      "demand": ["interview questions for nurses", "interview questions for midwifery students", "interview questions for midwives", "interview questions for nursing"],
+      "demand": [
+        "interview questions for nurses",
+        "interview questions for midwifery students",
+        "interview questions for midwives",
+        "interview questions for nursing"
+      ],
       "must_include": "100+ questions across motivation, clinical scenarios, ethics, teamwork and patient communication, each with a model answer structure (STAR), what interviewers listen for, a preparation checklist, questions to ask the panel",
-      "tags": ["nursing", "midwifery", "interview", "career"]
+      "tags": [
+        "nursing",
+        "midwifery",
+        "interview",
+        "career"
+      ],
+      "image_query": "african nurse hospital"
     },
     {
       "slug": "teacher-interview-questions-and-demo-lesson",
@@ -237,9 +433,18 @@
       "price": 6,
       "format": "guide",
       "audience": "trainee and experienced teachers applying for posts",
-      "demand": ["interview questions for teachers", "interview questions for teachers and answers"],
+      "demand": [
+        "interview questions for teachers",
+        "interview questions for teachers and answers"
+      ],
       "must_include": "80+ questions with model answers (classroom management, lesson planning, assessment, inclusion, parents), demo lesson plan template plus 2 filled examples, teaching philosophy statement guide, portfolio checklist",
-      "tags": ["teacher", "interview", "lesson plan", "career"]
+      "tags": [
+        "teacher",
+        "interview",
+        "lesson plan",
+        "career"
+      ],
+      "image_query": "african teacher classroom"
     },
     {
       "slug": "accountant-interview-prep",
@@ -249,9 +454,18 @@
       "price": 6,
       "format": "guide",
       "audience": "accounting graduates and accounts officers",
-      "demand": ["interview questions for an accountant", "interview questions for accounts officer"],
+      "demand": [
+        "interview questions for an accountant",
+        "interview questions for accounts officer"
+      ],
       "must_include": "technical questions (double entry, reconciliations, accruals, depreciation, VAT basics, payroll), Excel skills test practice tasks with answers, behavioural questions with STAR answers, a practice case study",
-      "tags": ["accounting", "interview", "career", "finance jobs"]
+      "tags": [
+        "accounting",
+        "interview",
+        "career",
+        "finance jobs"
+      ],
+      "image_query": "accountant office finance"
     },
     {
       "slug": "admin-assistant-receptionist-interview-kit",
@@ -261,9 +475,18 @@
       "price": 5,
       "format": "guide",
       "audience": "applicants for admin, front desk and office assistant jobs",
-      "demand": ["interview questions for administrative assistant", "interview questions for a receptionist"],
+      "demand": [
+        "interview questions for administrative assistant",
+        "interview questions for a receptionist"
+      ],
       "must_include": "70+ questions with model answers, phone etiquette scripts, email writing tests with examples, scheduling and filing scenarios, dress and body language checklist, thank-you email templates",
-      "tags": ["admin", "receptionist", "interview", "career"]
+      "tags": [
+        "admin",
+        "receptionist",
+        "interview",
+        "career"
+      ],
+      "image_query": "office receptionist desk"
     },
     {
       "slug": "job-application-tracker-and-strategy",
@@ -273,9 +496,19 @@
       "price": 5,
       "format": "workbook",
       "audience": "job seekers and graduates",
-      "demand": ["spreadsheet to track job applications", "excel template for job application tracking", "job search strategies and techniques"],
+      "demand": [
+        "spreadsheet to track job applications",
+        "excel template for job application tracking",
+        "job search strategies and techniques"
+      ],
       "must_include": "job application tracker layout with formulas and statuses, weekly job search routine, networking outreach scripts (LinkedIn, email, referrals), tailoring CV checklist, follow-up email templates, interview debrief sheet",
-      "tags": ["job search", "tracker", "career", "linkedin"]
+      "tags": [
+        "job search",
+        "tracker",
+        "career",
+        "linkedin"
+      ],
+      "image_query": "job search laptop"
     },
     {
       "slug": "virtual-assistant-starter-kit",
@@ -285,9 +518,19 @@
       "price": 9,
       "format": "templates",
       "audience": "beginners starting a virtual assistant business",
-      "demand": ["how to get clients as a virtual assistant", "resume template for va", "becoming a virtual assistant"],
+      "demand": [
+        "how to get clients as a virtual assistant",
+        "resume template for va",
+        "becoming a virtual assistant"
+      ],
       "must_include": "VA services list, pricing models with examples, VA resume template, portfolio ideas without clients, 20 outreach message scripts, discovery call script, client onboarding questionnaire, simple service agreement outline, weekly client report template",
-      "tags": ["virtual assistant", "freelancing", "clients", "templates"]
+      "tags": [
+        "virtual assistant",
+        "freelancing",
+        "clients",
+        "templates"
+      ],
+      "image_query": "remote work laptop woman"
     },
     {
       "slug": "freelancing-for-beginners-first-client",
@@ -297,9 +540,21 @@
       "price": 8,
       "format": "guide",
       "audience": "students and beginners starting freelancing, especially in Africa and South Asia",
-      "demand": ["freelancing for beginners", "freelancing for beginners 2026", "freelancing for beginners students", "how to get clients as a freelancer"],
+      "demand": [
+        "freelancing for beginners",
+        "freelancing for beginners 2026",
+        "freelancing for beginners students",
+        "how to get clients as a freelancer"
+      ],
       "must_include": "choosing a skill, building a portfolio without clients, profiles on freelance platforms, writing proposals (templates), pricing, getting paid internationally in general terms, avoiding scams, a 30-day action plan with tracker",
-      "tags": ["freelancing", "beginners", "clients", "upwork", "fiverr"]
+      "tags": [
+        "freelancing",
+        "beginners",
+        "clients",
+        "upwork",
+        "fiverr"
+      ],
+      "image_query": "freelancer working laptop"
     },
     {
       "slug": "get-clients-as-a-graphic-designer",
@@ -309,9 +564,18 @@
       "price": 7,
       "format": "guide",
       "audience": "beginner and intermediate graphic designers",
-      "demand": ["how to get clients as a graphic designer", "canva templates for sale"],
+      "demand": [
+        "how to get clients as a graphic designer",
+        "canva templates for sale"
+      ],
       "must_include": "niche selection, portfolio projects to create, social media content plan for designers, 25 outreach scripts, pricing packages, design brief questionnaire, revision policy template, client pipeline tracker",
-      "tags": ["graphic design", "clients", "freelancing", "portfolio"]
+      "tags": [
+        "graphic design",
+        "clients",
+        "freelancing",
+        "portfolio"
+      ],
+      "image_query": "graphic designer workspace"
     },
     {
       "slug": "get-clients-as-a-video-editor",
@@ -321,9 +585,18 @@
       "price": 7,
       "format": "guide",
       "audience": "video editors and short-form content editors",
-      "demand": ["how to get clients as a video editor", "how to start a youtube channel"],
+      "demand": [
+        "how to get clients as a video editor",
+        "how to start a youtube channel"
+      ],
       "must_include": "choosing a niche (YouTube, short-form, events), building a showreel, cold outreach with free sample edit strategy, 20 message scripts, pricing per video and retainers, editing brief template, delivery and revision workflow, client tracker",
-      "tags": ["video editing", "clients", "freelancing", "youtube"]
+      "tags": [
+        "video editing",
+        "clients",
+        "freelancing",
+        "youtube"
+      ],
+      "image_query": "video editing studio"
     },
     {
       "slug": "social-media-manager-client-kit",
@@ -333,9 +606,19 @@
       "price": 8,
       "format": "templates",
       "audience": "new and aspiring social media managers",
-      "demand": ["how to get clients as a social media manager", "notion template for social media manager", "social media content calendar template"],
+      "demand": [
+        "how to get clients as a social media manager",
+        "notion template for social media manager",
+        "social media content calendar template"
+      ],
       "must_include": "service packages and pricing, audit template for prospects, pitch scripts, onboarding questionnaire, content approval workflow, monthly report template with metrics explained, client agreement outline",
-      "tags": ["social media manager", "clients", "templates", "marketing"]
+      "tags": [
+        "social media manager",
+        "clients",
+        "templates",
+        "marketing"
+      ],
+      "image_query": "social media manager smartphone"
     },
     {
       "slug": "web-developer-client-playbook",
@@ -345,9 +628,18 @@
       "price": 8,
       "format": "guide",
       "audience": "junior and freelance web developers",
-      "demand": ["how to get clients as a web developer", "how to get clients as a developer"],
+      "demand": [
+        "how to get clients as a web developer",
+        "how to get clients as a developer"
+      ],
       "must_include": "positioning, finding local businesses without websites, website audit outreach method, 20 scripts, proposal template, project scoping questionnaire, pricing models, maintenance retainer offer, handover checklist",
-      "tags": ["web development", "clients", "freelancing", "proposals"]
+      "tags": [
+        "web development",
+        "clients",
+        "freelancing",
+        "proposals"
+      ],
+      "image_query": "web developer coding laptop"
     },
     {
       "slug": "freelance-contract-and-proposal-templates",
@@ -357,9 +649,18 @@
       "price": 7,
       "format": "templates",
       "audience": "freelancers and small agencies",
-      "demand": ["how to get clients as a freelancer", "freelancing for beginners"],
+      "demand": [
+        "how to get clients as a freelancer",
+        "freelancing for beginners"
+      ],
       "must_include": "project proposal template, statement of work, simple service agreement with clause-by-clause explanations, deposit and late payment clauses, revision and scope change form, NDA outline, invoice terms. Note that templates are not legal advice and readers should have important contracts reviewed locally.",
-      "tags": ["contract", "proposal", "freelancing", "templates"]
+      "tags": [
+        "contract",
+        "proposal",
+        "freelancing",
+        "templates"
+      ],
+      "image_query": "contract signing business"
     },
     {
       "slug": "chatgpt-prompts-for-teachers",
@@ -369,9 +670,18 @@
       "price": 5,
       "format": "prompts",
       "audience": "primary, secondary and tertiary teachers",
-      "demand": ["chatgpt prompts for teachers pdf", "ai prompts for teachers pdf"],
+      "demand": [
+        "chatgpt prompts for teachers pdf",
+        "ai prompts for teachers pdf"
+      ],
       "must_include": "300 ready-to-copy prompts grouped by task (lesson planning, differentiation, quizzes, rubrics, feedback, parent communication, admin, professional development), each with placeholders in [brackets]; a prompt-writing formula; examples of good outputs; responsible AI use and checking accuracy",
-      "tags": ["chatgpt", "teachers", "ai prompts", "education"]
+      "tags": [
+        "chatgpt",
+        "teachers",
+        "ai prompts",
+        "education"
+      ],
+      "image_query": "teacher laptop classroom technology"
     },
     {
       "slug": "ai-photo-prompts-headshots-birthday",
@@ -381,9 +691,20 @@
       "price": 4,
       "format": "prompts",
       "audience": "people who want professional or aesthetic photos of themselves using AI tools",
-      "demand": ["chatgpt prompts for pictures of yourself", "chatgpt prompts for birthday photoshoot", "ai prompts for professional photos", "ai prompts for photo editing"],
+      "demand": [
+        "chatgpt prompts for pictures of yourself",
+        "chatgpt prompts for birthday photoshoot",
+        "ai prompts for professional photos",
+        "ai prompts for photo editing"
+      ],
       "must_include": "200 prompts grouped by style (corporate headshot, LinkedIn photo, birthday, traditional wear, studio, outdoor, couple), a prompt anatomy section (lighting, lens, background, pose, wardrobe), editing prompts, privacy and consent tips",
-      "tags": ["ai prompts", "photos", "headshots", "chatgpt"]
+      "tags": [
+        "ai prompts",
+        "photos",
+        "headshots",
+        "chatgpt"
+      ],
+      "image_query": "professional portrait studio"
     },
     {
       "slug": "chatgpt-prompts-for-students",
@@ -393,9 +714,19 @@
       "price": 4,
       "format": "prompts",
       "audience": "secondary school and university students",
-      "demand": ["chatgpt prompts for students", "chatgpt prompts for studying", "ai prompts for studying"],
+      "demand": [
+        "chatgpt prompts for students",
+        "chatgpt prompts for studying",
+        "ai prompts for studying"
+      ],
       "must_include": "250 prompts grouped by task (understanding topics, flashcards, practice questions, essay planning, exam revision, research, time management), academic integrity guidance, how to verify answers, a weekly AI-assisted study plan",
-      "tags": ["chatgpt", "students", "study", "ai prompts"]
+      "tags": [
+        "chatgpt",
+        "students",
+        "study",
+        "ai prompts"
+      ],
+      "image_query": "student studying laptop"
     },
     {
       "slug": "ai-prompts-for-flyer-graphic-design",
@@ -405,9 +736,19 @@
       "price": 5,
       "format": "prompts",
       "audience": "small businesses, church media teams, event organisers and designers",
-      "demand": ["chatgpt prompts for flyer design", "chatgpt prompts for graphic design", "ai prompts for image generation"],
+      "demand": [
+        "chatgpt prompts for flyer design",
+        "chatgpt prompts for graphic design",
+        "ai prompts for image generation"
+      ],
       "must_include": "180 prompts grouped by use (events, church programmes, sales promos, food business, real estate, birthdays, logos), copywriting prompts for flyer text, layout and colour guidance, how to finish designs in Canva",
-      "tags": ["ai prompts", "flyer design", "graphic design", "canva"]
+      "tags": [
+        "ai prompts",
+        "flyer design",
+        "graphic design",
+        "canva"
+      ],
+      "image_query": "graphic design poster creative"
     },
     {
       "slug": "chatgpt-prompts-for-business-and-sales",
@@ -417,9 +758,18 @@
       "price": 6,
       "format": "prompts",
       "audience": "small business owners, salespeople and freelancers",
-      "demand": ["chatgpt prompts for business development", "chatgpt prompts for better answers"],
+      "demand": [
+        "chatgpt prompts for business development",
+        "chatgpt prompts for better answers"
+      ],
       "must_include": "220 prompts grouped by stage (market research, ideal customer, offers, cold outreach, follow-up, objection handling, proposals, customer service, social content), prompt chains for multi-step tasks, examples",
-      "tags": ["chatgpt", "sales", "business", "ai prompts"]
+      "tags": [
+        "chatgpt",
+        "sales",
+        "business",
+        "ai prompts"
+      ],
+      "image_query": "business team laptop meeting"
     },
     {
       "slug": "make-money-with-ai-no-experience",
@@ -429,9 +779,19 @@
       "price": 7,
       "format": "guide",
       "audience": "beginners who want to earn using AI tools",
-      "demand": ["how to make money with ai", "how to make money with ai with no experience", "ai prompts for beginners"],
+      "demand": [
+        "how to make money with ai",
+        "how to make money with ai with no experience",
+        "ai prompts for beginners"
+      ],
       "must_include": "12 service ideas each with tools, what to sell, how to find first clients, pricing, quality-control steps; honest limits of AI; avoiding AI-related scams; a 30-day plan; example offers and outreach messages",
-      "tags": ["ai", "make money online", "side hustle", "chatgpt"]
+      "tags": [
+        "ai",
+        "make money online",
+        "side hustle",
+        "chatgpt"
+      ],
+      "image_query": "artificial intelligence laptop work"
     },
     {
       "slug": "chatgpt-prompts-for-research-papers",
@@ -441,9 +801,18 @@
       "price": 5,
       "format": "prompts",
       "audience": "university students writing projects, theses and research papers",
-      "demand": ["chatgpt prompts for research paper", "chatgpt prompts for students"],
+      "demand": [
+        "chatgpt prompts for research paper",
+        "chatgpt prompts for students"
+      ],
       "must_include": "200 prompts across topic selection, research questions, literature review structuring, methodology, data analysis explanation, editing and referencing checks; strong guidance on academic integrity, never fabricating citations, and verifying sources",
-      "tags": ["research", "thesis", "chatgpt", "students"]
+      "tags": [
+        "research",
+        "thesis",
+        "chatgpt",
+        "students"
+      ],
+      "image_query": "university library research"
     },
     {
       "slug": "social-media-content-calendar-365-ideas",
@@ -453,9 +822,20 @@
       "price": 6,
       "format": "templates",
       "audience": "small businesses, creators and social media managers",
-      "demand": ["social media content calendar template", "social media content calendar ideas", "social media content calendar 2026", "social media content calendar google sheets"],
+      "demand": [
+        "social media content calendar template",
+        "social media content calendar ideas",
+        "social media content calendar 2026",
+        "social media content calendar google sheets"
+      ],
       "must_include": "content pillars method, 365 dated post ideas (one per day, grouped by month, including holidays relevant to Ghana and Nigeria such as Independence Days and festive seasons), caption templates, a content calendar layout for Google Sheets or Notion, batching workflow",
-      "tags": ["content calendar", "social media", "marketing", "post ideas"]
+      "tags": [
+        "content calendar",
+        "social media",
+        "marketing",
+        "post ideas"
+      ],
+      "image_query": "content creator planning calendar"
     },
     {
       "slug": "instagram-growth-strategy-workbook",
@@ -465,9 +845,19 @@
       "price": 6,
       "format": "workbook",
       "audience": "small businesses and creators on Instagram",
-      "demand": ["instagram growth strategy 2026", "instagram growth tips", "instagram growth keywords"],
+      "demand": [
+        "instagram growth strategy 2026",
+        "instagram growth tips",
+        "instagram growth keywords"
+      ],
       "must_include": "profile optimisation checklist, keyword and SEO for Instagram, Reels hooks library (50 hooks), content formats, engagement routine, comment-to-DM lead magnets, analytics review sheet, a 90-day plan with weekly tasks",
-      "tags": ["instagram", "growth", "social media", "reels"]
+      "tags": [
+        "instagram",
+        "growth",
+        "social media",
+        "reels"
+      ],
+      "image_query": "content creator phone instagram"
     },
     {
       "slug": "tiktok-for-business-first-sales",
@@ -477,9 +867,20 @@
       "price": 7,
       "format": "guide",
       "audience": "small business owners new to TikTok",
-      "demand": ["tiktok for business", "tiktok for business account", "tiktok for business marketing", "tiktok for business tutorial"],
+      "demand": [
+        "tiktok for business",
+        "tiktok for business account",
+        "tiktok for business marketing",
+        "tiktok for business tutorial"
+      ],
       "must_include": "business account setup steps in general terms, content strategy for products and services, 60 video ideas, hook and script templates, filming with a phone, posting routine, converting viewers to buyers via DMs and WhatsApp, analytics review sheet",
-      "tags": ["tiktok", "business", "marketing", "video"]
+      "tags": [
+        "tiktok",
+        "business",
+        "marketing",
+        "video"
+      ],
+      "image_query": "small business filming video phone"
     },
     {
       "slug": "email-marketing-for-small-business",
@@ -489,9 +890,19 @@
       "price": 7,
       "format": "templates",
       "audience": "small businesses and online sellers",
-      "demand": ["email marketing for beginners", "email marketing for small business", "email marketing for ecommerce"],
+      "demand": [
+        "email marketing for beginners",
+        "email marketing for small business",
+        "email marketing for ecommerce"
+      ],
       "must_include": "list building methods, lead magnet ideas, welcome sequence (5 emails written in full), promotional emails, abandoned cart emails, re-engagement emails, subject line library (100), metrics explained, sending calendar",
-      "tags": ["email marketing", "templates", "small business", "sales"]
+      "tags": [
+        "email marketing",
+        "templates",
+        "small business",
+        "sales"
+      ],
+      "image_query": "email marketing laptop"
     },
     {
       "slug": "digital-marketing-for-beginners-workbook",
@@ -501,9 +912,20 @@
       "price": 9,
       "format": "workbook",
       "audience": "beginners and small business owners learning digital marketing",
-      "demand": ["digital marketing for beginners", "digital marketing for beginners 2026", "digital marketing for small businesses", "digital marketing for beginners step by step"],
+      "demand": [
+        "digital marketing for beginners",
+        "digital marketing for beginners 2026",
+        "digital marketing for small businesses",
+        "digital marketing for beginners step by step"
+      ],
       "must_include": "8 modules (customer research, branding, website and Google Business Profile, SEO basics, social media, content, email, paid ads basics) each with lesson, exercises and a worksheet; a marketing plan template; glossary",
-      "tags": ["digital marketing", "beginners", "course", "workbook"]
+      "tags": [
+        "digital marketing",
+        "beginners",
+        "course",
+        "workbook"
+      ],
+      "image_query": "digital marketing analytics laptop"
     },
     {
       "slug": "start-a-youtube-channel-90-day-plan",
@@ -513,9 +935,19 @@
       "price": 6,
       "format": "workbook",
       "audience": "beginners starting a YouTube channel with a phone",
-      "demand": ["how to start a youtube channel", "youtube channel ideas", "youtube channel create"],
+      "demand": [
+        "how to start a youtube channel",
+        "youtube channel ideas",
+        "youtube channel create"
+      ],
       "must_include": "niche selection worksheet, channel setup checklist, 30 video ideas framework, title and thumbnail formulas, script template, filming and editing with a phone, upload checklist, analytics basics, 90-day calendar",
-      "tags": ["youtube", "content creator", "video", "plan"]
+      "tags": [
+        "youtube",
+        "content creator",
+        "video",
+        "plan"
+      ],
+      "image_query": "youtuber camera filming"
     },
     {
       "slug": "adhd-adult-planner",
@@ -525,9 +957,18 @@
       "price": 5,
       "format": "workbook",
       "audience": "adults with ADHD or anyone who struggles with traditional planners",
-      "demand": ["planner for adhd adults", "planner for adhd"],
+      "demand": [
+        "planner for adhd adults",
+        "planner for adhd"
+      ],
       "must_include": "why typical planners fail, brain dump pages, one-thing-today page, time-blocking with buffers, routine builders, body-doubling and dopamine menu ideas, weekly reset, habit tracker. Not medical advice.",
-      "tags": ["adhd", "planner", "productivity", "printable"]
+      "tags": [
+        "adhd",
+        "planner",
+        "productivity",
+        "printable"
+      ],
+      "image_query": "planner desk organized"
     },
     {
       "slug": "student-study-planner-revision-system",
@@ -537,9 +978,20 @@
       "price": 4,
       "format": "workbook",
       "audience": "secondary school (including WASSCE candidates) and university students",
-      "demand": ["study planner for students", "study planner template", "study planner pdf", "planner for students"],
+      "demand": [
+        "study planner for students",
+        "study planner template",
+        "study planner pdf",
+        "planner for students"
+      ],
       "must_include": "term planner, weekly timetable, spaced repetition and active recall explained, revision timetable builder working back from exam dates, past-question practice log, subject trackers, exam-day checklist",
-      "tags": ["study planner", "students", "revision", "exams"]
+      "tags": [
+        "study planner",
+        "students",
+        "revision",
+        "exams"
+      ],
+      "image_query": "student studying notes"
     },
     {
       "slug": "2027-yearly-planner-work-life",
@@ -549,9 +1001,19 @@
       "price": 5,
       "format": "workbook",
       "audience": "professionals and entrepreneurs planning the year ahead",
-      "demand": ["planner for 2027", "planner for work", "planner for men"],
+      "demand": [
+        "planner for 2027",
+        "planner for work",
+        "planner for men"
+      ],
       "must_include": "2027 year-at-a-glance, life wheel review, goal setting with quarterly milestones, monthly planning and review pages for all 12 months, weekly page template, habit tracker, finance and health snapshots",
-      "tags": ["2027 planner", "goals", "productivity", "printable"]
+      "tags": [
+        "2027 planner",
+        "goals",
+        "productivity",
+        "printable"
+      ],
+      "image_query": "yearly planner desk coffee"
     },
     {
       "slug": "wedding-planning-checklist-budget",
@@ -561,9 +1023,20 @@
       "price": 6,
       "format": "workbook",
       "audience": "engaged couples and families planning a wedding",
-      "demand": ["checklist for wedding planning", "wedding planners in ghana", "wedding planner cost"],
+      "demand": [
+        "checklist for wedding planning",
+        "wedding planners in ghana",
+        "wedding planner cost"
+      ],
       "must_include": "12-month timeline checklist, budget planner with categories, guest list manager, vendor comparison sheets, traditional engagement (knocking, list items) planning section described respectfully and generally, day-of schedule, contacts sheet",
-      "tags": ["wedding", "checklist", "budget", "ghana", "nigeria"]
+      "tags": [
+        "wedding",
+        "checklist",
+        "budget",
+        "ghana",
+        "nigeria"
+      ],
+      "image_query": "african wedding celebration"
     },
     {
       "slug": "visa-application-document-checklists",
@@ -573,9 +1046,20 @@
       "price": 5,
       "format": "guide",
       "audience": "first-time travellers applying for Schengen or UK visitor visas",
-      "demand": ["checklist for schengen visa", "checklist for uk visitor visa", "checklist for netherlands schengen visa", "checklist for international travel"],
+      "demand": [
+        "checklist for schengen visa",
+        "checklist for uk visitor visa",
+        "checklist for netherlands schengen visa",
+        "checklist for international travel"
+      ],
       "must_include": "general document categories and how to prepare each (financial evidence, employment letters, itineraries, cover letter templates), common refusal reasons in general terms, a timeline planner and a document tracker. State clearly that requirements change and readers must confirm on the official embassy or government website; do not state fees or processing times.",
-      "tags": ["visa", "schengen", "uk visa", "travel checklist"]
+      "tags": [
+        "visa",
+        "schengen",
+        "uk visa",
+        "travel checklist"
+      ],
+      "image_query": "passport travel documents"
     },
     {
       "slug": "ghanaian-weight-loss-meal-plan",
@@ -585,9 +1069,19 @@
       "price": 5,
       "format": "workbook",
       "audience": "adults in Ghana and West Africa who want to eat healthier and lose weight",
-      "demand": ["meal plan for weight loss in ghana", "meal plan for weight loss", "meal planning"],
+      "demand": [
+        "meal plan for weight loss in ghana",
+        "meal plan for weight loss",
+        "meal planning"
+      ],
       "must_include": "portion guidance using hand measures, healthier versions of common dishes (kenkey, banku, jollof, waakye, kontomire, fufu), a 28-day meal plan, weekly shopping lists, meal prep tips, progress tracker. Not medical advice; consult a health professional, especially with medical conditions.",
-      "tags": ["meal plan", "weight loss", "ghanaian food", "health"]
+      "tags": [
+        "meal plan",
+        "weight loss",
+        "ghanaian food",
+        "health"
+      ],
+      "image_query": "healthy african food plate"
     },
     {
       "slug": "moving-and-travel-checklists-bundle",
@@ -597,9 +1091,19 @@
       "price": 3,
       "format": "templates",
       "audience": "people relocating home or travelling abroad",
-      "demand": ["checklist for moving house", "checklist for traveling", "checklist for international travel"],
+      "demand": [
+        "checklist for moving house",
+        "checklist for traveling",
+        "checklist for international travel"
+      ],
       "must_include": "8-week moving timeline, room-by-room packing lists, utilities and address change list, inventory sheet, international travel pre-departure checklist, packing lists by trip type, travel documents tracker, budget sheet",
-      "tags": ["checklist", "moving", "travel", "printable"]
+      "tags": [
+        "checklist",
+        "moving",
+        "travel",
+        "printable"
+      ],
+      "image_query": "travel suitcase packing"
     },
     {
       "slug": "trading-journal-pre-trade-checklist",
@@ -609,9 +1113,19 @@
       "price": 5,
       "format": "templates",
       "audience": "beginner forex and stock traders",
-      "demand": ["checklist for forex trading", "notion template for trading journal", "how to learn forex trading"],
+      "demand": [
+        "checklist for forex trading",
+        "notion template for trading journal",
+        "how to learn forex trading"
+      ],
       "must_include": "why most beginners lose money (honest risk section), position sizing and risk-per-trade worked examples, pre-trade checklist, trading journal layout with formulas, weekly review template, emotional discipline worksheet. Educational only, not financial advice; trading involves substantial risk.",
-      "tags": ["trading journal", "forex", "checklist", "risk management"]
+      "tags": [
+        "trading journal",
+        "forex",
+        "checklist",
+        "risk management"
+      ],
+      "image_query": "trading charts screen"
     },
     {
       "slug": "learn-coding-12-week-roadmap",
@@ -621,9 +1135,19 @@
       "price": 6,
       "format": "workbook",
       "audience": "complete beginners learning to code",
-      "demand": ["how to learn coding as a beginner", "how to learn coding for beginners", "how to learn coding"],
+      "demand": [
+        "how to learn coding as a beginner",
+        "how to learn coding for beginners",
+        "how to learn coding"
+      ],
       "must_include": "choosing a first path (web, data, mobile), a week-by-week 12-week plan with daily tasks, HTML/CSS/JavaScript fundamentals explained with small code examples, 5 portfolio project briefs, debugging habits, learning log, job and freelance next steps",
-      "tags": ["coding", "programming", "beginners", "roadmap"]
+      "tags": [
+        "coding",
+        "programming",
+        "beginners",
+        "roadmap"
+      ],
+      "image_query": "learning to code laptop"
     },
     {
       "slug": "car-maintenance-checklist-service-log",
@@ -633,9 +1157,19 @@
       "price": 3,
       "format": "templates",
       "audience": "car owners and drivers, including commercial drivers",
-      "demand": ["checklist for car service", "how to start a manual car", "how to start an automatic car"],
+      "demand": [
+        "checklist for car service",
+        "how to start a manual car",
+        "how to start an automatic car"
+      ],
       "must_include": "daily, weekly and monthly checks, service intervals explained generally (refer to the owner's manual), dashboard warning lights guide, service log sheets, fuel log, expense tracker, choosing and talking to a mechanic, roadside emergency checklist",
-      "tags": ["car maintenance", "checklist", "service log", "drivers"]
+      "tags": [
+        "car maintenance",
+        "checklist",
+        "service log",
+        "drivers"
+      ],
+      "image_query": "car mechanic maintenance"
     }
   ]
 }
