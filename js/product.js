@@ -1,5 +1,5 @@
 import { supabase } from './client.js';
-import { escapeHtml, finishPageLoader, getAccount, icon, mountFooter, mountHeader, renderIcons, renderMarkdown, setCanonical, setJsonLd, SITE_ORIGIN, toast } from './ui.js';
+import { escapeHtml, finishPageLoader, getAccount, icon, mountFooter, mountHeader, renderIcons, renderMarkdown, setCanonical, setJsonLd, SITE_ORIGIN, toast, redirectToAuth } from './ui.js';
 import { initTabs, openModal } from './uikit.js';
 import { wishlistButton, loadWishlist, paintWishlist, wireWishlist } from './wishlist.js';
 import { openFileViewer } from './preview.js';
@@ -300,8 +300,7 @@ function renderRelated() {
 async function openReviewModal() {
   const { user } = await getAccount();
   if (!user) {
-    const next = window.location.pathname.replace(/^\/+/, '') + window.location.search;
-    window.location.href = `./auth?mode=signin&next=${encodeURIComponent(next)}`;
+    redirectToAuth('signin');
     return;
   }
 

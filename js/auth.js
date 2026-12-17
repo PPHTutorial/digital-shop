@@ -1,7 +1,33 @@
 import { supabase } from './client.js';
 import { CONFIG } from './config.js';
-import { mountFooter, mountHeader, renderIcons, setButtonLoading, toast } from './ui.js';
+import { mountFooter, mountHeader, renderIcons, safeNext, setButtonLoading, toast } from './ui.js';
 import { getStoredReferral } from './affiliate-track.js';
+
+/*
+ * Where to go after signing in: the page that sent the visitor here (?next=),
+ * validated by safeNext() so only same-site paths are honoured. Email
+ * confirmation links can lose the query string (the confirmation URL must be
+ * on Supabase's allow-list), so the destination is also remembered locally for
+ * an hour and used when the visitor comes back from their inbox.
+ */
+const NEXT_KEY = 'digistorify-auth-next';
+const nextParam = new URLSearchParams(location.search).get('next');
+if (nextParam) {
+  try { localStorage.setItem(NEXT_KEY, JSON.stringify({ path: safeNext(nextParam), at: Date.now() })); } catch { /* storage off */ }
+}
+function destination() {
+  if (nextParam) return safeNext(nextParam);
+  try {
+    const saved = JSON.parse(localStorage.getItem(NEXT_KEY) || 'null');
+    if (saved?.path && Date.now() - saved.at < 60 * 60 * 1000) return safeNext(saved.path);
+  } catch { /* ignore */ }
+  return '/account';
+}
+function goToDestination(replace = false) {
+  const target = destination();
+  try { localStorage.removeItem(NEXT_KEY); } catch { /* ignore */ }
+  if (replace) location.replace(target); else location.assign(target);
+}
 
 mountHeader();
 mountFooter();
@@ -33,14 +59,7 @@ function setMode(nextMode) {
 
 async function redirectIfSignedIn() {
   const { data: { session } } = await supabase.auth.getSession();
-  if (session) {
-    const next = new URLSearchParams(location.search).get('next');
-    if (next) {
-      location.replace(next.startsWith('./') || next.startsWith('/') ? next : `./${next}`);
-    } else {
-      location.replace('./account');
-    }
-  }
+  if (session) goToDestination(true);
 }
 
 tabSignin.addEventListener('click', () => setMode('signin'));
@@ -82,7 +101,8 @@ form.addEventListener('submit', async (event) => {
 
   setButtonLoading(submit, true, mode === 'signup' ? 'Creating account…' : 'Signing in…');
   notice.textContent = '';
-  const redirectTo = `${CONFIG.SITE_URL}${location.pathname.replace(/[^/]+$/, 'auth')}`;
+  // Confirmation link returns to the auth page with the same destination.
+  const redirectTo = `${CONFIG.SITE_URL}/auth${nextParam ? `?next=${encodeURIComponent(safeNext(nextParam))}` : ''}`;
   // Carry any affiliate referral into signup metadata so the DB trigger
   // (handle_new_user) can set profiles.referred_by.
   const referral = getStoredReferral();
@@ -124,8 +144,7 @@ form.addEventListener('submit', async (event) => {
     notice.className = 'status-line success';
     return;
   }
-  const next = new URLSearchParams(location.search).get('next');
-  location.href = next ? `./${next}` : './account';
+  goToDestination();
 });
 
 setMode(mode);

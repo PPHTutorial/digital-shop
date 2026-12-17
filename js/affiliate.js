@@ -9,9 +9,7 @@
  */
 import { supabase } from './client.js';
 import { CONFIG } from './config.js';
-import {
-  escapeHtml, finishPageLoader, getAccount, mountFooter, mountHeader, renderIcons, setButtonLoading, toast,
-} from './ui.js';
+import { escapeHtml, finishPageLoader, getAccount, mountFooter, mountHeader, renderIcons, setButtonLoading, toast, redirectToAuth } from './ui.js';
 import { renderDataTable, statusBadge } from './uikit.js';
 import { formatCurrency } from './currency.js';
 
@@ -67,7 +65,7 @@ function wireApplyForm() {
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (!account?.user) { location.href = './auth?mode=signup&next=affiliate'; return; }
+    if (!account?.user) { redirectToAuth('signup'); return; }
     const fd = new FormData(form);
     const button = form.querySelector('button[type="submit"]');
     feedback.textContent = '';
@@ -309,10 +307,14 @@ async function init() {
   renderIcons();
   finishPageLoader();
 
-  supabase.auth.onAuthStateChange(async () => {
-    account = await getAccount();
-    await route();
-    renderIcons();
+  // Deferred: awaiting Supabase calls inside this callback deadlocks the auth
+  // lock (see js/ui.js mountHeader).
+  supabase.auth.onAuthStateChange(() => {
+    setTimeout(async () => {
+      account = await getAccount();
+      await route();
+      renderIcons();
+    }, 0);
   });
 }
 

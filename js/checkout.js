@@ -1,5 +1,5 @@
 import { supabase } from './client.js';
-import { escapeHtml, finishPageLoader, getAccount, mountFooter, mountHeader, renderIcons, setButtonLoading, toast } from './ui.js';
+import { escapeHtml, finishPageLoader, getAccount, mountFooter, mountHeader, renderIcons, setButtonLoading, toast, redirectToAuth } from './ui.js';
 import { convertAmount, formatCurrency, getExchangeRates } from './currency.js';
 import { refreshCartBadges } from './cart-actions.js';
 import { enhanceRadios } from './form-controls.js';
@@ -280,7 +280,7 @@ document.querySelector('#checkout-form').addEventListener('submit', async (event
   const { user } = await getAccount();
 
   if (!user) {
-    location.href = `./auth?mode=signin&next=${encodeURIComponent(`checkout${location.search}`)}`;
+    redirectToAuth('signin');
     return;
   }
 

@@ -1,5 +1,5 @@
 import { supabase } from './client.js';
-import { escapeHtml, finishPageLoader, getAccount, icon, mountFooter, mountHeader, renderIcons, setButtonLoading, setCanonical, setJsonLd, SITE_ORIGIN, toast } from './ui.js';
+import { escapeHtml, finishPageLoader, getAccount, icon, mountFooter, mountHeader, renderIcons, setButtonLoading, setCanonical, setJsonLd, SITE_ORIGIN, toast, authUrl } from './ui.js';
 import { wishlistButton, loadWishlist, paintWishlist, wireWishlist } from './wishlist.js';
 import { AD_LISTING_COLS, stripAdListings } from './ad-listing.js';
 
@@ -274,8 +274,7 @@ function paintEngagement() {
 }
 
 function signInRedirectUrl() {
-  const next = window.location.pathname.replace(/^\/+/, '') + window.location.search;
-  return `./auth?mode=signin&next=${encodeURIComponent(next)}`;
+  return authUrl('signin');
 }
 
 async function toggleLike() {

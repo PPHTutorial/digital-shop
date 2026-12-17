@@ -1,5 +1,5 @@
 import { supabase } from './client.js';
-import { escapeHtml, finishPageLoader, getAccount, icon, mountFooter, mountHeader, renderIcons, setButtonLoading, toast } from './ui.js';
+import { escapeHtml, finishPageLoader, getAccount, icon, mountFooter, mountHeader, renderIcons, setButtonLoading, toast, redirectToAuth } from './ui.js';
 import { wishlistButton, paintWishlist, wireWishlist } from './wishlist.js';
 
 let account;
@@ -150,8 +150,7 @@ async function load() {
   account = await getAccount();
 
   if (!account.user) {
-    const nextUrl = `account${location.search}${location.hash}`;
-    location.replace(`./auth?mode=signin&next=${encodeURIComponent(nextUrl)}`);
+    redirectToAuth('signin', { replace: true });
     return;
   }
 

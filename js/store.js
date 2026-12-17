@@ -1,5 +1,5 @@
 import { supabase } from './client.js';
-import { escapeHtml, finishPageLoader, icon, mountFooter, mountHeader, renderIcons, setCanonical, toast } from './ui.js';
+import { escapeHtml, finishPageLoader, icon, mountFooter, mountHeader, renderIcons, setCanonical, toast, redirectToAuth } from './ui.js';
 import { loadServableCampaigns, attachAdTracking, promoteSponsored } from './ads.js';
 import { enhanceSelect } from './select.js';
 import { enhanceCheckboxes, enhanceRadios } from './form-controls.js';
@@ -539,8 +539,7 @@ async function wireVendorFollow(vendor) {
 
   btn.addEventListener('click', async () => {
     if (!vendorFollow.userId) {
-      const next = window.location.pathname.replace(/^\/+/, '') + window.location.search;
-      window.location.href = `./auth?mode=signin&next=${encodeURIComponent(next)}`;
+      redirectToAuth('signin');
       return;
     }
     if (vendorFollow.busy) return;

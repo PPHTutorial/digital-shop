@@ -7,10 +7,7 @@
  * every query scoped to the signed-in vendor.
  */
 import { supabase } from './client.js';
-import {
-  compactMoney, compactNumber, escapeHtml, finishPageLoader, getAccount, icon, mountFooter, mountHeader,
-  renderIcons, setButtonLoading, toast,
-} from './ui.js';
+import { compactMoney, compactNumber, escapeHtml, finishPageLoader, getAccount, icon, mountFooter, mountHeader, renderIcons, setButtonLoading, toast, redirectToAuth } from './ui.js';
 import {
   confirmDialog, emptyState, openModal, renderDataTable, setButtonBusy,
   statusBadge,
@@ -2029,7 +2026,7 @@ async function boot() {
   account = await getAccount();
 
   if (!account.user) {
-    location.replace(`./auth?mode=signin&next=${encodeURIComponent('vendor')}`);
+    redirectToAuth('signin', { replace: true });
     return;
   }
 

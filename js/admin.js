@@ -10,10 +10,7 @@
  * library.
  */
 import { supabase } from './client.js';
-import {
-  compactMoney, compactNumber, escapeHtml, finishPageLoader, getAccount, icon, mountFooter, mountHeader,
-  renderIcons, SOCIAL_LINKS, toast,
-} from './ui.js';
+import { compactMoney, compactNumber, escapeHtml, finishPageLoader, getAccount, icon, mountFooter, mountHeader, renderIcons, SOCIAL_LINKS, toast, redirectToAuth } from './ui.js';
 import {
   attachPopover, confirmDialog, emptyState, initTabs, openModal, renderDataTable,
   rowMenu, setButtonBusy, statusBadge, wireRowMenus,
@@ -3353,8 +3350,7 @@ async function boot() {
   account = await getAccount();
 
   if (!account.user) {
-    const nextUrl = `admin${location.search}${location.hash}`;
-    location.replace(`./auth?mode=signin&next=${encodeURIComponent(nextUrl)}`);
+    redirectToAuth('signin', { replace: true });
     return;
   }
   if (account.profile?.role !== 'admin') {

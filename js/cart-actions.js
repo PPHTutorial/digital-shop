@@ -4,7 +4,7 @@
  * in sync, mirroring wishlist.js's pattern.
  */
 import { supabase } from './client.js';
-import { getAccount, toast } from './ui.js';
+import { getAccount, toast, redirectToAuth } from './ui.js';
 
 let cachedCount = null;
 
@@ -37,8 +37,7 @@ export async function refreshCartBadges() {
 export async function addToCart(productId, quantity = 1) {
   const { user } = await getAccount();
   if (!user) {
-    const next = `${window.location.pathname.split('/').pop() || 'index'}${window.location.search}`;
-    window.location.href = `./auth?mode=signin&next=${encodeURIComponent(next)}`;
+    redirectToAuth('signin');
     return false;
   }
 

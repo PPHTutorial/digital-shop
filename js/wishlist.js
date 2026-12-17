@@ -10,7 +10,7 @@
  * another round trip.
  */
 import { supabase } from './client.js';
-import { getAccount, toast } from './ui.js';
+import { getAccount, toast, redirectToAuth } from './ui.js';
 
 let savedIds = new Set();
 let loaded = false;
@@ -73,8 +73,7 @@ export function wireWishlist(root = document) {
 
     const { user } = await getAccount();
     if (!user) {
-      const next = `${window.location.pathname.split('/').pop() || 'index'}${window.location.search}`;
-      window.location.href = `./auth?mode=signin&next=${encodeURIComponent(next)}`;
+      redirectToAuth('signin');
       return;
     }
 

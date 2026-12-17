@@ -113,6 +113,53 @@ export const icon = (name, size = 18) => `<i data-lucide="${name}" width="${size
 
 export const SITE_ORIGIN = 'https://digistorify.com';
 
+/* --------------------------------------------------------------------------
+   Sign-in round trips. Every "you must sign in" redirect goes through
+   authUrl()/redirectToAuth(), which records the exact page the visitor was on
+   (path + query + hash), and auth.js returns there through safeNext(). Only
+   same-site paths are honoured, so a crafted ?next= can never send someone to
+   another website after they log in.
+   -------------------------------------------------------------------------- */
+
+const AUTH_PATH = /^\/auth(\.html)?\/?$/;
+
+/** Validate a post-login destination; anything off-site or malformed → fallback. */
+export function safeNext(raw, fallback = '/account') {
+  if (!raw) return fallback;
+  let value = String(raw).trim();
+  // Legacy values ("cart", "./checkout?x") are site-relative page names.
+  if (!value.startsWith('/')) value = `/${value.replace(/^\.\//, '')}`;
+  if (value.startsWith('//') || value.startsWith('/\\')) return fallback;
+  try {
+    const url = new URL(value, window.location.origin);
+    if (url.origin !== window.location.origin || AUTH_PATH.test(url.pathname)) return fallback;
+    return `${url.pathname}${url.search}${url.hash}`;
+  } catch {
+    return fallback;
+  }
+}
+
+/** Auth page URL that brings the visitor back to `next` (default: this page). */
+export function authUrl(mode = 'signin', next) {
+  let target = next;
+  if (target == null) {
+    // On the auth page itself (header links), keep the destination it already has.
+    target = AUTH_PATH.test(window.location.pathname)
+      ? new URLSearchParams(window.location.search).get('next') || ''
+      : `${window.location.pathname}${window.location.search}${window.location.hash}`;
+  }
+  const params = new URLSearchParams({ mode });
+  const safe = target ? safeNext(target, '') : '';
+  if (safe && safe !== '/' && safe !== '/index.html') params.set('next', safe);
+  return `/auth?${params}`;
+}
+
+/** Send the visitor to sign in, returning to the current page afterwards. */
+export function redirectToAuth(mode = 'signin', { replace = false } = {}) {
+  const url = authUrl(mode);
+  if (replace) window.location.replace(url); else window.location.assign(url);
+}
+
 /**
  * Point rel=canonical (and og:url) at one specific URL. Blog posts and
  * products have their own path (/blog/<slug>, /product/<slug>); the remaining
@@ -503,7 +550,7 @@ export async function mountHeader() {
                       <button id="sign-out">${icon('log-out', 16)} Log out</button>
                     </div>
                   </details>`
-                : `<a class="text-action" href="./auth">Log in</a><a class="button button-primary" href="./auth?mode=signup">Get started</a>`
+                : `<a class="text-action" href="${escapeHtml(authUrl('signin'))}">Log in</a><a class="button button-primary" href="${escapeHtml(authUrl('signup'))}">Get started</a>`
             }
             <button id="account-menu-button" class="account-menu-button" aria-label="Account menu">
               ${user ? `<span class="avatar">${escapeHtml(name[0].toUpperCase())}</span>` : icon('user-round', 20)}
@@ -583,8 +630,8 @@ export async function mountHeader() {
                <a href="./affiliate">${icon('link')}<span>Affiliate programme</span></a>
                ${profile?.role === 'admin' ? `<a href="./admin">${icon('shield-check')}<span>Admin centre</span></a>` : ''}
                <button id="account-drawer-signout">${icon('log-out')}<span>Log out</span></button>`
-            : `<a href="./auth">${icon('log-in')}<span>Log in</span></a>
-               <a href="./auth?mode=signup">${icon('user-plus')}<span>Create account</span></a>
+            : `<a href="${escapeHtml(authUrl('signin'))}">${icon('log-in')}<span>Log in</span></a>
+               <a href="${escapeHtml(authUrl('signup'))}">${icon('user-plus')}<span>Create account</span></a>
                <a href="./affiliate">${icon('link')}<span>Affiliate programme</span></a>`
         }
         <div class="drawer-theme"><span>Theme</span>${renderThemeToggle()}</div>
@@ -746,7 +793,10 @@ export async function mountHeader() {
     }
   };
   await render();
-  supabase.auth.onAuthStateChange(() => render());
+  // supabase-js runs this callback while holding its auth lock; render() calls
+  // getUser(), which needs the same lock, so calling it inline deadlocks every
+  // later Supabase request (the page hangs on its loader). Defer it.
+  supabase.auth.onAuthStateChange(() => { setTimeout(() => { render().catch(() => {}); }, 0); });
 }
 export function mountFooter() {
   let target = document.querySelector('#site-footer');

@@ -1,5 +1,5 @@
 import { supabase } from './client.js';
-import { escapeHtml, finishPageLoader, getAccount, mountFooter, mountHeader, renderIcons, toast } from './ui.js';
+import { escapeHtml, finishPageLoader, getAccount, mountFooter, mountHeader, renderIcons, toast, redirectToAuth } from './ui.js';
 import { refreshCartBadges } from './cart-actions.js';
 
 let rows = [];
@@ -119,7 +119,7 @@ async function init() {
 
   const { user } = await getAccount();
   if (!user) {
-    location.href = `./auth?mode=signin&next=${encodeURIComponent('cart')}`;
+    redirectToAuth('signin');
     return;
   }
 

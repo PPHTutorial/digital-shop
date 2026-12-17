@@ -9,7 +9,7 @@
  */
 import { supabase } from './client.js';
 import { CONFIG } from './config.js';
-import { escapeHtml, finishPageLoader, getAccount, mountFooter, mountHeader, renderIcons, setButtonLoading, toast } from './ui.js';
+import { escapeHtml, finishPageLoader, getAccount, mountFooter, mountHeader, renderIcons, setButtonLoading, toast, redirectToAuth } from './ui.js';
 import { formatCurrency } from './currency.js';
 
 const q = new URLSearchParams(location.search);
@@ -461,7 +461,7 @@ async function boot() {
 
   const { user } = await getAccount();
   if (!user) {
-    location.href = `./auth?mode=signin&next=${encodeURIComponent(`pay${location.search}`)}`;
+    redirectToAuth('signin');
     return;
   }
   if (!targetId) return showEmpty('Nothing to pay', 'Open this page from checkout or from an order in your account.');
