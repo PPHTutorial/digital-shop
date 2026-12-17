@@ -11218,6 +11218,10 @@ body.dash-wide #site-footer > .shell {
 .pay-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, .9fr); gap: 20px; align-items: start; }
 @media (max-width: 880px) { .pay-grid { grid-template-columns: 1fr; } }
 .pay-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 22px; display: grid; gap: 18px; box-shadow: var(--shadow-sm); min-width: 0; }
+/* minmax(0,1fr): an auto grid column grows to its widest child's min-content
+   (the one-line product title), which pushed the summary 30px past the card. */
+.pay-card { grid-template-columns: minmax(0, 1fr); }
+.pay-card .checkout-summary-item__meta strong { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.35; }
 .pay-card--sticky { position: sticky; top: 84px; }
 @media (max-width: 880px) { .pay-card--sticky { position: static; order: -1; } }
 .pay-card__title { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 700; font-size: 15px; color: var(--heading); }
