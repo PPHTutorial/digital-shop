@@ -1349,6 +1349,51 @@ async function cmdArticle() {
   console.log(`  ✓ article "${title}" (${words(html)} words) → ${SITE}/blog/${postSlug} (${items.length} products linked)`);
 }
 
+/**
+ * lint [--slug=x]  quality gate for hand-written or generated content.md —
+ * the daily run must not publish anything that fails. Exit code 1 on failure.
+ */
+async function cmdLint() {
+  let failed = 0;
+  let checked = 0;
+  for (const spec of await readQueue()) {
+    const dir = dirOf(spec.slug);
+    const file = path.join(dir, 'content.md');
+    if (!(await fileExists(file))) continue;
+    if (!flag('slug') && (await fileExists(path.join(dir, 'published.json')))) continue; // only unpublished work by default
+    checked += 1;
+    const md = await readFile(file, 'utf8');
+    const st = contentStats(md);
+    const problems = [];
+    if (!/^#\s+\S/m.test(md)) problems.push('no "# " title');
+    if (st.words < 4500) problems.push(`only ${st.words} words (min 4,500)`);
+    if (st.chapters < 9) problems.push(`only ${st.chapters} "## " sections (min 9)`);
+    const isPrompts = spec.format === 'prompts'; // prompt packs are mostly :::template blocks
+    if (st.worksheets < (isPrompts ? 1 : 4)) problems.push(`only ${st.worksheets} worksheets (min ${isPrompts ? 1 : 4})`);
+    if (st.tables < (isPrompts ? 2 : 4)) problems.push(`only ${st.tables} tables (min ${isPrompts ? 2 : 4})`);
+    if (!/^##\s+How to use/im.test(md)) problems.push('missing "## How to use …"');
+    if (!/^##\s+Quick-reference summary/im.test(md)) problems.push('missing "## Quick-reference summary"');
+    if (!/^##\s+Next steps/im.test(md)) problems.push('missing "## Next steps"');
+    if ((md.match(/\*\*Action step:\*\*/g) || []).length < 5) problems.push('fewer than 5 "**Action step:**" lines');
+    if ((md.match(/^:::/gm) || []).length % 2) problems.push('unbalanced ::: blocks');
+    if (/\b(TODO|TBD|lorem ipsum|as an ai)\b/i.test(md)) problems.push('placeholder or AI self-reference text');
+    if ((md.match(/^#\s/gm) || []).length > 1) problems.push('more than one "# " heading');
+    if (spec.format === 'prompts') {
+      const nums = [...md.matchAll(/^(\d+)\. /gm)].map((m) => Number(m[1]));
+      const max = Math.max(0, ...nums);
+      const uniq = new Set(nums.filter((n) => n <= max)).size;
+      if (max < 100) problems.push(`prompt pack has only ${max} numbered prompts`);
+      else if (uniq < max) problems.push(`prompt numbering has gaps (${uniq} unique of ${max})`);
+    }
+    if (!spec.image_query || !spec.photo_pool) problems.push('spec missing image_query/photo_pool');
+    if (!spec.vendor) problems.push('spec missing vendor (house store)');
+    if (problems.length) failed += 1;
+    console.log(`${problems.length ? '✗' : '✓'} ${spec.slug} — ${st.words}w, ${st.chapters} sections, ${st.worksheets} worksheets, ${st.tables} tables${problems.length ? `\n    ${problems.join('\n    ')}` : ''}`);
+  }
+  console.log(`${checked} checked, ${failed} failing`);
+  if (failed) process.exitCode = 1;
+}
+
 /* ==========================================================================
    research / status
    ========================================================================== */
@@ -1403,6 +1448,7 @@ const commands = {
   blog: cmdBlog,
   photos: cmdPhotos,
   article: cmdArticle,
+  lint: cmdLint,
   all: async () => { await cmdGenerate(); await cmdRender(); await cmdPublish(); await cmdBlog(); },
 };
 if (!commands[cmd]) {
