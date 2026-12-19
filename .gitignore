@@ -14,3 +14,6 @@ deno.lock
 
 # Product factory output (paid PDFs and drafts; never publish via the repo)
 .factory/
+
+# seed-test-data manifests (per target database)
+tools/.seed/

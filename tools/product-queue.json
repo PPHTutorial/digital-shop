@@ -1,5 +1,5 @@
 {
-  "_doc": "Product factory queue. Each entry becomes one first-party (Digistorify Official) PDF product. Add new specs at the end; `node tools/product-factory.mjs all` skips anything already published. `demand` lists the real search phrases (Google/YouTube autocomplete) the product answers. Categories must match public.categories names.",
+  "_doc": "Product factory queue. Each entry becomes a PDF product distributed across realistic house stores. Add new specs at the end; product-factory.mjs all skips anything already published.",
   "products": [
     {
       "slug": "biweekly-paycheck-budget-system",
@@ -23,7 +23,7 @@
         "personal finance"
       ],
       "image_query": "african man budget notebook",
-      "vendor": "xumwell-mczenith"
+      "vendor": "kwame-mensah"
     },
     {
       "slug": "couples-budget-planner",
@@ -46,7 +46,7 @@
         "planner"
       ],
       "image_query": "black couple planning finances",
-      "vendor": "xumwell-mczenith"
+      "vendor": "ama-boateng"
     },
     {
       "slug": "low-income-budget-playbook",
@@ -70,7 +70,7 @@
         "nigeria"
       ],
       "image_query": "african woman counting money",
-      "vendor": "xumwell-mczenith"
+      "vendor": "liam-anderson"
     },
     {
       "slug": "small-business-income-expense-tracker",
@@ -94,7 +94,7 @@
         "income tracker"
       ],
       "image_query": "small business owner bookkeeping",
-      "vendor": "xumwell-mczenith"
+      "vendor": "priya-sharma"
     },
     {
       "slug": "inventory-stock-taking-workbook",
@@ -117,7 +117,7 @@
         "retail"
       ],
       "image_query": "small shop shelves inventory",
-      "vendor": "xumwell-mczenith"
+      "vendor": "tunde-adeyemi"
     },
     {
       "slug": "investment-tracker-and-beginners-guide",
@@ -140,7 +140,7 @@
         "beginners"
       ],
       "image_query": "black woman investing laptop",
-      "vendor": "xumwell-mczenith"
+      "vendor": "chloe-laurent"
     },
     {
       "slug": "30-day-money-reset-workbook",
@@ -163,7 +163,7 @@
         "beginners"
       ],
       "image_query": "african woman writing journal",
-      "vendor": "xumwell-mczenith"
+      "vendor": "mateo-garcia"
     },
     {
       "slug": "debt-payoff-planner",
@@ -185,7 +185,7 @@
         "personal finance"
       ],
       "image_query": "black man paying bills",
-      "vendor": "xumwell-mczenith"
+      "vendor": "ngozi-okafor"
     },
     {
       "slug": "mobile-money-business-starter-kit",
@@ -209,7 +209,7 @@
         "ghana"
       ],
       "image_query": "african mobile phone payment",
-      "vendor": "xumwell-mczenith"
+      "vendor": "daniel-smith"
     },
     {
       "slug": "40-low-capital-business-ideas-ghana",
@@ -233,7 +233,7 @@
         "startup"
       ],
       "image_query": "african market small business",
-      "vendor": "xumwell-mczenith"
+      "vendor": "naledi-nkosi"
     },
     {
       "slug": "start-a-business-in-ghana-guide",
@@ -256,7 +256,7 @@
         "startup"
       ],
       "image_query": "african entrepreneur shop",
-      "vendor": "xumwell-mczenith"
+      "vendor": "kwame-mensah"
     },
     {
       "slug": "jumia-jiji-sellers-playbook",
@@ -279,7 +279,7 @@
         "selling online"
       ],
       "image_query": "online seller packing parcels",
-      "vendor": "xumwell-mczenith"
+      "vendor": "ama-boateng"
     },
     {
       "slug": "make-money-with-your-phone-ghana-nigeria",
@@ -303,7 +303,7 @@
         "side hustle"
       ],
       "image_query": "african student smartphone",
-      "vendor": "xumwell-mczenith"
+      "vendor": "liam-anderson"
     },
     {
       "slug": "business-plan-and-proposal-template-pack",
@@ -326,7 +326,7 @@
         "small business"
       ],
       "image_query": "african business meeting",
-      "vendor": "xumwell-mczenith"
+      "vendor": "priya-sharma"
     },
     {
       "slug": "invoice-receipt-quotation-templates",
@@ -349,7 +349,7 @@
         "template"
       ],
       "image_query": "invoice paperwork desk",
-      "vendor": "xumwell-mczenith"
+      "vendor": "tunde-adeyemi"
     },
     {
       "slug": "product-pricing-workbook",
@@ -372,7 +372,7 @@
         "workbook"
       ],
       "image_query": "handmade products price tags",
-      "vendor": "xumwell-mczenith"
+      "vendor": "chloe-laurent"
     },
     {
       "slug": "fashion-designer-pricing-order-book",
@@ -394,7 +394,7 @@
         "order book"
       ],
       "image_query": "african tailor sewing fabric",
-      "vendor": "xumwell-mczenith"
+      "vendor": "mateo-garcia"
     },
     {
       "slug": "resume-templates-for-freshers",
@@ -418,7 +418,7 @@
         "job search"
       ],
       "image_query": "african graduate job interview",
-      "vendor": "xumwell-mczenith"
+      "vendor": "ngozi-okafor"
     },
     {
       "slug": "nursing-midwifery-interview-questions",
@@ -442,7 +442,7 @@
         "career"
       ],
       "image_query": "black nurse",
-      "vendor": "xumwell-mczenith"
+      "vendor": "daniel-smith"
     },
     {
       "slug": "teacher-interview-questions-and-demo-lesson",
@@ -464,7 +464,7 @@
         "career"
       ],
       "image_query": "african teacher classroom",
-      "vendor": "xumwell-mczenith"
+      "vendor": "naledi-nkosi"
     },
     {
       "slug": "accountant-interview-prep",
@@ -486,7 +486,7 @@
         "finance jobs"
       ],
       "image_query": "black accountant office",
-      "vendor": "xumwell-mczenith"
+      "vendor": "kwame-mensah"
     },
     {
       "slug": "admin-assistant-receptionist-interview-kit",
@@ -509,7 +509,7 @@
       ],
       "image_query": "african woman office reception",
       "photo_pool": "careers",
-      "vendor": "xumwell-mczenith"
+      "vendor": "ama-boateng"
     },
     {
       "slug": "job-application-tracker-and-strategy",
@@ -533,7 +533,7 @@
       ],
       "image_query": "african woman job search laptop",
       "photo_pool": "careers",
-      "vendor": "xumwell-mczenith"
+      "vendor": "liam-anderson"
     },
     {
       "slug": "virtual-assistant-starter-kit",
@@ -557,7 +557,7 @@
       ],
       "image_query": "black woman remote work laptop",
       "photo_pool": "freelance",
-      "vendor": "xumwell-mczenith"
+      "vendor": "priya-sharma"
     },
     {
       "slug": "freelancing-for-beginners-first-client",
@@ -583,7 +583,7 @@
       ],
       "image_query": "african freelancer laptop",
       "photo_pool": "freelance",
-      "vendor": "xumwell-mczenith"
+      "vendor": "tunde-adeyemi"
     },
     {
       "slug": "get-clients-as-a-graphic-designer",
@@ -606,7 +606,7 @@
       ],
       "image_query": "black graphic designer workspace",
       "photo_pool": "creative",
-      "vendor": "xumwell-mczenith"
+      "vendor": "chloe-laurent"
     },
     {
       "slug": "get-clients-as-a-video-editor",
@@ -629,7 +629,7 @@
       ],
       "image_query": "video editor editing studio",
       "photo_pool": "creative",
-      "vendor": "xumwell-mczenith"
+      "vendor": "mateo-garcia"
     },
     {
       "slug": "social-media-manager-client-kit",
@@ -653,7 +653,7 @@
       ],
       "image_query": "african woman social media smartphone",
       "photo_pool": "marketing",
-      "vendor": "xumwell-mczenith"
+      "vendor": "ngozi-okafor"
     },
     {
       "slug": "web-developer-client-playbook",
@@ -676,7 +676,7 @@
       ],
       "image_query": "black web developer coding",
       "photo_pool": "tech",
-      "vendor": "xumwell-mczenith"
+      "vendor": "daniel-smith"
     },
     {
       "slug": "freelance-contract-and-proposal-templates",
@@ -699,7 +699,7 @@
       ],
       "image_query": "business contract signing handshake",
       "photo_pool": "freelance",
-      "vendor": "xumwell-mczenith"
+      "vendor": "naledi-nkosi"
     },
     {
       "slug": "chatgpt-prompts-for-teachers",
@@ -722,7 +722,7 @@
       ],
       "image_query": "african teacher laptop",
       "photo_pool": "education",
-      "vendor": "xumwell-mczenith"
+      "vendor": "kwame-mensah"
     },
     {
       "slug": "ai-photo-prompts-headshots-birthday",
@@ -747,7 +747,7 @@
       ],
       "image_query": "african portrait studio photography",
       "photo_pool": "creative",
-      "vendor": "xumwell-mczenith"
+      "vendor": "ama-boateng"
     },
     {
       "slug": "chatgpt-prompts-for-students",
@@ -771,7 +771,7 @@
       ],
       "image_query": "african student laptop studying",
       "photo_pool": "education",
-      "vendor": "xumwell-mczenith"
+      "vendor": "liam-anderson"
     },
     {
       "slug": "ai-prompts-for-flyer-graphic-design",
@@ -795,7 +795,7 @@
       ],
       "image_query": "graphic design poster creative",
       "photo_pool": "creative",
-      "vendor": "xumwell-mczenith"
+      "vendor": "priya-sharma"
     },
     {
       "slug": "chatgpt-prompts-for-business-and-sales",
@@ -818,7 +818,7 @@
       ],
       "image_query": "african business team meeting laptop",
       "photo_pool": "business",
-      "vendor": "xumwell-mczenith"
+      "vendor": "tunde-adeyemi"
     },
     {
       "slug": "make-money-with-ai-no-experience",
@@ -842,7 +842,7 @@
       ],
       "image_query": "black man laptop artificial intelligence",
       "photo_pool": "tech",
-      "vendor": "xumwell-mczenith"
+      "vendor": "chloe-laurent"
     },
     {
       "slug": "chatgpt-prompts-for-research-papers",
@@ -865,7 +865,7 @@
       ],
       "image_query": "african university student library",
       "photo_pool": "education",
-      "vendor": "xumwell-mczenith"
+      "vendor": "mateo-garcia"
     },
     {
       "slug": "social-media-content-calendar-365-ideas",
@@ -890,7 +890,7 @@
       ],
       "image_query": "content creator planning calendar",
       "photo_pool": "marketing",
-      "vendor": "xumwell-mczenith"
+      "vendor": "ngozi-okafor"
     },
     {
       "slug": "instagram-growth-strategy-workbook",
@@ -914,7 +914,7 @@
       ],
       "image_query": "black woman content creator phone",
       "photo_pool": "marketing",
-      "vendor": "xumwell-mczenith"
+      "vendor": "daniel-smith"
     },
     {
       "slug": "tiktok-for-business-first-sales",
@@ -939,7 +939,7 @@
       ],
       "image_query": "african small business filming phone",
       "photo_pool": "marketing",
-      "vendor": "xumwell-mczenith"
+      "vendor": "naledi-nkosi"
     },
     {
       "slug": "email-marketing-for-small-business",
@@ -963,7 +963,7 @@
       ],
       "image_query": "email marketing laptop",
       "photo_pool": "marketing",
-      "vendor": "xumwell-mczenith"
+      "vendor": "kwame-mensah"
     },
     {
       "slug": "digital-marketing-for-beginners-workbook",
@@ -988,7 +988,7 @@
       ],
       "image_query": "digital marketing analytics laptop",
       "photo_pool": "marketing",
-      "vendor": "xumwell-mczenith"
+      "vendor": "ama-boateng"
     },
     {
       "slug": "start-a-youtube-channel-90-day-plan",
@@ -1012,7 +1012,7 @@
       ],
       "image_query": "black youtuber camera filming",
       "photo_pool": "creative",
-      "vendor": "xumwell-mczenith"
+      "vendor": "liam-anderson"
     },
     {
       "slug": "adhd-adult-planner",
@@ -1035,7 +1035,7 @@
       ],
       "image_query": "planner desk organized",
       "photo_pool": "planning",
-      "vendor": "xumwell-mczenith"
+      "vendor": "priya-sharma"
     },
     {
       "slug": "student-study-planner-revision-system",
@@ -1060,7 +1060,7 @@
       ],
       "image_query": "african student studying notes",
       "photo_pool": "education",
-      "vendor": "xumwell-mczenith"
+      "vendor": "tunde-adeyemi"
     },
     {
       "slug": "2027-yearly-planner-work-life",
@@ -1084,7 +1084,7 @@
       ],
       "image_query": "yearly planner desk coffee",
       "photo_pool": "planning",
-      "vendor": "xumwell-mczenith"
+      "vendor": "chloe-laurent"
     },
     {
       "slug": "wedding-planning-checklist-budget",
@@ -1109,7 +1109,7 @@
       ],
       "image_query": "african wedding celebration",
       "photo_pool": "lifestyle",
-      "vendor": "xumwell-mczenith"
+      "vendor": "mateo-garcia"
     },
     {
       "slug": "visa-application-document-checklists",
@@ -1134,7 +1134,7 @@
       ],
       "image_query": "passport travel documents",
       "photo_pool": "lifestyle",
-      "vendor": "xumwell-mczenith"
+      "vendor": "ngozi-okafor"
     },
     {
       "slug": "ghanaian-weight-loss-meal-plan",
@@ -1158,7 +1158,7 @@
       ],
       "image_query": "healthy african food plate",
       "photo_pool": "lifestyle",
-      "vendor": "xumwell-mczenith"
+      "vendor": "daniel-smith"
     },
     {
       "slug": "moving-and-travel-checklists-bundle",
@@ -1182,7 +1182,7 @@
       ],
       "image_query": "travel suitcase packing",
       "photo_pool": "lifestyle",
-      "vendor": "xumwell-mczenith"
+      "vendor": "naledi-nkosi"
     },
     {
       "slug": "trading-journal-pre-trade-checklist",
@@ -1206,7 +1206,7 @@
       ],
       "image_query": "trading charts screen",
       "photo_pool": "finance",
-      "vendor": "xumwell-mczenith"
+      "vendor": "kwame-mensah"
     },
     {
       "slug": "learn-coding-12-week-roadmap",
@@ -1230,7 +1230,7 @@
       ],
       "image_query": "black programmer learning code laptop",
       "photo_pool": "tech",
-      "vendor": "xumwell-mczenith"
+      "vendor": "ama-boateng"
     },
     {
       "slug": "car-maintenance-checklist-service-log",
@@ -1254,7 +1254,7 @@
       ],
       "image_query": "car mechanic maintenance",
       "photo_pool": "lifestyle",
-      "vendor": "xumwell-mczenith"
+      "vendor": "liam-anderson"
     },
     {
       "slug": "nursing-licensure-exam-study-guide",
@@ -1264,12 +1264,22 @@
       "price": 7,
       "format": "workbook",
       "audience": "US nursing graduates and international nurses preparing for the RN or PN licensure exam",
-      "demand": ["nclex study guide", "study tips for nclex", "nclex study guide pdf", "nclex study guide 2026"],
+      "demand": [
+        "nclex study guide",
+        "study tips for nclex",
+        "nclex study guide pdf",
+        "nclex study guide 2026"
+      ],
       "must_include": "how the adaptive licensure exam works in general terms (confirm current rules with the official exam body), 8-week day-by-day plan, client-needs content map, prioritisation frameworks (ABCs, Maslow, nursing process, safety), question-analysis method for select-all-that-apply and case-study items, practice-test log, weak-area tracker, high-yield review tables (lab values presented as 'confirm with your programme's reference ranges'), test-day checklist, anxiety and burnout plan. Not affiliated with the exam owner; not clinical advice.",
-      "tags": ["nursing", "licensure exam", "study guide", "nursing students"],
+      "tags": [
+        "nursing",
+        "licensure exam",
+        "study guide",
+        "nursing students"
+      ],
       "image_query": "nursing student studying notes",
       "photo_pool": "education",
-      "vendor": "xumwell-mczenith",
+      "vendor": "priya-sharma",
       "topic_id": "nclex-study"
     },
     {
@@ -1280,12 +1290,22 @@
       "price": 6,
       "format": "guide",
       "audience": "Nigerians starting a small or online business, including side hustlers and returnees",
-      "demand": ["business ideas in nigeria", "best business in nigeria 2026", "best online business in nigeria", "business guide nigeria"],
+      "demand": [
+        "business ideas in nigeria",
+        "best business in nigeria 2026",
+        "best online business in nigeria",
+        "business guide nigeria"
+      ],
       "must_include": "idea scoring matrix, 30 idea profiles grouped by capital level with example startup cost tables in naira (labelled example), market testing in a week, costing and pricing worksheet, registration overview (tell readers to confirm requirements and fees on the official registry and tax authority sites), cash-flow tracker, power/logistics/payments realities, first 90 days plan, record keeping",
-      "tags": ["nigeria", "small business", "business ideas", "startup"],
+      "tags": [
+        "nigeria",
+        "small business",
+        "business ideas",
+        "startup"
+      ],
       "image_query": "african entrepreneur small shop",
       "photo_pool": "business",
-      "vendor": "xumwell-mczenith",
+      "vendor": "tunde-adeyemi",
       "topic_id": "busines-nigeria"
     },
     {
@@ -1296,12 +1316,22 @@
       "price": 6,
       "format": "templates",
       "audience": "primary and secondary teachers, trainee teachers and tutors (US, UK, Ghana, Nigeria)",
-      "demand": ["template for lesson plan", "how to plan a lesson", "template for lesson plan pdf", "google sheets template for lesson plans"],
+      "demand": [
+        "template for lesson plan",
+        "how to plan a lesson",
+        "template for lesson plan pdf",
+        "google sheets template for lesson plans"
+      ],
       "must_include": "anatomy of a lesson, writing measurable objectives, starter-main-plenary and I do/we do/you do structures, differentiation and assessment for learning, 8+ templates (daily, 5E, weekly, unit, observation-ready, substitute/cover plan, reflection), 4 fully worked example plans (maths, English, science, social studies), checklist before an observation",
-      "tags": ["lesson plan", "teachers", "templates", "classroom"],
+      "tags": [
+        "lesson plan",
+        "teachers",
+        "templates",
+        "classroom"
+      ],
       "image_query": "teacher planning lesson classroom",
       "photo_pool": "education",
-      "vendor": "xumwell-mczenith",
+      "vendor": "chloe-laurent",
       "topic_id": "lesson-plan"
     },
     {
@@ -1312,12 +1342,22 @@
       "price": 6,
       "format": "templates",
       "audience": "job seekers in the US and UK (and English-language applications in Ghana and Nigeria), including students applying for internships",
-      "demand": ["cover letter for job application", "cover letter template for job application", "cover letter for internship", "cover letter for resume"],
+      "demand": [
+        "cover letter for job application",
+        "cover letter template for job application",
+        "cover letter for internship",
+        "cover letter for resume"
+      ],
       "must_include": "US vs UK conventions, the 4-paragraph structure, matching letter to job advert worksheet, opening line bank, achievement statement formula, 12+ templates (standard, internship, career change, no experience, returner, referral, speculative, email body), 6 full example letters, ATS and formatting checklist, follow-up email templates",
-      "tags": ["cover letter", "job application", "templates", "careers"],
+      "tags": [
+        "cover letter",
+        "job application",
+        "templates",
+        "careers"
+      ],
       "image_query": "job applicant writing laptop",
       "photo_pool": "careers",
-      "vendor": "xumwell-mczenith",
+      "vendor": "mateo-garcia",
       "topic_id": "application-cov-job-lett"
     },
     {
@@ -1328,12 +1368,22 @@
       "price": 5,
       "format": "templates",
       "audience": "holidaymakers, families and solo travellers in the US, UK and Europe",
-      "demand": ["travel itinerary template", "template for travel itinerary", "travel itinerary format", "google sheets template for travel itinerary"],
+      "demand": [
+        "travel itinerary template",
+        "template for travel itinerary",
+        "travel itinerary format",
+        "google sheets template for travel itinerary"
+      ],
       "must_include": "how to build an itinerary (anchors, pacing, travel time buffers), trip overview template, day-by-day templates, multi-city route planner, booking tracker, budget planner with example figures, family and group itinerary versions, road trip planner, documents checklist (confirm entry rules with official government sources), 3 worked sample itineraries",
-      "tags": ["travel itinerary", "trip planner", "travel", "templates"],
+      "tags": [
+        "travel itinerary",
+        "trip planner",
+        "travel",
+        "templates"
+      ],
       "image_query": "travel planning map notebook",
       "photo_pool": "planning",
-      "vendor": "xumwell-mczenith",
+      "vendor": "ngozi-okafor",
       "topic_id": "itinerary-travel"
     },
     {
@@ -1344,12 +1394,22 @@
       "price": 7,
       "format": "workbook",
       "audience": "employees and first-time managers in the US and UK",
-      "demand": ["performance review examples", "performance review template", "performance review tips", "performance review self assessment"],
+      "demand": [
+        "performance review examples",
+        "performance review template",
+        "performance review tips",
+        "performance review self assessment"
+      ],
       "must_include": "year-long evidence log, self-assessment template with STAR/impact formula, phrase bank by competency (strengths and development areas), goal-setting templates (SMART/OKR), manager review template, difficult conversations scripts, asking for a raise or promotion worksheet, handling a poor review, follow-up plan",
-      "tags": ["performance review", "self assessment", "career growth", "managers"],
+      "tags": [
+        "performance review",
+        "self assessment",
+        "career growth",
+        "managers"
+      ],
       "image_query": "colleagues discussion feedback",
       "photo_pool": "careers",
-      "vendor": "xumwell-mczenith",
+      "vendor": "daniel-smith",
       "topic_id": "performance-review"
     },
     {
@@ -1360,12 +1420,22 @@
       "price": 6,
       "format": "workbook",
       "audience": "UK GCSE students (Years 10–11) and their parents",
-      "demand": ["gcse revision tips", "revision for gcse", "gcse revision guide", "gcse revision ideas"],
+      "demand": [
+        "gcse revision tips",
+        "revision for gcse",
+        "gcse revision guide",
+        "gcse revision ideas"
+      ],
       "must_include": "retrieval practice, spaced repetition, interleaving, flashcard and blurting systems, subject-by-subject strategies (English, maths, sciences, humanities, languages), revision timetable builder from now to exams, past-paper and mark-scheme method, RAG topic tracker, exam-day technique, wellbeing and parents' section. Tell students to check specifications with their own exam board.",
-      "tags": ["gcse", "revision", "study planner", "exams"],
+      "tags": [
+        "gcse",
+        "revision",
+        "study planner",
+        "exams"
+      ],
       "image_query": "teenager revising desk notes",
       "photo_pool": "education",
-      "vendor": "xumwell-mczenith",
+      "vendor": "naledi-nkosi",
       "topic_id": "gcse-revision"
     },
     {
@@ -1376,12 +1446,22 @@
       "price": 4,
       "format": "templates",
       "audience": "busy households, renters and families in the US and UK",
-      "demand": ["cleaning schedule for home", "cleaning schedule for home printable", "cleaning schedule for home template", "cleaning schedule for home pdf"],
+      "demand": [
+        "cleaning schedule for home",
+        "cleaning schedule for home printable",
+        "cleaning schedule for home template",
+        "cleaning schedule for home pdf"
+      ],
       "must_include": "15-minute daily reset, weekly zone rotation, monthly and seasonal deep-clean lists, room-by-room checklists, chore charts for kids by age, shared-house rota, move-out clean checklist, supplies list, safe product use (never mix bleach and ammonia), schedules for working parents, small flats and large homes",
-      "tags": ["cleaning schedule", "printables", "home organisation", "chore chart"],
+      "tags": [
+        "cleaning schedule",
+        "printables",
+        "home organisation",
+        "chore chart"
+      ],
       "image_query": "cleaning kitchen home",
       "photo_pool": "lifestyle",
-      "vendor": "xumwell-mczenith",
+      "vendor": "kwame-mensah",
       "topic_id": "clean-home-schedule"
     },
     {
@@ -1392,12 +1472,22 @@
       "price": 7,
       "format": "workbook",
       "audience": "US high-school students preparing for the digital SAT, and parents supporting them",
-      "demand": ["sat study guide", "how to study for the sat", "study tips for sat", "study guide for sat 2026"],
+      "demand": [
+        "sat study guide",
+        "how to study for the sat",
+        "study tips for sat",
+        "study guide for sat 2026"
+      ],
       "must_include": "how the digital adaptive test is structured in general terms (confirm current format on the official test owner's site), target-score worksheet, 10-week plan, reading and writing question-type strategies, grammar rules table, math topic map with worked examples, calculator and time strategies, error log, practice-test score tracker, test-day checklist. Not affiliated with the test owner.",
-      "tags": ["sat prep", "study plan", "test prep", "high school"],
+      "tags": [
+        "sat prep",
+        "study plan",
+        "test prep",
+        "high school"
+      ],
       "image_query": "teenager studying exam",
       "photo_pool": "education",
-      "vendor": "xumwell-mczenith",
+      "vendor": "ama-boateng",
       "topic_id": "sat-study"
     },
     {
@@ -1408,12 +1498,22 @@
       "price": 5,
       "format": "workbook",
       "audience": "new parents and carers in the US and UK",
-      "demand": ["routine for 2 month old", "routine for 3 month old", "routine for 4 month old", "routine for 7 month old"],
+      "demand": [
+        "routine for 2 month old",
+        "routine for 3 month old",
+        "routine for 4 month old",
+        "routine for 7 month old"
+      ],
       "must_include": "flexible sample day rhythms by age band labelled as examples, awake-window and cue-based approach, feeding/sleep/nappy logs, safe-sleep basics with instruction to follow official health guidance, prominent warning to consult a paediatrician/health visitor, when to seek urgent help, parent sharing rota, caregiver handover sheet, routine for returning to work, self-care for parents",
-      "tags": ["baby routine", "new parents", "baby log", "parenting"],
+      "tags": [
+        "baby routine",
+        "new parents",
+        "baby log",
+        "parenting"
+      ],
       "image_query": "newborn baby",
       "photo_pool": "lifestyle",
-      "vendor": "xumwell-mczenith",
+      "vendor": "liam-anderson",
       "topic_id": "month-old-routine"
     },
     {
@@ -1424,12 +1524,22 @@
       "price": 5,
       "format": "workbook",
       "audience": "US households budgeting monthly or by paycheck (with notes for UK readers)",
-      "demand": ["sinking funds ideas", "sinking funds excel template", "sinking funds how to", "sinking funds examples"],
+      "demand": [
+        "sinking funds ideas",
+        "sinking funds excel template",
+        "sinking funds how to",
+        "sinking funds examples"
+      ],
       "must_include": "sinking fund vs emergency fund, 60 fund ideas by category, calculator worksheet (target ÷ months), paycheck allocation table, tracker pages, where to keep the money (general, no named bank rates), digital spreadsheet layout with formulas, worked examples for car, holidays, gifts, insurance, pet and home repairs, what to do when a fund falls short",
-      "tags": ["sinking funds", "budgeting", "saving money", "planner"],
+      "tags": [
+        "sinking funds",
+        "budgeting",
+        "saving money",
+        "planner"
+      ],
       "image_query": "saving money jar budget",
       "photo_pool": "finance",
-      "vendor": "xumwell-mczenith",
+      "vendor": "priya-sharma",
       "topic_id": "fund-sink"
     },
     {
@@ -1440,12 +1550,22 @@
       "price": 6,
       "format": "guide",
       "audience": "young adults, newcomers and people rebuilding credit in the US and UK",
-      "demand": ["how to build credit", "how to build good credit", "how to build credit in 2026", "how to build my credit"],
+      "demand": [
+        "how to build credit",
+        "how to build good credit",
+        "how to build credit in 2026",
+        "how to build my credit"
+      ],
       "must_include": "how credit reports and scores work in general terms (US and UK differences), factors that matter, starter tools explained generically (secured cards, credit-builder loans, authorised user, electoral roll in the UK), 12-month plan, report-checking and dispute steps via official free channels, avoiding scams and high-cost credit, utilisation calculator, payment calendar. Educational only; confirm with official consumer-protection sources; no named lender rates.",
-      "tags": ["credit score", "build credit", "personal finance", "money"],
+      "tags": [
+        "credit score",
+        "build credit",
+        "personal finance",
+        "money"
+      ],
       "image_query": "credit card bills paperwork",
       "photo_pool": "finance",
-      "vendor": "xumwell-mczenith",
+      "vendor": "tunde-adeyemi",
       "topic_id": "build-credit"
     },
     {
@@ -1456,12 +1576,22 @@
       "price": 7,
       "format": "workbook",
       "audience": "US individual filers: employees, students, first-time filers and side-hustlers",
-      "demand": ["how to file taxes easy", "how to file taxes for free", "how to file taxes in 2026", "how to file taxes for free online"],
+      "demand": [
+        "how to file taxes easy",
+        "how to file taxes for free",
+        "how to file taxes in 2026",
+        "how to file taxes for free online"
+      ],
       "must_include": "prominent warning (general education, rules change yearly, confirm on the IRS and state sites or with a qualified preparer; no figures stated as current), filing status overview, document checklist by situation, income types (W-2, 1099), deductions vs credits concepts, ways to file (official free options, software, preparer) without quoting prices, step-by-step filing walkthrough, side-hustle records, mistakes checklist, after-filing and refund tracking, year-round record system",
-      "tags": ["taxes", "tax filing", "personal finance", "us"],
+      "tags": [
+        "taxes",
+        "tax filing",
+        "personal finance",
+        "us"
+      ],
       "image_query": "tax forms calculator desk",
       "photo_pool": "finance",
-      "vendor": "xumwell-mczenith",
+      "vendor": "chloe-laurent",
       "topic_id": "file-tax"
     },
     {
@@ -1472,12 +1602,22 @@
       "price": 5,
       "format": "workbook",
       "audience": "Christians in Nigeria, Ghana, the US and UK who want a consistent personal or small-group Bible study habit",
-      "demand": ["how to study the bible", "study guide for bible", "template for bible study", "how to study the bible pdf"],
+      "demand": [
+        "how to study the bible",
+        "study guide for bible",
+        "template for bible study",
+        "how to study the bible pdf"
+      ],
       "must_include": "inductive method (observe-interpret-apply), SOAP, character study, topical and word study, reading a book in context (genre, author, audience), 90-day reading plan table, prayer and memory verse tracker, small-group leader guide with discussion question bank, journal templates, worked examples using public-domain passages, respectful non-denominational tone",
-      "tags": ["bible study", "christian", "devotional", "journal"],
+      "tags": [
+        "bible study",
+        "christian",
+        "devotional",
+        "journal"
+      ],
       "image_query": "bible scripture",
       "photo_pool": "lifestyle",
-      "vendor": "xumwell-mczenith",
+      "vendor": "mateo-garcia",
       "topic_id": "bible-study"
     },
     {
@@ -1488,12 +1628,22 @@
       "price": 7,
       "format": "templates",
       "audience": "experienced job seekers, career changers and returners in the US and UK",
-      "demand": ["resume for job", "resume format for job", "resume for job template", "format for writing a cv"],
+      "demand": [
+        "resume for job",
+        "resume format for job",
+        "resume for job template",
+        "format for writing a cv"
+      ],
       "must_include": "resume vs CV differences by country, chronological/hybrid/skills-based formats, ATS rules, achievement bullet formula with 60 verb bank, tailoring worksheet from a job advert, section-by-section templates, 6 full example resumes/CVs (career change, manager, technical, returner, retail to office, graduate with experience), LinkedIn summary template, final proofreading checklist",
-      "tags": ["resume", "cv", "job search", "templates"],
+      "tags": [
+        "resume",
+        "cv",
+        "job search",
+        "templates"
+      ],
       "image_query": "professional reviewing resume",
       "photo_pool": "careers",
-      "vendor": "xumwell-mczenith",
+      "vendor": "ngozi-okafor",
       "topic_id": "job-resume"
     },
     {
@@ -1504,12 +1654,22 @@
       "price": 7,
       "format": "workbook",
       "audience": "first-time authors writing fiction or non-fiction",
-      "demand": ["guide to writing a book", "template for writing a book", "tips for writing a book", "format for writing a book"],
+      "demand": [
+        "guide to writing a book",
+        "template for writing a book",
+        "tips for writing a book",
+        "format for writing a book"
+      ],
       "must_include": "idea validation, reader and promise worksheet, fiction outlining (three-act, character arcs, scene cards) and non-fiction outlining (chapter promise, problem-solution structure), word-count and session planner, 90-day drafting plan, manuscript formatting basics, revision passes checklist, beta reader feedback form, publishing paths overview (traditional vs self-publishing, no named platform royalties)",
-      "tags": ["writing a book", "author", "book outline", "writing planner"],
+      "tags": [
+        "writing a book",
+        "author",
+        "book outline",
+        "writing planner"
+      ],
       "image_query": "writer notebook manuscript desk",
       "photo_pool": "creative",
-      "vendor": "xumwell-mczenith",
+      "vendor": "daniel-smith",
       "topic_id": "book-writ"
     },
     {
@@ -1520,12 +1680,22 @@
       "price": 6,
       "format": "workbook",
       "audience": "UK sixth-form and college students taking A levels",
-      "demand": ["a level revision", "a level revision tips", "revision for a levels", "a level revision template"],
+      "demand": [
+        "a level revision",
+        "a level revision tips",
+        "revision for a levels",
+        "a level revision template"
+      ],
       "must_include": "the step up from GCSE, independent study hours planner, Cornell notes and condensing cycle, active recall and spacing for content-heavy subjects, essay subjects (argument planning, AO-based mark schemes in general terms), maths and science problem-solving practice, coursework/NEA planning, mock-to-final improvement plan, revision timetable builder, balancing applications and part-time work. Tell students to confirm specifications with their exam board.",
-      "tags": ["a level", "revision", "sixth form", "study planner"],
+      "tags": [
+        "a level",
+        "revision",
+        "sixth form",
+        "study planner"
+      ],
       "image_query": "student revising library",
       "photo_pool": "education",
-      "vendor": "xumwell-mczenith",
+      "vendor": "naledi-nkosi",
       "topic_id": "level-revision"
     },
     {
@@ -1536,12 +1706,22 @@
       "price": 5,
       "format": "templates",
       "audience": "beginner family historians in Ireland, the UK and US, and families doing school family-tree projects",
-      "demand": ["template for family tree", "printable family tree template", "template for family tree free printable", "excel template for family tree"],
+      "demand": [
+        "template for family tree",
+        "printable family tree template",
+        "template for family tree free printable",
+        "excel template for family tree"
+      ],
       "must_include": "how to start with what you know, numbering systems (ahnentafel), 4-generation and 5-generation templates, family group sheets, research log, source citation template, relative interview question bank, record types explained generally (civil registration, census, church, immigration) with advice to use official archives, DNA testing considerations and privacy, kids' family tree project version, spreadsheet layout",
-      "tags": ["family tree", "genealogy", "ancestry", "printables"],
+      "tags": [
+        "family tree",
+        "genealogy",
+        "ancestry",
+        "printables"
+      ],
       "image_query": "old family photographs album",
       "photo_pool": "lifestyle",
-      "vendor": "xumwell-mczenith",
+      "vendor": "kwame-mensah",
       "topic_id": "family-tree"
     },
     {
@@ -1552,12 +1732,22 @@
       "price": 7,
       "format": "workbook",
       "audience": "US first-time founders, freelancers and side-hustlers forming a single- or multi-member LLC",
-      "demand": ["how to start an llc", "how to start an llc online", "how to start an llc for free", "how to start my llc"],
+      "demand": [
+        "how to start an llc",
+        "how to start an llc online",
+        "how to start an llc for free",
+        "how to start my llc"
+      ],
       "must_include": "prominent warning (general education, rules and fees vary by state, confirm on the state Secretary of State and IRS sites or with an attorney/CPA; no fees stated), is an LLC right (vs sole prop/corp), choosing a state, name check, registered agent, articles of organization, operating agreement outline, EIN, bank account and keeping finances separate, licences and permits, annual reports, tax classification concepts, bookkeeping set-up, formation checklist and compliance calendar",
-      "tags": ["llc", "start a business", "small business", "us"],
+      "tags": [
+        "llc",
+        "start a business",
+        "small business",
+        "us"
+      ],
       "image_query": "small business owner paperwork laptop",
       "photo_pool": "business",
-      "vendor": "xumwell-mczenith",
+      "vendor": "ama-boateng",
       "topic_id": "llc-start"
     },
     {
@@ -1568,12 +1758,22 @@
       "price": 5,
       "format": "guide",
       "audience": "new and used car buyers in the US and UK",
-      "demand": ["how to negotiate car price", "how to negotiate new car price", "how to negotiate the price of a car", "how to negotiate best price on new car"],
+      "demand": [
+        "how to negotiate car price",
+        "how to negotiate new car price",
+        "how to negotiate the price of a car",
+        "how to negotiate best price on new car"
+      ],
       "must_include": "research the true market value, total-cost (out-the-door / on-the-road) calculation, financing pre-approval and why monthly payments mislead, trade-in/part-exchange separately, email/phone quote scripts, in-person scripts and walk-away lines, add-ons to decline, used-car inspection checklist, private sale tips, paperwork checklist, consumer-rights pointer to official sources",
-      "tags": ["car buying", "negotiation", "used cars", "money saving"],
+      "tags": [
+        "car buying",
+        "negotiation",
+        "used cars",
+        "money saving"
+      ],
       "image_query": "car dealership showroom",
       "photo_pool": "lifestyle",
-      "vendor": "xumwell-mczenith",
+      "vendor": "liam-anderson",
       "topic_id": "car-negotiate-price"
     },
     {
@@ -1584,12 +1784,22 @@
       "price": 5,
       "format": "workbook",
       "audience": "students in grades 3–9 (ages 8–15) and their parents, US-led with UK year equivalents",
-      "demand": ["study tips for grade 8", "study tips for grade 7", "study tips for grade 5", "study guide for grade 8"],
+      "demand": [
+        "study tips for grade 8",
+        "study tips for grade 7",
+        "study tips for grade 5",
+        "study guide for grade 8"
+      ],
       "must_include": "what changes between grades 3–5, 6–7 and 8–9, homework routine builder, reading comprehension strategies, maths practice habits, note-taking for middle school, test preparation plan, flashcards and self-quizzing, focus and phone rules, weekly planner, parent coaching scripts, reward chart",
-      "tags": ["study skills", "homework", "middle school", "parents"],
+      "tags": [
+        "study skills",
+        "homework",
+        "middle school",
+        "parents"
+      ],
       "image_query": "child doing homework desk",
       "photo_pool": "education",
-      "vendor": "xumwell-mczenith",
+      "vendor": "priya-sharma",
       "topic_id": "grade-study"
     },
     {
@@ -1600,12 +1810,22 @@
       "price": 5,
       "format": "guide",
       "audience": "UK and Irish people decluttering or starting a small second-hand clothing side hustle on resale apps",
-      "demand": ["how to sell on vinted", "tips for selling on vinted", "guide to selling on vinted", "how to sell vinted"],
+      "demand": [
+        "how to sell on vinted",
+        "tips for selling on vinted",
+        "guide to selling on vinted",
+        "how to sell vinted"
+      ],
       "must_include": "choosing what to sell, condition grading, photo setup with a phone, title and description formulas with keyword examples, pricing research method and price-drop schedule, bundles and offers, packing and posting, buyer messages scripts, avoiding scams, record keeping and when selling becomes trading for tax (confirm with HMRC/Revenue guidance), sourcing stock if scaling. Do not state any app's fees or policies; not affiliated with any app.",
-      "tags": ["reselling", "second hand clothes", "side hustle", "uk"],
+      "tags": [
+        "reselling",
+        "second hand clothes",
+        "side hustle",
+        "uk"
+      ],
       "image_query": "folded clothes parcel packing",
       "photo_pool": "lifestyle",
-      "vendor": "xumwell-mczenith",
+      "vendor": "tunde-adeyemi",
       "topic_id": "sell-vinted"
     },
     {
@@ -1616,12 +1836,22 @@
       "price": 5,
       "format": "guide",
       "audience": "learner drivers in Ireland, the UK, US and Nigeria",
-      "demand": ["how to pass your driving test", "how to pass driving test", "how to pass my drivers test", "how to pass the driving test"],
+      "demand": [
+        "how to pass your driving test",
+        "how to pass driving test",
+        "how to pass my drivers test",
+        "how to pass the driving test"
+      ],
       "must_include": "warning to confirm local test rules with the official licensing authority, skills progression plan, lesson log, practice-session plans with a supervising driver, observation routine (mirrors-signal-manoeuvre), common faults table and fixes, manoeuvres breakdown, roundabouts/junctions, show-me-tell-me style vehicle checks in general terms, mock test sheet, nerves plan, test-day checklist, what to do if you fail",
-      "tags": ["driving test", "learner driver", "driving lessons", "checklist"],
+      "tags": [
+        "driving test",
+        "learner driver",
+        "driving lessons",
+        "checklist"
+      ],
       "image_query": "learner driver car lesson",
       "photo_pool": "lifestyle",
-      "vendor": "xumwell-mczenith",
+      "vendor": "chloe-laurent",
       "topic_id": "driv-pas-test"
     },
     {
@@ -1632,12 +1862,22 @@
       "price": 6,
       "format": "workbook",
       "audience": "high-school and first-year university students in the US and UK",
-      "demand": ["tips for essay writing", "format for writing an essay", "template for essay writing", "best format for essay writing"],
+      "demand": [
+        "tips for essay writing",
+        "format for writing an essay",
+        "template for essay writing",
+        "best format for essay writing"
+      ],
       "must_include": "reading the question (command words), thesis formula, outline templates for argumentative, compare-contrast, analytical/literary, cause-effect and personal statement essays, PEEL/TEEL paragraphs, evidence and quotation integration, citation basics (MLA/APA/Harvard overview, confirm with your institution), introductions and conclusions, worked example essays, revision checklist, timed exam essays, academic integrity",
-      "tags": ["essay writing", "students", "writing skills", "templates"],
+      "tags": [
+        "essay writing",
+        "students",
+        "writing skills",
+        "templates"
+      ],
       "image_query": "student writing essay laptop",
       "photo_pool": "education",
-      "vendor": "xumwell-mczenith",
+      "vendor": "mateo-garcia",
       "topic_id": "essay-writ"
     },
     {
@@ -1648,13 +1888,1910 @@
       "price": 5,
       "format": "workbook",
       "audience": "engaged couples in the US, UK and Ireland writing personal vows",
-      "demand": ["guide to writing vows", "template for writing vows", "tips for writing vows", "format for writing vows"],
+      "demand": [
+        "guide to writing vows",
+        "template for writing vows",
+        "tips for writing vows",
+        "format for writing vows"
+      ],
       "must_include": "agreeing length and tone with your partner and officiant, memory-mining prompts, promise bank, 5 vow structures with templates, humour and emotion balance, worked example vows (classic, funny, short, faith-inspired, blended family, renewal), editing checklist, rehearsal and delivery tips, keepsake copy page, note to check ceremony requirements with the officiant/registrar",
-      "tags": ["wedding vows", "wedding", "writing", "couples"],
+      "tags": [
+        "wedding vows",
+        "wedding",
+        "writing",
+        "couples"
+      ],
       "image_query": "couple wedding ceremony",
       "photo_pool": "lifestyle",
-      "vendor": "xumwell-mczenith",
+      "vendor": "ngozi-okafor",
       "topic_id": "vow-writ"
+    },
+    {
+      "slug": "tracker-habit-app-guide",
+      "title": "Tracker Habit App: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for tracker habit app",
+      "category": "Templates & Themes",
+      "price": 6,
+      "format": "templates",
+      "audience": "learners, professionals and everyday buyers looking for a structured tracker habit app resource",
+      "demand": [
+        "excel template for habit tracking",
+        "google sheets template for habit tracking",
+        "google sheets template habit tracker",
+        "habit tracker for free"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "tracker",
+        "habit",
+        "app"
+      ],
+      "image_query": "tracker habit app",
+      "photo_pool": "education",
+      "vendor": "kwame-mensah",
+      "topic_id": "habit-track"
+    },
+    {
+      "slug": "how-to-study-math-guide",
+      "title": "How To Study Math: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for how to study math",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "workbook",
+      "audience": "learners, professionals and everyday buyers looking for a structured how to study math resource",
+      "demand": [
+        "study tips for math",
+        "how to study math",
+        "how to study maths",
+        "how to study for math"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "how",
+        "study",
+        "math"
+      ],
+      "image_query": "how to study math",
+      "photo_pool": "education",
+      "vendor": "ama-boateng",
+      "topic_id": "math-study"
+    },
+    {
+      "slug": "how-to-study-anatomy-and-physiology-guide",
+      "title": "How To Study Anatomy And Physiology: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for how to study anatomy and physiology",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "workbook",
+      "audience": "learners, professionals and everyday buyers looking for a structured how to study anatomy and physiology resource",
+      "demand": [
+        "study tips for anatomy and physiology",
+        "study tips for anatomy and physiology 1",
+        "how to study anatomy and physiology",
+        "how to study for anatomy and physiology"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "how",
+        "study",
+        "anatomy",
+        "and"
+      ],
+      "image_query": "how to study anatomy and physiology",
+      "photo_pool": "education",
+      "vendor": "liam-anderson",
+      "topic_id": "anatomy-physiology-study"
+    },
+    {
+      "slug": "side-hustle-x-guide",
+      "title": "Side Hustle X: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for side hustle x",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "guide",
+      "audience": "learners, professionals and everyday buyers looking for a structured side hustle x resource",
+      "demand": [
+        "side hustle for free",
+        "side hustle online for free",
+        "side hustle guide",
+        "side hustle ideas for 2026"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "side",
+        "hustle"
+      ],
+      "image_query": "side hustle x",
+      "photo_pool": "business",
+      "vendor": "priya-sharma",
+      "topic_id": "hustle-side"
+    },
+    {
+      "slug": "cash-envelope-ideas-guide",
+      "title": "Cash Envelope Ideas: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for cash envelope ideas",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "guide",
+      "audience": "learners, professionals and everyday buyers looking for a structured cash envelope ideas resource",
+      "demand": [
+        "cash envelope template",
+        "cash envelope ideas",
+        "cash envelope printable template",
+        "cash envelope template printable"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "cash",
+        "envelope",
+        "ideas"
+      ],
+      "image_query": "cash envelope ideas",
+      "photo_pool": "business",
+      "vendor": "tunde-adeyemi",
+      "topic_id": "cash-envelope"
+    },
+    {
+      "slug": "how-to-pay-off-mortgage-fast-guide",
+      "title": "How To Pay Off Mortgage Fast: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for how to pay off mortgage fast",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "guide",
+      "audience": "learners, professionals and everyday buyers looking for a structured how to pay off mortgage fast resource",
+      "demand": [
+        "how to pay off your mortgage faster",
+        "how to pay off mortgage faster",
+        "how to pay off a mortgage faster",
+        "how to pay off my mortgage faster"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "how",
+        "pay",
+        "off",
+        "mortgage"
+      ],
+      "image_query": "how to pay off mortgage fast",
+      "photo_pool": "business",
+      "vendor": "chloe-laurent",
+      "topic_id": "fast-mortgage-off-pay"
+    },
+    {
+      "slug": "workout-plan-for-me-guide",
+      "title": "Workout Plan For Me: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for workout plan for me",
+      "category": "Templates & Themes",
+      "price": 6,
+      "format": "templates",
+      "audience": "learners, professionals and everyday buyers looking for a structured workout plan for me resource",
+      "demand": [
+        "excel template for workout plan",
+        "google sheets template for workout plan",
+        "how to plan a workout",
+        "workout plan for free"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "workout",
+        "plan",
+        "for"
+      ],
+      "image_query": "workout plan for me",
+      "photo_pool": "education",
+      "vendor": "mateo-garcia",
+      "topic_id": "plan-workout"
+    },
+    {
+      "slug": "letter-format-formal-guide",
+      "title": "Letter Format Formal: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for letter format formal",
+      "category": "Templates & Themes",
+      "price": 6,
+      "format": "templates",
+      "audience": "learners, professionals and everyday buyers looking for a structured letter format formal resource",
+      "demand": [
+        "template for formal letter",
+        "template for a formal letter",
+        "letter template formal",
+        "letter format formal"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "letter",
+        "format",
+        "formal"
+      ],
+      "image_query": "letter format formal",
+      "photo_pool": "education",
+      "vendor": "ngozi-okafor",
+      "topic_id": "formal-lett"
+    },
+    {
+      "slug": "tips-for-informal-letter-guide",
+      "title": "Tips For Informal Letter: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for tips for informal letter",
+      "category": "Templates & Themes",
+      "price": 6,
+      "format": "templates",
+      "audience": "learners, professionals and everyday buyers looking for a structured tips for informal letter resource",
+      "demand": [
+        "template for an informal letter",
+        "template for informal letter",
+        "letter format for informal",
+        "letter format for informal letter"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "tips",
+        "for",
+        "informal",
+        "letter"
+      ],
+      "image_query": "tips for informal letter",
+      "photo_pool": "education",
+      "vendor": "daniel-smith",
+      "topic_id": "informal-lett"
+    },
+    {
+      "slug": "study-guide-history-guide",
+      "title": "Study Guide History: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for study guide history",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "workbook",
+      "audience": "learners, professionals and everyday buyers looking for a structured study guide history resource",
+      "demand": [
+        "study tips for history",
+        "how to study history",
+        "how to study for history",
+        "study guide for history"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "study",
+        "guide",
+        "history"
+      ],
+      "image_query": "study guide history",
+      "photo_pool": "education",
+      "vendor": "naledi-nkosi",
+      "topic_id": "history-study"
+    },
+    {
+      "slug": "letter-format-for-kids-guide",
+      "title": "Letter Format For Kids: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for letter format for kids",
+      "category": "Templates & Themes",
+      "price": 6,
+      "format": "templates",
+      "audience": "learners, professionals and everyday buyers looking for a structured letter format for kids resource",
+      "demand": [
+        "letter template for kids",
+        "letter template for kids free printable",
+        "letter template for kids printable",
+        "letter template for kids pdf"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "letter",
+        "format",
+        "for",
+        "kids"
+      ],
+      "image_query": "letter format for kids",
+      "photo_pool": "education",
+      "vendor": "kwame-mensah",
+      "topic_id": "kid-lett"
+    },
+    {
+      "slug": "how-to-ask-for-a-raise-guide",
+      "title": "How To Ask For A Raise: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for how to ask for a raise",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "templates",
+      "audience": "learners, professionals and everyday buyers looking for a structured how to ask for a raise resource",
+      "demand": [
+        "how to ask for a raise",
+        "how to ask for a raise example",
+        "how to ask for a good raise",
+        "asking for a raise tips"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "how",
+        "ask",
+        "for",
+        "raise"
+      ],
+      "image_query": "how to ask for a raise",
+      "photo_pool": "careers",
+      "vendor": "ama-boateng",
+      "topic_id": "ask-raise"
+    },
+    {
+      "slug": "how-to-negotiate-salary-guide",
+      "title": "How To Negotiate Salary: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for how to negotiate salary",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "templates",
+      "audience": "learners, professionals and everyday buyers looking for a structured how to negotiate salary resource",
+      "demand": [
+        "how to negotiate salary",
+        "how to negotiate a salary",
+        "how to negotiate for salary",
+        "how to negotiate my salary"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "how",
+        "negotiate",
+        "salary"
+      ],
+      "image_query": "how to negotiate salary",
+      "photo_pool": "careers",
+      "vendor": "liam-anderson",
+      "topic_id": "negotiate-salary"
+    },
+    {
+      "slug": "format-for-writing-report-guide",
+      "title": "Format For Writing Report: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for format for writing report",
+      "category": "Templates & Themes",
+      "price": 6,
+      "format": "templates",
+      "audience": "learners, professionals and everyday buyers looking for a structured format for writing report resource",
+      "demand": [
+        "template for report writing",
+        "format for writing a report",
+        "format of writing a report",
+        "format for writing report"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "format",
+        "for",
+        "writing",
+        "report"
+      ],
+      "image_query": "format for writing report",
+      "photo_pool": "education",
+      "vendor": "priya-sharma",
+      "topic_id": "report-writ"
+    },
+    {
+      "slug": "guide-to-video-editing-guide",
+      "title": "Guide To Video Editing: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for guide to video editing",
+      "category": "Templates & Themes",
+      "price": 6,
+      "format": "templates",
+      "audience": "learners, professionals and everyday buyers looking for a structured guide to video editing resource",
+      "demand": [
+        "template for video editing",
+        "template for editing video",
+        "template for video editing free download",
+        "template for video editing app"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "guide",
+        "video",
+        "editing"
+      ],
+      "image_query": "guide to video editing",
+      "photo_pool": "education",
+      "vendor": "tunde-adeyemi",
+      "topic_id": "edit-video"
+    },
+    {
+      "slug": "how-to-learn-a-language-guide",
+      "title": "How To Learn A Language: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for how to learn a language",
+      "category": "Ebooks & Guides",
+      "price": 5,
+      "format": "guide",
+      "audience": "learners, professionals and everyday buyers looking for a structured how to learn a language resource",
+      "demand": [
+        "how to learn a language",
+        "how to learn a new language",
+        "how to learn b language",
+        "how to learn new language"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "how",
+        "learn",
+        "language"
+      ],
+      "image_query": "how to learn a language",
+      "photo_pool": "lifestyle",
+      "vendor": "chloe-laurent",
+      "topic_id": "language-learn"
+    },
+    {
+      "slug": "first-time-home-buyer-tips-guide",
+      "title": "First Time Home Buyer Tips: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for first time home buyer tips",
+      "category": "Ebooks & Guides",
+      "price": 5,
+      "format": "guide",
+      "audience": "learners, professionals and everyday buyers looking for a structured first time home buyer tips resource",
+      "demand": [
+        "tips for first time home buyers",
+        "first time home buyer tips",
+        "first time home buyer guide",
+        "first time home buyer guide 2026"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "first",
+        "time",
+        "home",
+        "buyer"
+      ],
+      "image_query": "first time home buyer tips",
+      "photo_pool": "lifestyle",
+      "vendor": "mateo-garcia",
+      "topic_id": "buy-first-home-time"
+    },
+    {
+      "slug": "budget-spreadsheet-uk-guide",
+      "title": "Budget Spreadsheet Uk: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for budget spreadsheet uk",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "guide",
+      "audience": "learners, professionals and everyday buyers looking for a structured budget spreadsheet uk resource",
+      "demand": [
+        "budget spreadsheet uk",
+        "budget spreadsheet uk google sheets",
+        "budget spreadsheet uk free",
+        "budget spreadsheet uk excel"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "budget",
+        "spreadsheet"
+      ],
+      "image_query": "budget spreadsheet uk",
+      "photo_pool": "business",
+      "vendor": "ngozi-okafor",
+      "topic_id": "budget-spreadsheet-uk"
+    },
+    {
+      "slug": "how-to-register-a-business-in-uk-guide",
+      "title": "How To Register A Business In Uk: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for how to register a business in uk",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "guide",
+      "audience": "learners, professionals and everyday buyers looking for a structured how to register a business in uk resource",
+      "demand": [
+        "how to register a business in uk",
+        "how to register a business in the uk",
+        "how to register a business in uk online",
+        "how to register a business in the uk online"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "how",
+        "register",
+        "business"
+      ],
+      "image_query": "how to register a business in uk",
+      "photo_pool": "business",
+      "vendor": "daniel-smith",
+      "topic_id": "busines-regist-uk"
+    },
+    {
+      "slug": "template-for-note-taking-guide",
+      "title": "Template For Note Taking: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for template for note taking",
+      "category": "Templates & Themes",
+      "price": 6,
+      "format": "templates",
+      "audience": "learners, professionals and everyday buyers looking for a structured template for note taking resource",
+      "demand": [
+        "template for note taking",
+        "excel template for note taking",
+        "google sheets template for note taking",
+        "google docs template for note taking"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "template",
+        "for",
+        "note",
+        "taking"
+      ],
+      "image_query": "template for note taking",
+      "photo_pool": "education",
+      "vendor": "naledi-nkosi",
+      "topic_id": "note-tak"
+    },
+    {
+      "slug": "template-for-recommendation-letter-guide",
+      "title": "Template For Recommendation Letter: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for template for recommendation letter",
+      "category": "Templates & Themes",
+      "price": 6,
+      "format": "templates",
+      "audience": "learners, professionals and everyday buyers looking for a structured template for recommendation letter resource",
+      "demand": [
+        "template for letter of recommendation",
+        "template for a letter of recommendation",
+        "template for recommendation letter",
+        "letter template for letter of recommendation"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "template",
+        "for",
+        "recommendation",
+        "letter"
+      ],
+      "image_query": "template for recommendation letter",
+      "photo_pool": "education",
+      "vendor": "kwame-mensah",
+      "topic_id": "lett-recommendation"
+    },
+    {
+      "slug": "how-to-learn-spanish-guide",
+      "title": "How To Learn Spanish: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for how to learn spanish",
+      "category": "Ebooks & Guides",
+      "price": 5,
+      "format": "guide",
+      "audience": "learners, professionals and everyday buyers looking for a structured how to learn spanish resource",
+      "demand": [
+        "how to learn spanish",
+        "how to learn spanish for free",
+        "guide to learning spanish",
+        "tips for learning spanish"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "how",
+        "learn",
+        "spanish"
+      ],
+      "image_query": "how to learn spanish",
+      "photo_pool": "lifestyle",
+      "vendor": "ama-boateng",
+      "topic_id": "learn-spanish"
+    },
+    {
+      "slug": "how-to-study-biology-guide",
+      "title": "How To Study Biology: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for how to study biology",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "workbook",
+      "audience": "learners, professionals and everyday buyers looking for a structured how to study biology resource",
+      "demand": [
+        "study tips for biology",
+        "study guide for biology",
+        "how to study biology",
+        "how to study for biology"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "how",
+        "study",
+        "biology"
+      ],
+      "image_query": "how to study biology",
+      "photo_pool": "education",
+      "vendor": "liam-anderson",
+      "topic_id": "biology-study"
+    },
+    {
+      "slug": "requirements-for-passport-guide",
+      "title": "Requirements For Passport: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for requirements for passport",
+      "category": "Ebooks & Guides",
+      "price": 5,
+      "format": "guide",
+      "audience": "learners, professionals and everyday buyers looking for a structured requirements for passport resource",
+      "demand": [
+        "requirements for passport",
+        "requirements for a passport",
+        "requirements for new passport",
+        "requirements for new passport 2026"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "requirements",
+        "for",
+        "passport"
+      ],
+      "image_query": "requirements for passport",
+      "photo_pool": "lifestyle",
+      "vendor": "priya-sharma",
+      "topic_id": "passport-requirement"
+    },
+    {
+      "slug": "tracker-for-vehicle-guide",
+      "title": "Tracker For Vehicle: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for tracker for vehicle",
+      "category": "Printables & Planners",
+      "price": 5,
+      "format": "workbook",
+      "audience": "learners, professionals and everyday buyers looking for a structured tracker for vehicle resource",
+      "demand": [
+        "tracker for vehicle",
+        "tracker for a vehicle",
+        "tracker for my vehicle",
+        "tracker for vehicle tracking"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "tracker",
+        "for",
+        "vehicle"
+      ],
+      "image_query": "tracker for vehicle",
+      "photo_pool": "planning",
+      "vendor": "tunde-adeyemi",
+      "topic_id": "track-vehicle"
+    },
+    {
+      "slug": "meal-plan-for-family-guide",
+      "title": "Meal Plan For Family: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for meal plan for family",
+      "category": "Printables & Planners",
+      "price": 5,
+      "format": "workbook",
+      "audience": "learners, professionals and everyday buyers looking for a structured meal plan for family resource",
+      "demand": [
+        "meal plan for family of 4",
+        "meal plan for family of 5",
+        "meal plan for family",
+        "meal plan for family of 6"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "meal",
+        "plan",
+        "for",
+        "family"
+      ],
+      "image_query": "meal plan for family",
+      "photo_pool": "lifestyle",
+      "vendor": "chloe-laurent",
+      "topic_id": "family-meal-plan"
+    },
+    {
+      "slug": "business-ideas-for-beginners-guide",
+      "title": "Business Ideas For Beginners: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for business ideas for beginners",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "guide",
+      "audience": "learners, professionals and everyday buyers looking for a structured business ideas for beginners resource",
+      "demand": [
+        "business ideas for beginners",
+        "business ideas for a beginner",
+        "business ideas for beginners 2026",
+        "business ideas for beginners online"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "business",
+        "ideas",
+        "for",
+        "beginners"
+      ],
+      "image_query": "business ideas for beginners",
+      "photo_pool": "business",
+      "vendor": "mateo-garcia",
+      "topic_id": "beginn-busines"
+    },
+    {
+      "slug": "how-to-sell-car-guide",
+      "title": "How To Sell Car: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for how to sell car",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "guide",
+      "audience": "learners, professionals and everyday buyers looking for a structured how to sell car resource",
+      "demand": [
+        "how to sell a car",
+        "how to sell car",
+        "how to sell cars",
+        "how to sell my car"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "how",
+        "sell",
+        "car"
+      ],
+      "image_query": "how to sell car",
+      "photo_pool": "business",
+      "vendor": "ngozi-okafor",
+      "topic_id": "car-sell"
+    },
+    {
+      "slug": "cv-for-teacher-guide",
+      "title": "Cv For Teacher: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for cv for teacher",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "templates",
+      "audience": "learners, professionals and everyday buyers looking for a structured cv for teacher resource",
+      "demand": [
+        "cv for a teacher",
+        "cv for online teaching",
+        "cv for teaching",
+        "cv for teachers"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "for",
+        "teacher"
+      ],
+      "image_query": "cv for teacher",
+      "photo_pool": "careers",
+      "vendor": "daniel-smith",
+      "topic_id": "cv-teach"
+    },
+    {
+      "slug": "study-tips-for-class-guide",
+      "title": "Study Tips For Class: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for study tips for class",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "workbook",
+      "audience": "learners, professionals and everyday buyers looking for a structured study tips for class resource",
+      "demand": [
+        "study tips for class 9",
+        "study tips for class 6",
+        "study tips for class 7",
+        "study tips for class 5"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "study",
+        "tips",
+        "for",
+        "class"
+      ],
+      "image_query": "study tips for class",
+      "photo_pool": "education",
+      "vendor": "naledi-nkosi",
+      "topic_id": "clas-study"
+    },
+    {
+      "slug": "past-questions-for-bece-guide",
+      "title": "Past Questions For Bece: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for past questions for bece",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "workbook",
+      "audience": "learners, professionals and everyday buyers looking for a structured past questions for bece resource",
+      "demand": [
+        "past questions for bece",
+        "past questions for bece 2026",
+        "past questions for bece 2024",
+        "past questions for bece 2025"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "past",
+        "questions",
+        "for",
+        "bece"
+      ],
+      "image_query": "past questions for bece",
+      "photo_pool": "education",
+      "vendor": "kwame-mensah",
+      "topic_id": "bece-past-question"
+    },
+    {
+      "slug": "revision-questions-grade-6-guide",
+      "title": "Revision Questions Grade 6: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for revision questions grade 6",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "workbook",
+      "audience": "learners, professionals and everyday buyers looking for a structured revision questions grade 6 resource",
+      "demand": [
+        "revision questions for grade 9",
+        "revision questions for grade 8",
+        "revision questions for grade 7",
+        "revision questions for grade 5"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "revision",
+        "questions",
+        "grade"
+      ],
+      "image_query": "revision questions grade 6",
+      "photo_pool": "education",
+      "vendor": "ama-boateng",
+      "topic_id": "grade-question-revision"
+    },
+    {
+      "slug": "how-to-improve-handwriting-guide",
+      "title": "How To Improve Handwriting: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for how to improve handwriting",
+      "category": "Ebooks & Guides",
+      "price": 5,
+      "format": "guide",
+      "audience": "learners, professionals and everyday buyers looking for a structured how to improve handwriting resource",
+      "demand": [
+        "how to improve handwriting",
+        "how to improve your handwriting",
+        "how to improve my handwriting",
+        "how to improve on my handwriting"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "how",
+        "improve",
+        "handwriting"
+      ],
+      "image_query": "how to improve handwriting",
+      "photo_pool": "lifestyle",
+      "vendor": "liam-anderson",
+      "topic_id": "handwrit-improve"
+    },
+    {
+      "slug": "digital-planner-macbook-guide",
+      "title": "Digital Planner Macbook: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for digital planner macbook",
+      "category": "Printables & Planners",
+      "price": 5,
+      "format": "workbook",
+      "audience": "learners, professionals and everyday buyers looking for a structured digital planner macbook resource",
+      "demand": [
+        "digital planner for macbook",
+        "digital planner for macbook free",
+        "best digital planner for macbook",
+        "digital planner macbook"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "digital",
+        "planner",
+        "macbook"
+      ],
+      "image_query": "digital planner macbook",
+      "photo_pool": "planning",
+      "vendor": "priya-sharma",
+      "topic_id": "digital-macbook-plann"
+    },
+    {
+      "slug": "sat-prep-questions-guide",
+      "title": "Sat Prep Questions: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for sat prep questions",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "workbook",
+      "audience": "learners, professionals and everyday buyers looking for a structured sat prep questions resource",
+      "demand": [
+        "sat prep questions",
+        "sat prep example questions",
+        "sat prep questions free",
+        "sat prep questions pdf"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "sat",
+        "prep",
+        "questions"
+      ],
+      "image_query": "sat prep questions",
+      "photo_pool": "education",
+      "vendor": "tunde-adeyemi",
+      "topic_id": "prep-question-sat"
+    },
+    {
+      "slug": "etsy-shop-tips-guide",
+      "title": "Etsy Shop Tips: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for etsy shop tips",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "guide",
+      "audience": "learners, professionals and everyday buyers looking for a structured etsy shop tips resource",
+      "demand": [
+        "etsy shop ideas",
+        "etsy shop tips",
+        "etsy shop examples",
+        "etsy shop guide"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "etsy",
+        "shop",
+        "tips"
+      ],
+      "image_query": "etsy shop tips",
+      "photo_pool": "business",
+      "vendor": "chloe-laurent",
+      "topic_id": "etsy-shop"
+    },
+    {
+      "slug": "how-to-declutter-kitchen-guide",
+      "title": "How To Declutter Kitchen: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for how to declutter kitchen",
+      "category": "Ebooks & Guides",
+      "price": 5,
+      "format": "guide",
+      "audience": "learners, professionals and everyday buyers looking for a structured how to declutter kitchen resource",
+      "demand": [
+        "how to declutter kitchen",
+        "how to declutter a kitchen",
+        "how to declutter my kitchen",
+        "how to declutter the kitchen"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "how",
+        "declutter",
+        "kitchen"
+      ],
+      "image_query": "how to declutter kitchen",
+      "photo_pool": "lifestyle",
+      "vendor": "mateo-garcia",
+      "topic_id": "declutt-kitchen"
+    },
+    {
+      "slug": "how-to-declutter-house-guide",
+      "title": "How To Declutter House: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for how to declutter house",
+      "category": "Ebooks & Guides",
+      "price": 5,
+      "format": "guide",
+      "audience": "learners, professionals and everyday buyers looking for a structured how to declutter house resource",
+      "demand": [
+        "how to declutter my house",
+        "how to declutter your house",
+        "how to declutter a house",
+        "how to declutter house"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "how",
+        "declutter",
+        "house"
+      ],
+      "image_query": "how to declutter house",
+      "photo_pool": "lifestyle",
+      "vendor": "ngozi-okafor",
+      "topic_id": "declutt-house"
+    },
+    {
+      "slug": "format-of-writing-minutes-guide",
+      "title": "Format Of Writing Minutes: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for format of writing minutes",
+      "category": "Templates & Themes",
+      "price": 6,
+      "format": "templates",
+      "audience": "learners, professionals and everyday buyers looking for a structured format of writing minutes resource",
+      "demand": [
+        "template for minutes writing",
+        "format for writing minutes",
+        "format for writing minutes pdf",
+        "format of writing minutes"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "format",
+        "writing",
+        "minutes"
+      ],
+      "image_query": "format of writing minutes",
+      "photo_pool": "business",
+      "vendor": "daniel-smith",
+      "topic_id": "minut-writ"
+    },
+    {
+      "slug": "how-to-sell-ebay-guide",
+      "title": "How To Sell Ebay: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for how to sell ebay",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "guide",
+      "audience": "learners, professionals and everyday buyers looking for a structured how to sell ebay resource",
+      "demand": [
+        "guide to selling on ebay",
+        "how to sell on ebay",
+        "how to sell ebay",
+        "how to sell in ebay"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "how",
+        "sell",
+        "ebay"
+      ],
+      "image_query": "how to sell ebay",
+      "photo_pool": "business",
+      "vendor": "naledi-nkosi",
+      "topic_id": "ebay-sell"
+    },
+    {
+      "slug": "revision-for-science-year-7-guide",
+      "title": "Revision For Science Year 7: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for revision for science year 7",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "workbook",
+      "audience": "learners, professionals and everyday buyers looking for a structured revision for science year 7 resource",
+      "demand": [
+        "revision for science year 7",
+        "revision for science year 8",
+        "revision for science year 9",
+        "revision for year 7 science"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "revision",
+        "for",
+        "science",
+        "year"
+      ],
+      "image_query": "revision for science year 7",
+      "photo_pool": "education",
+      "vendor": "kwame-mensah",
+      "topic_id": "revision-science-year"
+    },
+    {
+      "slug": "study-tips-for-jamb-guide",
+      "title": "Study Tips For Jamb: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for study tips for jamb",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "workbook",
+      "audience": "learners, professionals and everyday buyers looking for a structured study tips for jamb resource",
+      "demand": [
+        "study tips for jamb",
+        "how to study for jamb",
+        "how to study for jamb 2027"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "study",
+        "tips",
+        "for",
+        "jamb"
+      ],
+      "image_query": "study tips for jamb",
+      "photo_pool": "education",
+      "vendor": "ama-boateng",
+      "topic_id": "jamb-study"
+    },
+    {
+      "slug": "how-to-study-korean-guide",
+      "title": "How To Study Korean: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for how to study korean",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "workbook",
+      "audience": "learners, professionals and everyday buyers looking for a structured how to study korean resource",
+      "demand": [
+        "study tips for korean",
+        "how to study korean",
+        "how to study korean for free",
+        "how to study korean pdf"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "how",
+        "study",
+        "korean"
+      ],
+      "image_query": "how to study korean",
+      "photo_pool": "education",
+      "vendor": "liam-anderson",
+      "topic_id": "korean-study"
+    },
+    {
+      "slug": "schedule-appointment-for-us-visa-guide",
+      "title": "Schedule Appointment For Us Visa: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for schedule appointment for us visa",
+      "category": "Printables & Planners",
+      "price": 5,
+      "format": "workbook",
+      "audience": "learners, professionals and everyday buyers looking for a structured schedule appointment for us visa resource",
+      "demand": [
+        "schedule appointment for us visa",
+        "schedule for us visa appointment",
+        "how to schedule a us visa appointment"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "schedule",
+        "appointment",
+        "for",
+        "visa"
+      ],
+      "image_query": "schedule appointment for us visa",
+      "photo_pool": "planning",
+      "vendor": "priya-sharma",
+      "topic_id": "appointment-schedule-u-visa"
+    },
+    {
+      "slug": "meal-plan-for-diabetic-patient-guide",
+      "title": "Meal Plan For Diabetic Patient: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for meal plan for diabetic patient",
+      "category": "Printables & Planners",
+      "price": 5,
+      "format": "workbook",
+      "audience": "learners, professionals and everyday buyers looking for a structured meal plan for diabetic patient resource",
+      "demand": [
+        "meal plan for diabetic patient",
+        "meal plan for a diabetic patient",
+        "meal plan for diabetic patients",
+        "how to plan a meal for a diabetic patient"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "meal",
+        "plan",
+        "for",
+        "diabetic"
+      ],
+      "image_query": "meal plan for diabetic patient",
+      "photo_pool": "lifestyle",
+      "vendor": "tunde-adeyemi",
+      "topic_id": "diabetic-meal-patient-plan"
+    },
+    {
+      "slug": "how-to-pay-tax-vehicle-guide",
+      "title": "How To Pay Tax Vehicle: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for how to pay tax vehicle",
+      "category": "Business & Legal Documents",
+      "price": 6,
+      "format": "guide",
+      "audience": "learners, professionals and everyday buyers looking for a structured how to pay tax vehicle resource",
+      "demand": [
+        "how to pay your vehicle tax online",
+        "how to pay taxes on a vehicle",
+        "how to pay taxes on a vehicle online",
+        "how to pay tax vehicle"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "how",
+        "pay",
+        "tax",
+        "vehicle"
+      ],
+      "image_query": "how to pay tax vehicle",
+      "photo_pool": "finance",
+      "vendor": "chloe-laurent",
+      "topic_id": "pay-tax-vehicle"
+    },
+    {
+      "slug": "wedding-budget-destination-guide",
+      "title": "Wedding Budget Destination: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for wedding budget destination",
+      "category": "Printables & Planners",
+      "price": 5,
+      "format": "workbook",
+      "audience": "learners, professionals and everyday buyers looking for a structured wedding budget destination resource",
+      "demand": [
+        "budget for destination wedding",
+        "wedding budget destination",
+        "budget wedding destination",
+        "destination wedding with budget"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "wedding",
+        "budget",
+        "destination"
+      ],
+      "image_query": "wedding budget destination",
+      "photo_pool": "lifestyle",
+      "vendor": "mateo-garcia",
+      "topic_id": "budget-destination-wedd"
+    },
+    {
+      "slug": "study-guide-for-us-citizenship-test-guide",
+      "title": "Study Guide For Us Citizenship Test: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for study guide for us citizenship test",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "workbook",
+      "audience": "learners, professionals and everyday buyers looking for a structured study guide for us citizenship test resource",
+      "demand": [
+        "study guide for us citizenship test",
+        "study guide for us citizenship test 2026",
+        "study guide for us citizenship test 2025"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "study",
+        "guide",
+        "for",
+        "citizenship"
+      ],
+      "image_query": "study guide for us citizenship test",
+      "photo_pool": "education",
+      "vendor": "ngozi-okafor",
+      "topic_id": "citizenship-study-test-u"
+    },
+    {
+      "slug": "how-to-study-ged-guide",
+      "title": "How To Study Ged: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for how to study ged",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "workbook",
+      "audience": "learners, professionals and everyday buyers looking for a structured how to study ged resource",
+      "demand": [
+        "how to study ged",
+        "study guide for ged",
+        "study guide for ged 2026",
+        "study guide for ged free"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "how",
+        "study",
+        "ged"
+      ],
+      "image_query": "how to study ged",
+      "photo_pool": "education",
+      "vendor": "daniel-smith",
+      "topic_id": "ged-study"
+    },
+    {
+      "slug": "cover-letter-for-journal-submission-guide",
+      "title": "Cover Letter For Journal Submission: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for cover letter for journal submission",
+      "category": "Templates & Themes",
+      "price": 6,
+      "format": "templates",
+      "audience": "learners, professionals and everyday buyers looking for a structured cover letter for journal submission resource",
+      "demand": [
+        "cover letter for journal submission",
+        "cover letter for journal submission example",
+        "cover letter for journal submission sample word",
+        "cover letter for a journal submission"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "cover",
+        "letter",
+        "for",
+        "journal"
+      ],
+      "image_query": "cover letter for journal submission",
+      "photo_pool": "education",
+      "vendor": "naledi-nkosi",
+      "topic_id": "cov-journal-lett-submission"
+    },
+    {
+      "slug": "starting-a-small-business-from-home-uk-guide",
+      "title": "Starting A Small Business From Home Uk: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for starting a small business from home uk",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "guide",
+      "audience": "learners, professionals and everyday buyers looking for a structured starting a small business from home uk resource",
+      "demand": [
+        "starting a small business from home uk",
+        "how to start a small business uk from home",
+        "how to start a small business from home uk"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "starting",
+        "small",
+        "business",
+        "from"
+      ],
+      "image_query": "starting a small business from home uk",
+      "photo_pool": "business",
+      "vendor": "kwame-mensah",
+      "topic_id": "busines-from-home-small-start-uk"
+    },
+    {
+      "slug": "baby-shower-ideas-guide",
+      "title": "Baby Shower Ideas: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for baby shower ideas",
+      "category": "Ebooks & Guides",
+      "price": 5,
+      "format": "guide",
+      "audience": "learners, professionals and everyday buyers looking for a structured baby shower ideas resource",
+      "demand": [
+        "ideas for a baby shower",
+        "ideas for baby shower",
+        "baby shower ideas",
+        "baby shower template"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "baby",
+        "shower",
+        "ideas"
+      ],
+      "image_query": "baby shower ideas",
+      "photo_pool": "lifestyle",
+      "vendor": "ama-boateng",
+      "topic_id": "baby-show"
+    },
+    {
+      "slug": "christmas-gift-planner-guide",
+      "title": "Christmas Gift Planner: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for christmas gift planner",
+      "category": "Printables & Planners",
+      "price": 5,
+      "format": "workbook",
+      "audience": "learners, professionals and everyday buyers looking for a structured christmas gift planner resource",
+      "demand": [
+        "christmas gift planner",
+        "christmas gift planner template",
+        "christmas gift planner printable",
+        "christmas gift planner free printable"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "christmas",
+        "gift",
+        "planner"
+      ],
+      "image_query": "christmas gift planner",
+      "photo_pool": "lifestyle",
+      "vendor": "liam-anderson",
+      "topic_id": "christma-gift-plann"
+    },
+    {
+      "slug": "excel-template-for-yearly-calendar-guide",
+      "title": "Excel Template For Yearly Calendar: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for excel template for yearly calendar",
+      "category": "Spreadsheets & Models",
+      "price": 6,
+      "format": "templates",
+      "audience": "learners, professionals and everyday buyers looking for a structured excel template for yearly calendar resource",
+      "demand": [
+        "excel template for yearly calendar",
+        "excel template yearly calendar 2026",
+        "excel template yearly calendar 2025",
+        "google sheets template yearly calendar"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "excel",
+        "template",
+        "for",
+        "yearly"
+      ],
+      "image_query": "excel template for yearly calendar",
+      "photo_pool": "business",
+      "vendor": "priya-sharma",
+      "topic_id": "calendar-yearly"
+    },
+    {
+      "slug": "format-for-writing-obituary-guide",
+      "title": "Format For Writing Obituary: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for format for writing obituary",
+      "category": "Templates & Themes",
+      "price": 6,
+      "format": "templates",
+      "audience": "learners, professionals and everyday buyers looking for a structured format for writing obituary resource",
+      "demand": [
+        "template for writing an obituary",
+        "format for writing an obituary",
+        "format for writing obituary",
+        "template for writing obituary"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "format",
+        "for",
+        "writing",
+        "obituary"
+      ],
+      "image_query": "format for writing obituary",
+      "photo_pool": "education",
+      "vendor": "tunde-adeyemi",
+      "topic_id": "obituary-writ"
+    },
+    {
+      "slug": "schedule-for-work-guide",
+      "title": "Schedule For Work: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for schedule for work",
+      "category": "Spreadsheets & Models",
+      "price": 6,
+      "format": "templates",
+      "audience": "learners, professionals and everyday buyers looking for a structured schedule for work resource",
+      "demand": [
+        "template for work schedule",
+        "excel template for work schedule",
+        "schedule for work"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "schedule",
+        "for",
+        "work"
+      ],
+      "image_query": "schedule for work",
+      "photo_pool": "business",
+      "vendor": "chloe-laurent",
+      "topic_id": "schedule-work"
+    },
+    {
+      "slug": "guide-to-using-claude-guide",
+      "title": "Guide To Using Claude: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for guide to using claude",
+      "category": "AI Prompts & Models",
+      "price": 7,
+      "format": "guide",
+      "audience": "learners, professionals and everyday buyers looking for a structured guide to using claude resource",
+      "demand": [
+        "guide to using claude",
+        "ideas for using claude",
+        "tips for using claude"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "guide",
+        "using",
+        "claude"
+      ],
+      "image_query": "guide to using claude",
+      "photo_pool": "tech",
+      "vendor": "mateo-garcia",
+      "topic_id": "claude-us"
+    },
+    {
+      "slug": "guide-to-officiating-a-wedding-guide",
+      "title": "Guide To Officiating A Wedding: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for guide to officiating a wedding",
+      "category": "Templates & Themes",
+      "price": 6,
+      "format": "templates",
+      "audience": "learners, professionals and everyday buyers looking for a structured guide to officiating a wedding resource",
+      "demand": [
+        "template for officiating a wedding",
+        "guide to officiating a wedding",
+        "tips for officiating a wedding"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "guide",
+        "officiating",
+        "wedding"
+      ],
+      "image_query": "guide to officiating a wedding",
+      "photo_pool": "education",
+      "vendor": "ngozi-okafor",
+      "topic_id": "officiat-wedd"
+    },
+    {
+      "slug": "checklist-for-office-cleaning-guide",
+      "title": "Checklist For Office Cleaning: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for checklist for office cleaning",
+      "category": "Ebooks & Guides",
+      "price": 5,
+      "format": "guide",
+      "audience": "learners, professionals and everyday buyers looking for a structured checklist for office cleaning resource",
+      "demand": [
+        "checklist for office cleaning",
+        "cleaning checklist for office",
+        "cleaning checklist for office in excel",
+        "cleaning checklist for office template"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "checklist",
+        "for",
+        "office",
+        "cleaning"
+      ],
+      "image_query": "checklist for office cleaning",
+      "photo_pool": "lifestyle",
+      "vendor": "daniel-smith",
+      "topic_id": "checklist-clean-office"
+    },
+    {
+      "slug": "study-tips-for-adhd-guide",
+      "title": "Study Tips For Adhd: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for study tips for adhd",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "workbook",
+      "audience": "learners, professionals and everyday buyers looking for a structured study tips for adhd resource",
+      "demand": [
+        "study tips for adhd",
+        "how to study with adhd",
+        "study guide for adhd"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "study",
+        "tips",
+        "for",
+        "adhd"
+      ],
+      "image_query": "study tips for adhd",
+      "photo_pool": "education",
+      "vendor": "naledi-nkosi",
+      "topic_id": "adhd-study"
+    },
+    {
+      "slug": "how-to-study-nursing-guide",
+      "title": "How To Study Nursing: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for how to study nursing",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "workbook",
+      "audience": "learners, professionals and everyday buyers looking for a structured how to study nursing resource",
+      "demand": [
+        "study tips for nursing",
+        "how to study nursing",
+        "study guide for nursing"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "how",
+        "study",
+        "nursing"
+      ],
+      "image_query": "how to study nursing",
+      "photo_pool": "education",
+      "vendor": "kwame-mensah",
+      "topic_id": "nurs-study"
+    },
+    {
+      "slug": "how-to-study-science-guide",
+      "title": "How To Study Science: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for how to study science",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "workbook",
+      "audience": "learners, professionals and everyday buyers looking for a structured how to study science resource",
+      "demand": [
+        "study tips for science",
+        "how to study science",
+        "study guide for science"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "how",
+        "study",
+        "science"
+      ],
+      "image_query": "how to study science",
+      "photo_pool": "education",
+      "vendor": "ama-boateng",
+      "topic_id": "science-study"
+    },
+    {
+      "slug": "study-guide-for-act-guide",
+      "title": "Study Guide For Act: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for study guide for act",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "workbook",
+      "audience": "learners, professionals and everyday buyers looking for a structured study guide for act resource",
+      "demand": [
+        "study tips for the act",
+        "how to study for the act",
+        "study guide for act"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "study",
+        "guide",
+        "for",
+        "act"
+      ],
+      "image_query": "study guide for act",
+      "photo_pool": "education",
+      "vendor": "liam-anderson",
+      "topic_id": "act-study"
+    },
+    {
+      "slug": "application-letter-for-loan-guide",
+      "title": "Application Letter For Loan: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for application letter for loan",
+      "category": "Templates & Themes",
+      "price": 6,
+      "format": "templates",
+      "audience": "learners, professionals and everyday buyers looking for a structured application letter for loan resource",
+      "demand": [
+        "letter sample for loan application",
+        "application letter for loan",
+        "application letter for a loan"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "application",
+        "letter",
+        "for",
+        "loan"
+      ],
+      "image_query": "application letter for loan",
+      "photo_pool": "education",
+      "vendor": "priya-sharma",
+      "topic_id": "application-lett-loan"
+    },
+    {
+      "slug": "cover-letter-for-teaching-position-guide",
+      "title": "Cover Letter For Teaching Position: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for cover letter for teaching position",
+      "category": "Templates & Themes",
+      "price": 6,
+      "format": "templates",
+      "audience": "learners, professionals and everyday buyers looking for a structured cover letter for teaching position resource",
+      "demand": [
+        "cover letter for teaching position",
+        "cover letter for teaching position example",
+        "cover letter for a teaching position",
+        "cover letter for a teacher position"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "cover",
+        "letter",
+        "for",
+        "teaching"
+      ],
+      "image_query": "cover letter for teaching position",
+      "photo_pool": "education",
+      "vendor": "tunde-adeyemi",
+      "topic_id": "cov-lett-position-teach"
+    },
+    {
+      "slug": "template-for-daily-schedule-guide",
+      "title": "Template For Daily Schedule: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for template for daily schedule",
+      "category": "Spreadsheets & Models",
+      "price": 6,
+      "format": "templates",
+      "audience": "learners, professionals and everyday buyers looking for a structured template for daily schedule resource",
+      "demand": [
+        "template for daily schedule",
+        "excel template for daily schedule",
+        "google sheets template for daily schedule"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "template",
+        "for",
+        "daily",
+        "schedule"
+      ],
+      "image_query": "template for daily schedule",
+      "photo_pool": "business",
+      "vendor": "chloe-laurent",
+      "topic_id": "daily-schedule"
+    },
+    {
+      "slug": "template-for-literature-review-guide",
+      "title": "Template For Literature Review: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for template for literature review",
+      "category": "Templates & Themes",
+      "price": 6,
+      "format": "templates",
+      "audience": "learners, professionals and everyday buyers looking for a structured template for literature review resource",
+      "demand": [
+        "template for literature review",
+        "excel template for literature review",
+        "google sheets template for literature review"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "template",
+        "for",
+        "literature",
+        "review"
+      ],
+      "image_query": "template for literature review",
+      "photo_pool": "education",
+      "vendor": "mateo-garcia",
+      "topic_id": "literature-review"
+    },
+    {
+      "slug": "template-for-weekly-schedule-guide",
+      "title": "Template For Weekly Schedule: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for template for weekly schedule",
+      "category": "Spreadsheets & Models",
+      "price": 6,
+      "format": "templates",
+      "audience": "learners, professionals and everyday buyers looking for a structured template for weekly schedule resource",
+      "demand": [
+        "template for weekly schedule",
+        "excel template for weekly schedule",
+        "google sheets template for weekly schedule"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "template",
+        "for",
+        "weekly",
+        "schedule"
+      ],
+      "image_query": "template for weekly schedule",
+      "photo_pool": "business",
+      "vendor": "ngozi-okafor",
+      "topic_id": "schedule-weekly"
+    },
+    {
+      "slug": "letter-format-for-friend-guide",
+      "title": "Letter Format For Friend: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for letter format for friend",
+      "category": "Templates & Themes",
+      "price": 6,
+      "format": "templates",
+      "audience": "learners, professionals and everyday buyers looking for a structured letter format for friend resource",
+      "demand": [
+        "letter format for friend",
+        "letter template for friend",
+        "letter format for your friend",
+        "sample letter for your friend"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "letter",
+        "format",
+        "for",
+        "friend"
+      ],
+      "image_query": "letter format for friend",
+      "photo_pool": "education",
+      "vendor": "daniel-smith",
+      "topic_id": "friend-lett"
+    },
+    {
+      "slug": "tracker-for-finance-guide",
+      "title": "Tracker For Finance: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for tracker for finance",
+      "category": "Spreadsheets & Models",
+      "price": 6,
+      "format": "templates",
+      "audience": "learners, professionals and everyday buyers looking for a structured tracker for finance resource",
+      "demand": [
+        "excel template for finance tracking",
+        "google sheets template for finance tracking",
+        "tracker for finance"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "tracker",
+        "for",
+        "finance"
+      ],
+      "image_query": "tracker for finance",
+      "photo_pool": "finance",
+      "vendor": "naledi-nkosi",
+      "topic_id": "finance-track"
+    },
+    {
+      "slug": "tracker-for-orders-guide",
+      "title": "Tracker For Orders: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for tracker for orders",
+      "category": "Spreadsheets & Models",
+      "price": 6,
+      "format": "templates",
+      "audience": "learners, professionals and everyday buyers looking for a structured tracker for orders resource",
+      "demand": [
+        "excel template for order tracking",
+        "google sheets template for order tracking",
+        "tracker for orders"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "tracker",
+        "for",
+        "orders"
+      ],
+      "image_query": "tracker for orders",
+      "photo_pool": "finance",
+      "vendor": "kwame-mensah",
+      "topic_id": "ord-track"
+    },
+    {
+      "slug": "meal-plan-for-4-year-old-guide",
+      "title": "Meal Plan For 4 Year Old: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for meal plan for 4 year old",
+      "category": "Printables & Planners",
+      "price": 5,
+      "format": "workbook",
+      "audience": "learners, professionals and everyday buyers looking for a structured meal plan for 4 year old resource",
+      "demand": [
+        "meal plan for a 1 year old",
+        "meal plan for 4 year old",
+        "meal plan for 5 year old",
+        "meal plan for 3 year old"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "meal",
+        "plan",
+        "for",
+        "year"
+      ],
+      "image_query": "meal plan for 4 year old",
+      "photo_pool": "lifestyle",
+      "vendor": "ama-boateng",
+      "topic_id": "meal-old-plan-year"
+    },
+    {
+      "slug": "how-to-get-a-job-uk-guide",
+      "title": "How To Get A Job Uk: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for how to get a job uk",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "templates",
+      "audience": "learners, professionals and everyday buyers looking for a structured how to get a job uk resource",
+      "demand": [
+        "how to get a job in uk",
+        "how to get a job in the uk",
+        "how to get a job uk"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "how",
+        "get",
+        "job"
+      ],
+      "image_query": "how to get a job uk",
+      "photo_pool": "careers",
+      "vendor": "liam-anderson",
+      "topic_id": "get-job-uk"
+    },
+    {
+      "slug": "how-to-pass-guard-guide",
+      "title": "How To Pass Guard: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for how to pass guard",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "workbook",
+      "audience": "learners, professionals and everyday buyers looking for a structured how to pass guard resource",
+      "demand": [
+        "how to pass guard",
+        "how to pass k guard",
+        "how to pass x guard",
+        "how to pass z guard"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "how",
+        "pass",
+        "guard"
+      ],
+      "image_query": "how to pass guard",
+      "photo_pool": "education",
+      "vendor": "priya-sharma",
+      "topic_id": "guard-pas"
+    },
+    {
+      "slug": "past-questions-for-waec-with-answers-guide",
+      "title": "Past Questions For Waec With Answers: Complete Workbook & Templates",
+      "subtitle": "Step-by-step guide, printable checklists and worked examples for past questions for waec with answers",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "workbook",
+      "audience": "learners, professionals and everyday buyers looking for a structured past questions for waec with answers resource",
+      "demand": [
+        "past questions for waec with answers",
+        "past questions for waec 2026 with answers",
+        "past questions for waec with answers pdf"
+      ],
+      "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
+      "tags": [
+        "past",
+        "questions",
+        "for",
+        "waec"
+      ],
+      "image_query": "past questions for waec with answers",
+      "photo_pool": "education",
+      "vendor": "tunde-adeyemi",
+      "topic_id": "answ-past-question-waec"
     }
   ]
 }

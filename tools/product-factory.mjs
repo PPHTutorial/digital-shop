@@ -1123,6 +1123,22 @@ ${spec.audience.charAt(0).toUpperCase() + spec.audience.slice(1)}.
  * independent seller's storefront.
  */
 const vendorCache = new Map();
+let allHouseStores = null;
+async function listHouseStores() {
+  if (allHouseStores) return allHouseStores;
+  const rows = await sb('/rest/v1/house_stores?select=vendor_id,vendors(id,slug,display_name,status)');
+  const approved = rows.map((r) => r.vendors).filter((v) => v && v.status === 'approved');
+  const named = approved.filter((v) => v.slug !== 'xumwell-mczenith');
+  allHouseStores = named.length ? named : approved;
+  return allHouseStores;
+}
+async function pickHouseStore(slugKey) {
+  const stores = await listHouseStores();
+  if (!stores.length) return null;
+  let h = 0;
+  for (let i = 0; i < slugKey.length; i++) h = (h * 31 + slugKey.charCodeAt(i)) >>> 0;
+  return stores[h % stores.length];
+}
 async function resolveHouseStore(slug) {
   if (!slug) return null;
   if (vendorCache.has(slug)) return vendorCache.get(slug);
@@ -1192,7 +1208,7 @@ async function publishOne(spec, { draft, update = false }) {
     [row] = await sb('/rest/v1/products', {
       method: 'POST',
       headers: { prefer: 'return=representation' },
-      body: { ...fields, slug: spec.slug, is_published: !draft, published_at: draft ? null : new Date().toISOString(), vendor_id: (await resolveHouseStore(flag('vendor') || spec.vendor))?.id ?? null },
+      body: { ...fields, slug: spec.slug, is_published: !draft, published_at: draft ? null : new Date().toISOString(), vendor_id: ((flag('vendor') || spec.vendor) ? await resolveHouseStore(flag('vendor') || spec.vendor) : await pickHouseStore(spec.slug))?.id ?? null },
     });
   }
   const prev = await readJson(path.join(dir, 'published.json'), {});

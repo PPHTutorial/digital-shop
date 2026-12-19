@@ -1,8 +1,8 @@
 {
-  "name": "digistore",
+  "name": "digistorify",
   "version": "2.0.0",
   "private": true,
-  "description": "Digistorify — digital commerce storefront, admin console, and content studio for Codeink Technologies.",
+  "description": "Digistorify — Alterative to Digitore24, Digistore, Digistoreblog. A digital commerce and multi-vendor storefront, admin console, and content studio for Codeink Technologies.",
   "type": "module",
   "engines": {
     "node": ">=20.11"
@@ -21,12 +21,17 @@
     "test:integration": "node tests/integration/run.mjs",
     "verify": "npm run check && npm run test",
     "harden": "node tools/harden-pages.mjs",
-    "set-domain": "node tools/set-domain.mjs"
+    "set-domain": "node tools/set-domain.mjs",
+    "seed": "node tools/seed-test-data.mjs seed --users=1000 --allow-remote=synnepvvxpluoydkmphb --allow-prod",
+    "seed:9k": "node tools/seed-test-data.mjs seed --users=9000 --allow-remote=synnepvvxpluoydkmphb --allow-prod",
+    "seed:status": "node tools/seed-test-data.mjs status --allow-remote=synnepvvxpluoydkmphb --allow-prod",
+    "seed:purge": "node tools/seed-test-data.mjs purge --allow-remote=synnepvvxpluoydkmphb --allow-prod"
   },
   "allowScripts": {
     "supabase": true
   },
   "devDependencies": {
+    "pg": "^8.13.1",
     "supabase": "^3.6.0"
   }
 }
