@@ -516,7 +516,7 @@ export async function mountHeader() {
       <div class="main-nav-container">
         <div class="main-nav">
           <a href="./" class="brand">
-            <span class="brand-mark">D</span>
+            <span class="brand-mark"><img src="/img/brand/icon-192.png" alt="Digistorify" width="38" height="38"></span>
             <span>Digi<em>storify</em></span>
           </a>
           <form id="header-search-form" class="nav-search" role="search">
@@ -829,7 +829,7 @@ export function mountFooter() {
       <div class="grid gap-10 grid-cols-2 lg:grid-cols-6 text-sm">
         <div class="col-span-2 space-y-4 pr-4">
           <div class="flex items-center gap-3">
-            <span class="brand-mark">D</span>
+            <span class="brand-mark"><img src="/img/brand/icon-192.png" alt="Digistorify" width="38" height="38"></span>
             <div>
               <span class="text-xl font-bold tracking-tight" style="color:var(--text);font-family:var(--font-display)">Digistorify</span>
               <span class="block text-[11px] font-medium uppercase tracking-wider" style="color:var(--text-muted)">by Codeink Technologies</span>
