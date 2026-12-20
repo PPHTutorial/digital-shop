@@ -130,6 +130,7 @@ let overviewLoaded = false;
 let overviewRange = periodRange('all');
 let overviewVendorId = '';
 let overviewCategory = '';
+let overviewIncludeSeed = localStorage.getItem('adm_include_seed') !== '0';
 
 function chart(points) {
   const max = Math.max(1, ...points.map((p) => p.revenue));
@@ -187,7 +188,7 @@ function clientPeriodMetrics(range) {
     if (overviewCategory && (p.category || 'General') !== overviewCategory) return false;
     return true;
   });
-  const paid = (d.orders || []).filter((o) => o.status === 'paid' && inPeriod(o.created_at, range) && matchesFilters(o.product_id));
+  const paid = (d.orders || []).filter((o) => o.status === 'paid' && (overviewIncludeSeed || o.provider !== 'seed') && inPeriod(o.created_at, range) && matchesFilters(o.product_id));
   const byProduct = new Map();
   paid.forEach((o) => {
     const cur = byProduct.get(o.product_id) || { orders: 0, revenue: 0 };
@@ -218,7 +219,12 @@ function clientPeriodMetrics(range) {
 
 async function wireOverviewScopeFilters(categories) {
   const vendorSel = document.querySelector('#overview-vendor');
-  const catSel = document.querySelector('#overview-category');
+  const seedSel = document.querySelector('#overview-seed-mode');
+
+  if (seedSel) {
+    seedSel.value = overviewIncludeSeed ? 'include' : 'real';
+    refreshSelect(seedSel);
+  }
 
   if (catSel) {
     const names = [...new Set([
@@ -246,6 +252,13 @@ async function wireOverviewScopeFilters(categories) {
     if (catSel) {
       catSel.addEventListener('change', () => { overviewCategory = catSel.value; refreshOverviewPeriod(overviewRange); });
     }
+    if (seedSel) {
+      seedSel.addEventListener('change', () => {
+        overviewIncludeSeed = seedSel.value !== 'real';
+        localStorage.setItem('adm_include_seed', overviewIncludeSeed ? '1' : '0');
+        loadOverview(true);
+      });
+    }
   }
 }
 
@@ -254,7 +267,7 @@ async function refreshOverviewPeriod(range) {
   overviewRange = range;
   const unbounded = !range || (!range.from && !range.to);
   // The cached all-time periodMetrics is only valid when nothing narrows it.
-  if (unbounded && !overviewVendorId && !overviewCategory) {
+  if (unbounded && !overviewVendorId && !overviewCategory && overviewIncludeSeed === (dashboardData?.includeSeed !== false)) {
     paintOverview({ ...(dashboardData?.periodMetrics || {}), bounded: false });
     return;
   }
@@ -266,6 +279,7 @@ async function refreshOverviewPeriod(range) {
         to: unbounded ? null : range.to.toISOString(),
         vendorId: overviewVendorId || null,
         category: overviewCategory || null,
+        includeSeed: overviewIncludeSeed,
         overviewOnly: true,
       },
     });
@@ -459,7 +473,9 @@ async function loadPlatformAnalytics() {
 
 async function loadOverview(force = false) {
   if (overviewLoaded && !force) return;
-  const { data, error } = await supabase.functions.invoke('admin-dashboard');
+  const { data, error } = await supabase.functions.invoke('admin-dashboard', {
+    body: { includeSeed: overviewIncludeSeed },
+  });
   if (error || data?.error) {
     toast(data?.error || error?.message || 'Could not load the dashboard.', 'error');
     return;

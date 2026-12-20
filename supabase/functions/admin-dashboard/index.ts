@@ -67,6 +67,9 @@ Deno.serve(async (request) => {
     const bounded = Boolean(fromIso || toIso);
     const vendorId: string | null = typeof periodBody?.vendorId === 'string' && periodBody.vendorId ? periodBody.vendorId : null;
     const category: string | null = typeof periodBody?.category === 'string' && periodBody.category ? periodBody.category : null;
+    const includeSeed: boolean = periodBody?.includeSeed !== false;
+    const isSeedEmail = (email?: string | null) =>
+      typeof email === 'string' && (email.endsWith('@seed.example.com') || email.endsWith('@seed.test'));
 
     // Product ids the overview aggregation is confined to when a store and/or
     // category filter is active (null = no confinement).
@@ -85,6 +88,7 @@ Deno.serve(async (request) => {
     const scopedPaidOrders = async (productIds: string[] | null) => {
       if (productIds && productIds.length === 0) return [];
       let q = db.from('orders').select('amount,created_at,product_id').eq('status', 'paid');
+      if (!includeSeed) q = q.or('provider.is.null,provider.neq.seed');
       if (fromIso) q = q.gte('created_at', fromIso);
       if (toIso) q = q.lte('created_at', toIso);
       if (productIds) q = q.in('product_id', productIds);
@@ -92,12 +96,30 @@ Deno.serve(async (request) => {
       return data || [];
     };
 
+    const listRealAuthUsers = async () => {
+      const real: any[] = [];
+      for (let page = 1; ; page++) {
+        const { data } = await db.auth.admin.listUsers({ page, perPage: 1000 });
+        const batch = data?.users || [];
+        for (const u of batch) if (!isSeedEmail(u.email)) real.push(u);
+        if (batch.length < 1000) return real;
+      }
+    };
+
     const newCustomerCount = async () => {
-      let q = db.from('profiles').select('id', { count: 'exact', head: true });
-      if (fromIso) q = q.gte('created_at', fromIso);
-      if (toIso) q = q.lte('created_at', toIso);
-      const { count } = await q;
-      return count || 0;
+      if (includeSeed) {
+        let q = db.from('profiles').select('id', { count: 'exact', head: true });
+        if (fromIso) q = q.gte('created_at', fromIso);
+        if (toIso) q = q.lte('created_at', toIso);
+        const { count } = await q;
+        return count || 0;
+      }
+      const real = await listRealAuthUsers();
+      return real.filter((u) => {
+        if (fromIso && u.created_at < fromIso) return false;
+        if (toIso && u.created_at > toIso) return false;
+        return true;
+      }).length;
     };
 
     // Bucket keys spanning the window: daily up to ~13 weeks, monthly beyond.
@@ -172,15 +194,17 @@ Deno.serve(async (request) => {
     }
 
     // Default: Fetch complete dashboard data with ALL columns for full editing
+    let ordersQuery = db.from('orders').select('*, products(id, title, slug, price, currency, cover_url)');
+    if (!includeSeed) ordersQuery = ordersQuery.or('provider.is.null,provider.neq.seed');
     const [ordersResult, profilesResult, ticketsResult, productsResult, postsResult, promosResult, categoriesResult, usersResult, scopedPaid, newCustomers] = await Promise.all([
-      db.from('orders').select('*, products(id, title, slug, price, currency, cover_url)').order('created_at', { ascending: false }).limit(1000),
+      ordersQuery.order('created_at', { ascending: false }).limit(1000),
       db.from('profiles').select('*').order('created_at', { ascending: false }).limit(500),
       db.from('tickets').select('*').order('created_at', { ascending: false }).limit(100),
       db.from('products').select('*').order('created_at', { ascending: false }).limit(1000),
       db.from('blog_posts').select('*').order('created_at', { ascending: false }).limit(100),
       db.from('promo_codes').select('*').order('created_at', { ascending: false }).limit(100),
       db.from('categories').select('*').order('sort_order').order('name').limit(100),
-      db.auth.admin.listUsers({ page: 1, perPage: 1000 }),
+      includeSeed ? db.auth.admin.listUsers({ page: 1, perPage: 1000 }) : listRealAuthUsers().then((users) => ({ data: { users } })),
       scopedPaidOrders(overviewProductIds),
       newCustomerCount(),
     ]);
@@ -241,6 +265,7 @@ Deno.serve(async (request) => {
     });
 
     return json({
+      includeSeed,
       metrics: {
         revenue: paid.reduce((sum, order) => sum + Number(order.amount), 0),
         paidOrders: paid.length,

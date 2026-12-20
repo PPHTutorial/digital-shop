@@ -24,6 +24,7 @@
     "set-domain": "node tools/set-domain.mjs",
     "seed": "node tools/seed-test-data.mjs seed --users=1000 --allow-remote=synnepvvxpluoydkmphb --allow-prod",
     "seed:9k": "node tools/seed-test-data.mjs seed --users=9000 --allow-remote=synnepvvxpluoydkmphb --allow-prod",
+    "seed:engage": "node tools/seed-test-data.mjs engage --new-only --allow-remote=synnepvvxpluoydkmphb --allow-prod",
     "seed:status": "node tools/seed-test-data.mjs status --allow-remote=synnepvvxpluoydkmphb --allow-prod",
     "seed:purge": "node tools/seed-test-data.mjs purge --allow-remote=synnepvvxpluoydkmphb --allow-prod"
   },

@@ -1216,10 +1216,30 @@ async function publishOne(spec, { draft, update = false }) {
   return row;
 }
 
+async function autoEngageSeed({ slugs = [], postIds = [] } = {}) {
+  if (flag('no-engage') || (!slugs.length && !postIds.length)) return;
+  const seedUrl = (process.env.SEED_SUPABASE_URL || '').trim();
+  const seedKey = (process.env.SEED_SERVICE_KEY || '').trim();
+  if (!seedUrl || !seedKey) return;
+  try {
+    const host = new URL(seedUrl).hostname;
+    const ref = host.split('.')[0];
+    const extra = ['127.0.0.1', 'localhost', '0.0.0.0'].includes(host) ? [] : [`--allow-remote=${ref}`, '--allow-prod'];
+    const args = [path.join(ROOT, 'tools', 'seed-test-data.mjs'), 'engage', ...extra];
+    if (slugs.length) args.push(`--slug=${slugs.join(',')}`);
+    if (postIds.length) args.push(`--post-ids=${postIds.join(',')}`);
+    const { stdout } = await run(process.execPath, args, { cwd: ROOT });
+    for (const line of stdout.trim().split(/\r?\n/)) if (line) console.log(`  · seed ${line}`);
+  } catch (err) {
+    console.log(`  · seed engage skipped: ${err.message.split('\n')[0]}`);
+  }
+}
+
 async function cmdPublish() {
   serviceKey();
   const draft = !!flag('draft');
   const update = !!flag('update');
+  const newlyPublished = [];
   for (const spec of await readQueue()) {
     const dir = dirOf(spec.slug);
     if (!(await fileExists(path.join(dir, 'book.pdf')))) continue;
@@ -1233,11 +1253,13 @@ async function cmdPublish() {
     }
     try {
       const row = await publishOne(spec, { draft, update });
+      if (!update && !draft) newlyPublished.push(row.slug);
       console.log(`  ✓ ${spec.slug} — ${update ? 'updated' : draft ? 'draft' : 'live'} at ${SITE}/product/${row.slug}`);
     } catch (err) {
       console.log(`  ✗ ${spec.slug} — ${err.message.split('\n')[0]}`);
     }
   }
+  await autoEngageSeed({ slugs: newlyPublished });
 }
 
 /**
@@ -1306,8 +1328,9 @@ TAGS: <3–5 comma-separated tags>
       const html = text.split(/^---\s*$/m).slice(1).join('---').replace(/^```html?\s*|```\s*$/g, '').trim();
       if (!title || words(html) < 600) throw new Error(`unusable article (${words(html)} words)`);
       const slug = `${slugify(title)}-${Date.now().toString(36).slice(-4)}`;
-      await sb('/rest/v1/blog_posts', {
+      const [inserted] = await sb('/rest/v1/blog_posts', {
         method: 'POST',
+        headers: { prefer: 'return=representation' },
         body: {
           slug, title, excerpt, content: html, cover_url: batch.items[0].pub.coverUrl,
           status: 'published', published_at: new Date().toISOString(), tags,
@@ -1319,6 +1342,7 @@ TAGS: <3–5 comma-separated tags>
         await writeJson(path.join(dirOf(spec.slug), 'published.json'), { ...pub, blogged: slug });
       }
       console.log(`  ✓ blog "${title}" → ${SITE}/blog/${slug} (${batch.items.length} products linked)`);
+      if (inserted?.id) await autoEngageSeed({ postIds: [inserted.id] });
     } catch (err) {
       console.log(`  ✗ blog ${batch.category} — ${err.message.split('\n')[0]}`);
       if (err.quota) break;

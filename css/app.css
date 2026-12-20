@@ -3383,19 +3383,28 @@ dialog::backdrop {
    controls off-layout instead of just wrapping. Clamp the title to one line
    with an ellipsis and let it actually shrink. */
 @media (max-width: 640px) {
+  .section-nav-header {
+    align-items: flex-end;
+    gap: 12px;
+  }
+
   .section-nav-header > div:first-child {
     flex: 1 1 auto;
     min-width: 0;
   }
 
   .section-nav-header h2 {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    white-space: normal;
+    line-height: 1.2;
   }
 
   .section-nav-header > div:last-child {
     flex: none;
+    gap: 8px;
+  }
+
+  .section-nav-header .scroll-arrow-btn {
+    display: none;
   }
 }
 

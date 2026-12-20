@@ -7,7 +7,7 @@ import { AD_LISTING_COLS, stripAdListings } from './ad-listing.js';
 
 let allProducts = []; // full published catalogue — powers the category-specific rails + jumbotron counts
 let managedCategories = [];
-const RAIL_LIMIT = 10;
+const RAIL_LIMIT = 12;
 
 // ============================================================
 // Rating stars (real data only — hidden entirely when a product has no

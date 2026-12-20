@@ -2617,12 +2617,12 @@
     },
     {
       "slug": "cv-for-teacher-guide",
-      "title": "Cv For Teacher: Complete Workbook & Templates",
-      "subtitle": "Step-by-step guide, printable checklists and worked examples for cv for teacher",
+      "title": "Teacher CV Kit: Templates, Bullet Banks and Examples That Get Interviews",
+      "subtitle": "Classroom, online and newly qualified teacher CV templates with fill-in worksheets and a personal statement builder",
       "category": "Ebooks & Guides",
       "price": 6,
       "format": "templates",
-      "audience": "learners, professionals and everyday buyers looking for a structured cv for teacher resource",
+      "audience": "teachers applying for classroom, tutoring and online teaching roles in the UK and internationally, including newly qualified teachers",
       "demand": [
         "cv for a teacher",
         "cv for online teaching",
@@ -2631,22 +2631,24 @@
       ],
       "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
       "tags": [
-        "for",
-        "teacher"
+        "teacher CV",
+        "CV templates",
+        "teaching jobs",
+        "online teaching"
       ],
-      "image_query": "cv for teacher",
+      "image_query": "teacher classroom laptop writing",
       "photo_pool": "careers",
       "vendor": "daniel-smith",
       "topic_id": "cv-teach"
     },
     {
       "slug": "study-tips-for-class-guide",
-      "title": "Study Tips For Class: Complete Workbook & Templates",
-      "subtitle": "Step-by-step guide, printable checklists and worked examples for study tips for class",
+      "title": "Study Smarter in Class: A Workbook for Students Aged 10–15",
+      "subtitle": "Listening, note-taking, homework and revision routines with planners, trackers and worked examples",
       "category": "Ebooks & Guides",
       "price": 6,
       "format": "workbook",
-      "audience": "learners, professionals and everyday buyers looking for a structured study tips for class resource",
+      "audience": "middle-school and lower-secondary students (roughly classes/grades 5–9) and the parents who support them",
       "demand": [
         "study tips for class 9",
         "study tips for class 6",
@@ -2655,24 +2657,24 @@
       ],
       "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
       "tags": [
-        "study",
-        "tips",
-        "for",
-        "class"
+        "study tips",
+        "note-taking",
+        "homework",
+        "revision"
       ],
-      "image_query": "study tips for class",
+      "image_query": "student taking notes classroom",
       "photo_pool": "education",
       "vendor": "naledi-nkosi",
       "topic_id": "clas-study"
     },
     {
       "slug": "past-questions-for-bece-guide",
-      "title": "Past Questions For Bece: Complete Workbook & Templates",
-      "subtitle": "Step-by-step guide, printable checklists and worked examples for past questions for bece",
+      "title": "BECE Practice Questions & Revision Workbook (Original Questions with Answers)",
+      "subtitle": "Exam-style practice in Maths, English, Integrated Science and Social Studies, plus a revision timetable and exam-day plan",
       "category": "Ebooks & Guides",
       "price": 6,
       "format": "workbook",
-      "audience": "learners, professionals and everyday buyers looking for a structured past questions for bece resource",
+      "audience": "JHS 3 candidates in Ghana preparing for the BECE, and parents and teachers supporting them",
       "demand": [
         "past questions for bece",
         "past questions for bece 2026",
@@ -2681,24 +2683,24 @@
       ],
       "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
       "tags": [
-        "past",
-        "questions",
-        "for",
-        "bece"
+        "BECE",
+        "Ghana",
+        "JHS revision",
+        "exam practice"
       ],
-      "image_query": "past questions for bece",
+      "image_query": "african students studying classroom",
       "photo_pool": "education",
       "vendor": "kwame-mensah",
       "topic_id": "bece-past-question"
     },
     {
       "slug": "revision-questions-grade-6-guide",
-      "title": "Revision Questions Grade 6: Complete Workbook & Templates",
-      "subtitle": "Step-by-step guide, printable checklists and worked examples for revision questions grade 6",
+      "title": "Grade 6 Revision Questions with Answers",
+      "subtitle": "Maths, English and science practice with planners and trackers",
       "category": "Ebooks & Guides",
       "price": 6,
       "format": "workbook",
-      "audience": "learners, professionals and everyday buyers looking for a structured revision questions grade 6 resource",
+      "audience": "Grade 6 learners (with stretch and catch-up for Grades 5 and 7), parents and tutors",
       "demand": [
         "revision questions for grade 9",
         "revision questions for grade 8",
@@ -2707,23 +2709,24 @@
       ],
       "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
       "tags": [
-        "revision",
-        "questions",
-        "grade"
+        "grade 6",
+        "revision questions",
+        "maths practice",
+        "science practice"
       ],
-      "image_query": "revision questions grade 6",
+      "image_query": "student writing classroom worksheet",
       "photo_pool": "education",
       "vendor": "ama-boateng",
       "topic_id": "grade-question-revision"
     },
     {
       "slug": "how-to-improve-handwriting-guide",
-      "title": "How To Improve Handwriting: Complete Workbook & Templates",
-      "subtitle": "Step-by-step guide, printable checklists and worked examples for how to improve handwriting",
+      "title": "Better Handwriting in 30 Days: A Practical Guide for Adults and Teens",
+      "subtitle": "Posture, grip, letter shapes, spacing and speed drills with a 30-day practice plan and self-assessment sheets",
       "category": "Ebooks & Guides",
       "price": 5,
       "format": "guide",
-      "audience": "learners, professionals and everyday buyers looking for a structured how to improve handwriting resource",
+      "audience": "adults, teens and students who want neater, faster, more legible handwriting",
       "demand": [
         "how to improve handwriting",
         "how to improve your handwriting",
@@ -2732,23 +2735,24 @@
       ],
       "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
       "tags": [
-        "how",
-        "improve",
-        "handwriting"
+        "handwriting",
+        "penmanship",
+        "self improvement",
+        "study skills"
       ],
-      "image_query": "how to improve handwriting",
-      "photo_pool": "lifestyle",
+      "image_query": "hand writing notebook pen",
+      "photo_pool": "education",
       "vendor": "liam-anderson",
       "topic_id": "handwrit-improve"
     },
     {
       "slug": "digital-planner-macbook-guide",
-      "title": "Digital Planner Macbook: Complete Workbook & Templates",
-      "subtitle": "Step-by-step guide, printable checklists and worked examples for digital planner macbook",
+      "title": "Laptop Digital Planner System: Set Up, Plan and Stick With It",
+      "subtitle": "Choose a format, build yearly-to-daily layouts and run a weekly review on your laptop",
       "category": "Printables & Planners",
       "price": 5,
       "format": "workbook",
-      "audience": "learners, professionals and everyday buyers looking for a structured digital planner macbook resource",
+      "audience": "professionals, students and freelancers in the US, UK and Europe who want to plan digitally on a laptop (Mac or Windows)",
       "demand": [
         "digital planner for macbook",
         "digital planner for macbook free",
@@ -2757,23 +2761,24 @@
       ],
       "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
       "tags": [
-        "digital",
-        "planner",
-        "macbook"
+        "digital planner",
+        "laptop planner",
+        "productivity",
+        "planning system"
       ],
-      "image_query": "digital planner macbook",
+      "image_query": "laptop desk planner workspace",
       "photo_pool": "planning",
       "vendor": "priya-sharma",
       "topic_id": "digital-macbook-plann"
     },
     {
       "slug": "sat-prep-questions-guide",
-      "title": "Sat Prep Questions: Complete Workbook & Templates",
-      "subtitle": "Step-by-step guide, printable checklists and worked examples for sat prep questions",
+      "title": "Digital College Entrance Test Prep: Practice Questions and an 8-Week Plan",
+      "subtitle": "Original reading, writing and math practice with explanations, pacing strategy and score trackers",
       "category": "Ebooks & Guides",
       "price": 6,
       "format": "workbook",
-      "audience": "learners, professionals and everyday buyers looking for a structured sat prep questions resource",
+      "audience": "US high-school students preparing for the digital SAT, and parents supporting them",
       "demand": [
         "sat prep questions",
         "sat prep example questions",
@@ -2782,23 +2787,24 @@
       ],
       "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
       "tags": [
-        "sat",
-        "prep",
-        "questions"
+        "SAT prep",
+        "practice questions",
+        "college admissions",
+        "test prep"
       ],
-      "image_query": "sat prep questions",
+      "image_query": "high school student studying laptop",
       "photo_pool": "education",
       "vendor": "tunde-adeyemi",
       "topic_id": "prep-question-sat"
     },
     {
       "slug": "etsy-shop-tips-guide",
-      "title": "Etsy Shop Tips: Complete Workbook & Templates",
-      "subtitle": "Step-by-step guide, printable checklists and worked examples for etsy shop tips",
+      "title": "Handmade & Digital Shop Playbook: Launch and Grow a Marketplace Shop",
+      "subtitle": "Product ideas, listings, photos, pricing, policies and a 30-day launch plan",
       "category": "Ebooks & Guides",
       "price": 6,
       "format": "guide",
-      "audience": "learners, professionals and everyday buyers looking for a structured etsy shop tips resource",
+      "audience": "makers, crafters and digital-product creators in the US, UK and EU opening a shop on a handmade marketplace",
       "demand": [
         "etsy shop ideas",
         "etsy shop tips",
@@ -2807,23 +2813,24 @@
       ],
       "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
       "tags": [
-        "etsy",
-        "shop",
-        "tips"
+        "online shop",
+        "handmade business",
+        "selling crafts",
+        "side hustle"
       ],
-      "image_query": "etsy shop tips",
+      "image_query": "crafter packing handmade products",
       "photo_pool": "business",
       "vendor": "chloe-laurent",
       "topic_id": "etsy-shop"
     },
     {
       "slug": "how-to-declutter-kitchen-guide",
-      "title": "How To Declutter Kitchen: Complete Workbook & Templates",
-      "subtitle": "Step-by-step guide, printable checklists and worked examples for how to declutter kitchen",
+      "title": "The Kitchen Declutter Plan: Clear Counters and Calm Cupboards in a Weekend",
+      "subtitle": "Zone-by-zone checklists, keep-or-go rules, storage maps and a 10-minute daily reset",
       "category": "Ebooks & Guides",
       "price": 5,
       "format": "guide",
-      "audience": "learners, professionals and everyday buyers looking for a structured how to declutter kitchen resource",
+      "audience": "busy households in the US, UK and Europe with crowded kitchens",
       "demand": [
         "how to declutter kitchen",
         "how to declutter a kitchen",
@@ -2832,23 +2839,24 @@
       ],
       "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
       "tags": [
-        "how",
         "declutter",
-        "kitchen"
+        "kitchen organization",
+        "home organization",
+        "minimalism"
       ],
-      "image_query": "how to declutter kitchen",
+      "image_query": "clean organized kitchen counter",
       "photo_pool": "lifestyle",
       "vendor": "mateo-garcia",
       "topic_id": "declutt-kitchen"
     },
     {
       "slug": "how-to-declutter-house-guide",
-      "title": "How To Declutter House: Complete Workbook & Templates",
-      "subtitle": "Step-by-step guide, printable checklists and worked examples for how to declutter house",
+      "title": "Declutter Your Whole House: A Room-by-Room Plan That Sticks",
+      "subtitle": "A 30-day schedule, decision rules, room checklists and a maintenance system",
       "category": "Ebooks & Guides",
       "price": 5,
       "format": "guide",
-      "audience": "learners, professionals and everyday buyers looking for a structured how to declutter house resource",
+      "audience": "homeowners and renters in the US, UK and Europe who feel overwhelmed by stuff",
       "demand": [
         "how to declutter my house",
         "how to declutter your house",
@@ -2857,23 +2865,24 @@
       ],
       "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
       "tags": [
-        "how",
         "declutter",
-        "house"
+        "home organization",
+        "minimalism",
+        "cleaning plan"
       ],
-      "image_query": "how to declutter house",
+      "image_query": "tidy living room storage boxes",
       "photo_pool": "lifestyle",
       "vendor": "ngozi-okafor",
       "topic_id": "declutt-house"
     },
     {
       "slug": "format-of-writing-minutes-guide",
-      "title": "Format Of Writing Minutes: Complete Workbook & Templates",
-      "subtitle": "Step-by-step guide, printable checklists and worked examples for format of writing minutes",
+      "title": "Meeting Minutes Template Kit: Formats, Examples and a Step-by-Step Method",
+      "subtitle": "Formal, action, board, committee and AGM minutes templates with worked examples",
       "category": "Templates & Themes",
       "price": 6,
       "format": "templates",
-      "audience": "learners, professionals and everyday buyers looking for a structured format of writing minutes resource",
+      "audience": "secretaries, administrators, committee members, team leads and students who need to take minutes",
       "demand": [
         "template for minutes writing",
         "format for writing minutes",
@@ -2882,23 +2891,24 @@
       ],
       "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
       "tags": [
-        "format",
-        "writing",
-        "minutes"
+        "meeting minutes",
+        "minutes template",
+        "secretary",
+        "business writing"
       ],
-      "image_query": "format of writing minutes",
+      "image_query": "business meeting notes table",
       "photo_pool": "business",
       "vendor": "daniel-smith",
       "topic_id": "minut-writ"
     },
     {
       "slug": "how-to-sell-ebay-guide",
-      "title": "How To Sell Ebay: Complete Workbook & Templates",
-      "subtitle": "Step-by-step guide, printable checklists and worked examples for how to sell ebay",
+      "title": "Online Auction & Marketplace Selling Guide: List, Price, Ship and Profit",
+      "subtitle": "Sourcing, sold-price research, listing templates, photos, shipping and returns",
       "category": "Ebooks & Guides",
       "price": 6,
       "format": "guide",
-      "audience": "learners, professionals and everyday buyers looking for a structured how to sell ebay resource",
+      "audience": "beginners and part-time sellers in the US, UK and EU selling used and new items online",
       "demand": [
         "guide to selling on ebay",
         "how to sell on ebay",
@@ -2907,23 +2917,24 @@
       ],
       "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
       "tags": [
-        "how",
-        "sell",
-        "ebay"
+        "selling online",
+        "reselling",
+        "side hustle",
+        "online marketplace"
       ],
-      "image_query": "how to sell ebay",
+      "image_query": "packing parcel for shipping",
       "photo_pool": "business",
       "vendor": "naledi-nkosi",
       "topic_id": "ebay-sell"
     },
     {
       "slug": "revision-for-science-year-7-guide",
-      "title": "Revision For Science Year 7: Complete Workbook & Templates",
-      "subtitle": "Step-by-step guide, printable checklists and worked examples for revision for science year 7",
+      "title": "KS3 Science Revision Workbook: Year 7 to Year 9",
+      "subtitle": "Topic summaries, practice questions with answers and revision timetables",
       "category": "Ebooks & Guides",
       "price": 6,
       "format": "workbook",
-      "audience": "learners, professionals and everyday buyers looking for a structured revision for science year 7 resource",
+      "audience": "UK Key Stage 3 pupils (Years 7–9) and parents helping with revision",
       "demand": [
         "revision for science year 7",
         "revision for science year 8",
@@ -2932,24 +2943,24 @@
       ],
       "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
       "tags": [
+        "KS3 science",
+        "year 7 science",
         "revision",
-        "for",
-        "science",
-        "year"
+        "UK school"
       ],
-      "image_query": "revision for science year 7",
+      "image_query": "student science experiment classroom",
       "photo_pool": "education",
       "vendor": "kwame-mensah",
       "topic_id": "revision-science-year"
     },
     {
       "slug": "study-tips-for-jamb-guide",
-      "title": "Study Tips For Jamb: Complete Workbook & Templates",
-      "subtitle": "Step-by-step guide, printable checklists and worked examples for study tips for jamb",
+      "title": "JAMB UTME Study Plan: 12 Weeks to Your Best Score",
+      "subtitle": "Subject planning, CBT practice routines, timetables and an exam-day checklist",
       "category": "Ebooks & Guides",
       "price": 6,
       "format": "workbook",
-      "audience": "learners, professionals and everyday buyers looking for a structured study tips for jamb resource",
+      "audience": "Nigerian UTME candidates and the parents supporting them",
       "demand": [
         "study tips for jamb",
         "how to study for jamb",
@@ -2957,24 +2968,24 @@
       ],
       "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
       "tags": [
-        "study",
-        "tips",
-        "for",
-        "jamb"
+        "JAMB",
+        "UTME",
+        "Nigeria",
+        "exam prep"
       ],
-      "image_query": "study tips for jamb",
+      "image_query": "student studying books exam preparation",
       "photo_pool": "education",
       "vendor": "ama-boateng",
       "topic_id": "jamb-study"
     },
     {
       "slug": "how-to-study-korean-guide",
-      "title": "How To Study Korean: Complete Workbook & Templates",
-      "subtitle": "Step-by-step guide, printable checklists and worked examples for how to study korean",
+      "title": "How to Study Korean: A Self-Study Workbook from Hangul to Conversation",
+      "subtitle": "The alphabet, core grammar patterns, vocabulary systems and a weekly routine",
       "category": "Ebooks & Guides",
       "price": 6,
       "format": "workbook",
-      "audience": "learners, professionals and everyday buyers looking for a structured how to study korean resource",
+      "audience": "beginner self-learners of Korean worldwide",
       "demand": [
         "study tips for korean",
         "how to study korean",
@@ -2983,23 +2994,24 @@
       ],
       "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
       "tags": [
-        "how",
-        "study",
-        "korean"
+        "learn Korean",
+        "Hangul",
+        "language learning",
+        "self study"
       ],
-      "image_query": "how to study korean",
+      "image_query": "person writing notebook studying desk",
       "photo_pool": "education",
       "vendor": "liam-anderson",
       "topic_id": "korean-study"
     },
     {
       "slug": "schedule-appointment-for-us-visa-guide",
-      "title": "Schedule Appointment For Us Visa: Complete Workbook & Templates",
-      "subtitle": "Step-by-step guide, printable checklists and worked examples for schedule appointment for us visa",
+      "title": "US Visa Appointment Planner: Forms, Scheduling, Documents and Interview Prep",
+      "subtitle": "A step-by-step organizer for visitor, student and work visa applicants",
       "category": "Printables & Planners",
       "price": 5,
       "format": "workbook",
-      "audience": "learners, professionals and everyday buyers looking for a structured schedule appointment for us visa resource",
+      "audience": "first-time US visa applicants worldwide, including Ghana and Nigeria, preparing for a consular interview",
       "demand": [
         "schedule appointment for us visa",
         "schedule for us visa appointment",
@@ -3007,24 +3019,24 @@
       ],
       "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
       "tags": [
-        "schedule",
-        "appointment",
-        "for",
-        "visa"
+        "US visa",
+        "visa appointment",
+        "visa interview",
+        "travel planning"
       ],
-      "image_query": "schedule appointment for us visa",
+      "image_query": "passport documents travel planning",
       "photo_pool": "planning",
       "vendor": "priya-sharma",
       "topic_id": "appointment-schedule-u-visa"
     },
     {
       "slug": "meal-plan-for-diabetic-patient-guide",
-      "title": "Meal Plan For Diabetic Patient: Complete Workbook & Templates",
-      "subtitle": "Step-by-step guide, printable checklists and worked examples for meal plan for diabetic patient",
+      "title": "Diabetes-Friendly Meal Planner: Plate Method, Shopping Lists and Weekly Plans",
+      "subtitle": "Balanced plates, carb awareness, label reading and printable planners to use with your care team",
       "category": "Printables & Planners",
       "price": 5,
       "format": "workbook",
-      "audience": "learners, professionals and everyday buyers looking for a structured meal plan for diabetic patient resource",
+      "audience": "adults living with type 2 diabetes or prediabetes, and family members who cook for them (US and UK)",
       "demand": [
         "meal plan for diabetic patient",
         "meal plan for a diabetic patient",
@@ -3033,24 +3045,24 @@
       ],
       "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
       "tags": [
-        "meal",
-        "plan",
-        "for",
-        "diabetic"
+        "diabetes meal plan",
+        "healthy eating",
+        "meal planner",
+        "type 2 diabetes"
       ],
-      "image_query": "meal plan for diabetic patient",
+      "image_query": "healthy vegetables meal plate",
       "photo_pool": "lifestyle",
       "vendor": "tunde-adeyemi",
       "topic_id": "diabetic-meal-patient-plan"
     },
     {
       "slug": "how-to-pay-tax-vehicle-guide",
-      "title": "How To Pay Tax Vehicle: Complete Workbook & Templates",
-      "subtitle": "Step-by-step guide, printable checklists and worked examples for how to pay tax vehicle",
+      "title": "Vehicle Tax & Registration Organizer: Pay On Time in the UK and US",
+      "subtitle": "How vehicle taxes and renewals generally work, plus trackers so nothing lapses",
       "category": "Business & Legal Documents",
       "price": 6,
       "format": "guide",
-      "audience": "learners, professionals and everyday buyers looking for a structured how to pay tax vehicle resource",
+      "audience": "drivers in the UK and US who want to pay vehicle tax, registration and related renewals on time",
       "demand": [
         "how to pay your vehicle tax online",
         "how to pay taxes on a vehicle",
@@ -3059,24 +3071,24 @@
       ],
       "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
       "tags": [
-        "how",
-        "pay",
-        "tax",
-        "vehicle"
+        "vehicle tax",
+        "car registration",
+        "car ownership",
+        "UK drivers"
       ],
-      "image_query": "how to pay tax vehicle",
+      "image_query": "car keys documents desk",
       "photo_pool": "finance",
       "vendor": "chloe-laurent",
       "topic_id": "pay-tax-vehicle"
     },
     {
       "slug": "wedding-budget-destination-guide",
-      "title": "Wedding Budget Destination: Complete Workbook & Templates",
-      "subtitle": "Step-by-step guide, printable checklists and worked examples for wedding budget destination",
+      "title": "Destination Wedding Budget Planner: Marry Abroad Without Overspending",
+      "subtitle": "Budget builder, guest costs, vendor comparison, legal checklist and payment tracker",
       "category": "Printables & Planners",
       "price": 5,
       "format": "workbook",
-      "audience": "learners, professionals and everyday buyers looking for a structured wedding budget destination resource",
+      "audience": "couples in the US, UK and Europe planning a wedding abroad",
       "demand": [
         "budget for destination wedding",
         "wedding budget destination",
@@ -3085,23 +3097,24 @@
       ],
       "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
       "tags": [
-        "wedding",
-        "budget",
-        "destination"
+        "destination wedding",
+        "wedding budget",
+        "wedding planner",
+        "wedding abroad"
       ],
-      "image_query": "wedding budget destination",
+      "image_query": "destination wedding ceremony",
       "photo_pool": "lifestyle",
       "vendor": "mateo-garcia",
       "topic_id": "budget-destination-wedd"
     },
     {
       "slug": "study-guide-for-us-citizenship-test-guide",
-      "title": "Study Guide For Us Citizenship Test: Complete Workbook & Templates",
-      "subtitle": "Step-by-step guide, printable checklists and worked examples for study guide for us citizenship test",
+      "title": "US Citizenship Test Study Workbook: Civics, English and Interview Practice",
+      "subtitle": "Civics topics in plain English, practice drills, an 8-week plan and interview checklists",
       "category": "Ebooks & Guides",
       "price": 6,
       "format": "workbook",
-      "audience": "learners, professionals and everyday buyers looking for a structured study guide for us citizenship test resource",
+      "audience": "US naturalization applicants preparing for the civics and English tests and the interview",
       "demand": [
         "study guide for us citizenship test",
         "study guide for us citizenship test 2026",
@@ -3109,24 +3122,24 @@
       ],
       "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
       "tags": [
-        "study",
-        "guide",
-        "for",
-        "citizenship"
+        "US citizenship test",
+        "naturalization",
+        "civics test",
+        "immigration"
       ],
-      "image_query": "study guide for us citizenship test",
+      "image_query": "american flag study desk",
       "photo_pool": "education",
       "vendor": "ngozi-okafor",
       "topic_id": "citizenship-study-test-u"
     },
     {
       "slug": "how-to-study-ged-guide",
-      "title": "How To Study Ged: Complete Workbook & Templates",
-      "subtitle": "Step-by-step guide, printable checklists and worked examples for how to study ged",
+      "title": "High School Equivalency Test Study Plan: Math, Language Arts, Science and Social Studies",
+      "subtitle": "A 12-week plan, subject strategies and practice questions for adult learners",
       "category": "Ebooks & Guides",
       "price": 6,
       "format": "workbook",
-      "audience": "learners, professionals and everyday buyers looking for a structured how to study ged resource",
+      "audience": "US adults preparing for the GED or another high school equivalency test",
       "demand": [
         "how to study ged",
         "study guide for ged",
@@ -3135,23 +3148,24 @@
       ],
       "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
       "tags": [
-        "how",
-        "study",
-        "ged"
+        "GED",
+        "high school equivalency",
+        "adult education",
+        "test prep"
       ],
-      "image_query": "how to study ged",
+      "image_query": "studying library books notebook",
       "photo_pool": "education",
       "vendor": "daniel-smith",
       "topic_id": "ged-study"
     },
     {
       "slug": "cover-letter-for-journal-submission-guide",
-      "title": "Cover Letter For Journal Submission: Complete Workbook & Templates",
-      "subtitle": "Step-by-step guide, printable checklists and worked examples for cover letter for journal submission",
+      "title": "Journal Submission Cover Letter Templates: Examples for Every Manuscript Type",
+      "subtitle": "Research, review, resubmission and response-to-reviewers templates with checklists",
       "category": "Templates & Themes",
       "price": 6,
       "format": "templates",
-      "audience": "learners, professionals and everyday buyers looking for a structured cover letter for journal submission resource",
+      "audience": "early-career researchers, graduate students and academics submitting manuscripts to peer-reviewed journals",
       "demand": [
         "cover letter for journal submission",
         "cover letter for journal submission example",
@@ -3160,24 +3174,24 @@
       ],
       "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
       "tags": [
-        "cover",
-        "letter",
-        "for",
-        "journal"
+        "cover letter",
+        "journal submission",
+        "academic writing",
+        "research publishing"
       ],
-      "image_query": "cover letter for journal submission",
+      "image_query": "scientist research paper manuscript",
       "photo_pool": "education",
       "vendor": "naledi-nkosi",
       "topic_id": "cov-journal-lett-submission"
     },
     {
       "slug": "starting-a-small-business-from-home-uk-guide",
-      "title": "Starting A Small Business From Home Uk: Complete Workbook & Templates",
-      "subtitle": "Step-by-step guide, printable checklists and worked examples for starting a small business from home uk",
+      "title": "Start a Small Business from Home in the UK: A Step-by-Step Workbook",
+      "subtitle": "Idea testing, sole trader vs limited company, HMRC registration, home-working checks and first customers",
       "category": "Ebooks & Guides",
       "price": 6,
       "format": "guide",
-      "audience": "learners, professionals and everyday buyers looking for a structured starting a small business from home uk resource",
+      "audience": "people in the UK starting a home-based business or side business",
       "demand": [
         "starting a small business from home uk",
         "how to start a small business uk from home",
@@ -3185,24 +3199,24 @@
       ],
       "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
       "tags": [
-        "starting",
-        "small",
-        "business",
-        "from"
+        "UK small business",
+        "home business",
+        "sole trader",
+        "start a business"
       ],
-      "image_query": "starting a small business from home uk",
+      "image_query": "home office small business laptop",
       "photo_pool": "business",
       "vendor": "kwame-mensah",
       "topic_id": "busines-from-home-small-start-uk"
     },
     {
       "slug": "baby-shower-ideas-guide",
-      "title": "Baby Shower Ideas: Complete Workbook & Templates",
-      "subtitle": "Step-by-step guide, printable checklists and worked examples for baby shower ideas",
+      "title": "Baby Shower Planning Guide: Themes, Games, Menus and Printable Checklists",
+      "subtitle": "Budget planner, guest list, theme and food ideas, game instructions and a timeline",
       "category": "Ebooks & Guides",
       "price": 5,
       "format": "guide",
-      "audience": "learners, professionals and everyday buyers looking for a structured baby shower ideas resource",
+      "audience": "friends, family and parents-to-be hosting a baby shower in the US, UK or anywhere",
       "demand": [
         "ideas for a baby shower",
         "ideas for baby shower",
@@ -3211,23 +3225,24 @@
       ],
       "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
       "tags": [
-        "baby",
-        "shower",
-        "ideas"
+        "baby shower",
+        "party planning",
+        "baby shower games",
+        "event checklist"
       ],
-      "image_query": "baby shower ideas",
+      "image_query": "baby shower pastel balloons",
       "photo_pool": "lifestyle",
       "vendor": "ama-boateng",
       "topic_id": "baby-show"
     },
     {
       "slug": "christmas-gift-planner-guide",
-      "title": "Christmas Gift Planner: Complete Workbook & Templates",
-      "subtitle": "Step-by-step guide, printable checklists and worked examples for christmas gift planner",
+      "title": "Christmas Gift Planner: Budget, Lists and Trackers for a Stress-Free Season",
+      "subtitle": "Gift budget, recipient lists, idea banks, order trackers and a next-year planner",
       "category": "Printables & Planners",
       "price": 5,
       "format": "workbook",
-      "audience": "learners, professionals and everyday buyers looking for a structured christmas gift planner resource",
+      "audience": "families and individuals in the US, UK and Europe who want to plan gifts without overspending",
       "demand": [
         "christmas gift planner",
         "christmas gift planner template",
@@ -3236,11 +3251,12 @@
       ],
       "must_include": "clear step-by-step framework, printable checklists, fill-in worksheets, worked examples, common mistakes to avoid, and quick-reference summary tables",
       "tags": [
-        "christmas",
-        "gift",
-        "planner"
+        "christmas planner",
+        "gift planner",
+        "holiday budget",
+        "christmas printable"
       ],
-      "image_query": "christmas gift planner",
+      "image_query": "christmas presents wrapping ribbon",
       "photo_pool": "lifestyle",
       "vendor": "liam-anderson",
       "topic_id": "christma-gift-plann"
