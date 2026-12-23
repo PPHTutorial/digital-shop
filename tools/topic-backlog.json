@@ -1,6 +1,6 @@
 {
  "_doc": "Deduplicated search-demand topics for the Digistorify product factory. Managed by tools/topic-backlog.mjs — statuses: new | planned | used | rejected. Do not hand-edit statuses.",
- "updated": "2026-12-23T11:38:41.745Z",
+ "updated": "2026-12-23T13:21:15.337Z",
  "topics": [
   {
    "id": "nclex-study",
@@ -62721,8 +62721,9 @@
     "ng"
    ],
    "score": 9.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "slug": "chore-charts-for-kids-printable"
   },
   {
    "id": "budget-list-wedd",
@@ -193957,8 +193958,9 @@
     "ng"
    ],
    "score": 7.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "slug": "ramadan-2027-planner-family-kit"
   },
   {
    "id": "plann-revision",
@@ -447467,8 +447469,9 @@
     "us"
    ],
    "score": 5.2,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "slug": "printable-planner-stickers"
   },
   {
    "id": "budget-ireland-wedd",
