@@ -3831,9 +3831,19 @@
       "price": 6,
       "format": "workbook",
       "audience": "US and UK Christians, small groups and Bible study leaders working through the letter to the Romans",
-      "demand": ["study guide for romans", "how to study romans", "study guide for romans 1"],
+      "demand": [
+        "study guide for romans",
+        "how to study romans",
+        "study guide for romans 1"
+      ],
       "must_include": "context of the letter, outline, 16 chapter sessions with summary, key verses (references only, readers use their own translation), observation/interpretation/application questions, group leader notes, journaling worksheets; present major interpretive views fairly without denominational attacks",
-      "tags": ["bible study", "romans", "small group", "christian journal", "scripture study"],
+      "tags": [
+        "bible study",
+        "romans",
+        "small group",
+        "christian journal",
+        "scripture study"
+      ],
       "image_query": "open bible notebook study table",
       "photo_pool": "education",
       "vendor": "xumwell-mczenith",
@@ -3847,9 +3857,20 @@
       "price": 7,
       "format": "guide",
       "audience": "US patients and families facing a large hospital or medical bill",
-      "demand": ["how to negotiate down a hospital bill", "how to negotiate hospital bill down", "how to negotiate hospital bills down", "how to negotiate your hospital bill down"],
+      "demand": [
+        "how to negotiate down a hospital bill",
+        "how to negotiate hospital bill down",
+        "how to negotiate hospital bills down",
+        "how to negotiate your hospital bill down"
+      ],
       "must_include": "itemized bill and EOB review, common billing errors, insurance appeals, financial assistance/charity care applications, prompt-pay and payment plan negotiation, call scripts, letter templates, call log; tell readers to confirm rights with their insurer, the hospital, their state and official federal sources; do not state fees, percentages or legal thresholds as fact",
-      "tags": ["medical bills", "hospital bill", "negotiation scripts", "health insurance", "personal finance"],
+      "tags": [
+        "medical bills",
+        "hospital bill",
+        "negotiation scripts",
+        "health insurance",
+        "personal finance"
+      ],
       "image_query": "calculator bills paperwork desk",
       "photo_pool": "finance",
       "vendor": "xumwell-mczenith",
@@ -3863,9 +3884,20 @@
       "price": 6,
       "format": "workbook",
       "audience": "US registered nurses, new graduate nurses and LPNs preparing for hospital, clinic and residency interviews",
-      "demand": ["nurse interview tips", "nurse interview examples", "nurse interview guide", "how to interview a nurse"],
+      "demand": [
+        "nurse interview tips",
+        "nurse interview examples",
+        "nurse interview guide",
+        "how to interview a nurse"
+      ],
       "must_include": "question bank by theme, STAR method, clinical scenario answers framed around escalation and policy, new-grad and experienced variants, questions to ask, panel interviews, follow-up email; remind readers to follow their facility's protocols and scope of practice",
-      "tags": ["nursing", "interview questions", "new grad nurse", "star method", "career"],
+      "tags": [
+        "nursing",
+        "interview questions",
+        "new grad nurse",
+        "star method",
+        "career"
+      ],
       "image_query": "nurse scrubs hospital corridor",
       "photo_pool": "careers",
       "vendor": "xumwell-mczenith",
@@ -3879,9 +3911,20 @@
       "price": 9,
       "format": "templates",
       "audience": "US and UK small business owners, managers and operations staff documenting how work gets done",
-      "demand": ["standard operating procedure format in word", "standard operating procedure format", "standard operating procedure example", "standard operating procedure template"],
+      "demand": [
+        "standard operating procedure format in word",
+        "standard operating procedure format",
+        "standard operating procedure example",
+        "standard operating procedure template"
+      ],
       "must_include": "SOP formats (step list, hierarchical, flowchart, checklist), document control header, writing method, testing with a new person, review cycle, 12 templates (opening/closing, customer complaint, refund, onboarding, social media posting, inventory count, cash handling, cleaning, IT password reset, order fulfilment, supplier ordering, incident report); note that regulated industries must follow their regulator's requirements",
-      "tags": ["sop template", "standard operating procedure", "small business", "operations", "process documentation"],
+      "tags": [
+        "sop template",
+        "standard operating procedure",
+        "small business",
+        "operations",
+        "process documentation"
+      ],
       "image_query": "team training checklist office",
       "photo_pool": "business",
       "vendor": "xumwell-mczenith",
@@ -3895,9 +3938,20 @@
       "price": 5,
       "format": "workbook",
       "audience": "US households with overflowing closets, from walk-ins to small reach-ins",
-      "demand": ["how to declutter closet", "how to declutter your closet", "how to declutter a closet", "how to declutter my closet"],
+      "demand": [
+        "how to declutter closet",
+        "how to declutter your closet",
+        "how to declutter a closet",
+        "how to declutter my closet"
+      ],
       "must_include": "prep, the empty-and-sort method, keep/donate/sell/repair decision rules, sentimental items, kids' closets, shared closets, seasonal rotation, storage and hanger layout, maintenance routine, inventory worksheets",
-      "tags": ["declutter", "closet organization", "wardrobe", "home organization", "minimalism"],
+      "tags": [
+        "declutter",
+        "closet organization",
+        "wardrobe",
+        "home organization",
+        "minimalism"
+      ],
       "image_query": "clothes hanging rack wardrobe",
       "photo_pool": "lifestyle",
       "vendor": "xumwell-mczenith",
@@ -3911,9 +3965,20 @@
       "price": 5,
       "format": "workbook",
       "audience": "US homeowners and renters whose garage has become a storage room",
-      "demand": ["how to declutter a garage", "how to declutter garage", "how to declutter the garage", "how to declutter your garage"],
+      "demand": [
+        "how to declutter a garage",
+        "how to declutter garage",
+        "how to declutter the garage",
+        "how to declutter your garage"
+      ],
       "must_include": "planning, zones, sorting categories, safe disposal of paint/chemicals/batteries (check local rules), selling and donating, shelving and wall storage, car-fits plan, seasonal maintenance, safety warnings for lifting and chemicals",
-      "tags": ["declutter", "garage organization", "home organization", "storage ideas", "spring cleaning"],
+      "tags": [
+        "declutter",
+        "garage organization",
+        "home organization",
+        "storage ideas",
+        "spring cleaning"
+      ],
       "image_query": "garage storage shelves tools",
       "photo_pool": "lifestyle",
       "vendor": "xumwell-mczenith",
@@ -3927,9 +3992,21 @@
       "price": 7,
       "format": "guide",
       "audience": "US first-time travelers planning 7 to 14 days in Japan",
-      "demand": ["guide to japan travel", "tips for japan travel", "tips for traveling to japan", "travel guide for japan", "travel guide to japan"],
+      "demand": [
+        "guide to japan travel",
+        "tips for japan travel",
+        "tips for traveling to japan",
+        "travel guide for japan",
+        "travel guide to japan"
+      ],
       "must_include": "when to go, sample 7/10/14-day routes, regions overview, rail and transit basics, accommodation types, etiquette, food ordering, money and payments, connectivity, packing, budget worksheet with example figures only; tell readers to confirm entry requirements, passes and prices with official sources; no stated prices as fact",
-      "tags": ["japan travel", "travel planner", "itinerary", "first trip", "asia travel"],
+      "tags": [
+        "japan travel",
+        "travel planner",
+        "itinerary",
+        "first trip",
+        "asia travel"
+      ],
       "image_query": "japan street temple travel",
       "photo_pool": "lifestyle",
       "vendor": "xumwell-mczenith",
@@ -3943,9 +4020,19 @@
       "price": 9,
       "format": "templates",
       "audience": "small-team project leads, freelancers and coordinators who manage projects in Excel or Google Sheets",
-      "demand": ["excel template for project management", "google sheet template for project management", "google sheets template for project management"],
+      "demand": [
+        "excel template for project management",
+        "google sheet template for project management",
+        "google sheets template for project management"
+      ],
       "must_include": "workbook structure, column layouts, data validation, conditional formatting, formulas for status/overdue/progress, Gantt-style timeline with conditional formatting, RAID log, budget tracker, weekly status report, stakeholder and RACI sheet, worked example project",
-      "tags": ["project management", "excel template", "google sheets", "gantt chart", "task tracker"],
+      "tags": [
+        "project management",
+        "excel template",
+        "google sheets",
+        "gantt chart",
+        "task tracker"
+      ],
       "image_query": "project team planning laptop whiteboard",
       "photo_pool": "business",
       "vendor": "xumwell-mczenith",
@@ -3959,9 +4046,19 @@
       "price": 6,
       "format": "templates",
       "audience": "international students and migrants preparing the writing section of an academic English language test",
-      "demand": ["template for writing task 1", "format for writing task 2", "template for writing task 2"],
+      "demand": [
+        "template for writing task 1",
+        "format for writing task 2",
+        "template for writing task 2"
+      ],
       "must_include": "task 1 report structures (line, bar, table, pie, process, map), task 2 essay types (opinion, discussion, problem-solution, advantages-disadvantages, two-part), paragraph templates, phrase banks, original model answers, self-marking checklist using general criteria, common errors, timing plan; not affiliated with any test owner; tell readers to check the official test information",
-      "tags": ["writing task 2", "english test", "essay templates", "academic writing", "study abroad"],
+      "tags": [
+        "writing task 2",
+        "english test",
+        "essay templates",
+        "academic writing",
+        "study abroad"
+      ],
       "image_query": "student writing essay exam desk",
       "photo_pool": "education",
       "vendor": "xumwell-mczenith",
@@ -3975,9 +4072,19 @@
       "price": 7,
       "format": "workbook",
       "audience": "US beginners with no investing experience",
-      "demand": ["beginners guide to investing in stocks", "beginners guide to stocks and investing", "how to invest in stocks for beginners"],
+      "demand": [
+        "beginners guide to investing in stocks",
+        "beginners guide to stocks and investing",
+        "how to invest in stocks for beginners"
+      ],
       "must_include": "emergency fund first, stocks vs funds vs ETFs, risk and diversification, account types in general terms, order types, dollar-cost averaging, fees to look for, simple portfolio examples labelled example, behavioral mistakes, record keeping; prominent warning: education only, not financial advice, investing involves risk of loss, confirm tax rules with the IRS or a qualified professional; no named brokers",
-      "tags": ["investing", "stocks", "beginner investor", "index funds", "personal finance"],
+      "tags": [
+        "investing",
+        "stocks",
+        "beginner investor",
+        "index funds",
+        "personal finance"
+      ],
       "image_query": "person checking stock chart laptop",
       "photo_pool": "finance",
       "vendor": "xumwell-mczenith",
@@ -3991,9 +4098,19 @@
       "price": 6,
       "format": "workbook",
       "audience": "US workers in their 20s to 40s opening or improving a Roth IRA",
-      "demand": ["how to invest in a roth ira", "how to invest in roth ira", "how to invest in your roth ira"],
+      "demand": [
+        "how to invest in a roth ira",
+        "how to invest in roth ira",
+        "how to invest in your roth ira"
+      ],
       "must_include": "what a Roth IRA is, Roth vs traditional in general terms, eligibility and limits (tell readers to check current IRS figures; do not state limits), opening an account, funding vs investing, target-date and index fund options, asset allocation examples, rebalancing, withdrawal rules overview with IRS warning, records; no named providers",
-      "tags": ["roth ira", "retirement", "investing", "personal finance", "tax-advantaged"],
+      "tags": [
+        "roth ira",
+        "retirement",
+        "investing",
+        "personal finance",
+        "tax-advantaged"
+      ],
       "image_query": "couple planning retirement savings laptop",
       "photo_pool": "finance",
       "vendor": "xumwell-mczenith",
@@ -4007,9 +4124,20 @@
       "price": 7,
       "format": "workbook",
       "audience": "UK homeowners selling a home in England and Wales (with notes for Scotland and Northern Ireland)",
-      "demand": ["how to sell a house", "how to sell house", "how to sell my house", "how to sell your house"],
+      "demand": [
+        "how to sell a house",
+        "how to sell house",
+        "how to sell my house",
+        "how to sell your house"
+      ],
       "must_include": "timeline, valuations, choosing an estate agent vs online agent vs auction, preparing and staging, required documents and property information forms, viewings, offers and chains, conveyancing steps, exchange and completion, moving checklist; tell readers to confirm legal requirements with a conveyancer/solicitor and GOV.UK; do not state fees or timescales as fact",
-      "tags": ["selling a house", "uk property", "estate agent", "conveyancing", "moving home"],
+      "tags": [
+        "selling a house",
+        "uk property",
+        "estate agent",
+        "conveyancing",
+        "moving home"
+      ],
       "image_query": "house for sale sign street",
       "photo_pool": "finance",
       "vendor": "xumwell-mczenith",
@@ -4023,9 +4151,18 @@
       "price": 6,
       "format": "workbook",
       "audience": "Ghana and Nigeria applicants preparing for a US B1/B2 visitor visa interview",
-      "demand": ["interview questions for us tourist visa", "sample questions for us tourist visa interview"],
+      "demand": [
+        "interview questions for us tourist visa",
+        "sample questions for us tourist visa interview"
+      ],
       "must_include": "how the interview works in general terms, question themes (purpose, ties, finances, travel history, itinerary, sponsor), honesty-first answer frameworks, practice drills, document organisation, what to do after a refusal; prominent warning: not legal advice, never misrepresent, confirm requirements with the official US embassy/consulate website and travel.state.gov; no fees or wait times",
-      "tags": ["us visa", "visa interview", "b1 b2", "travel", "ghana nigeria"],
+      "tags": [
+        "us visa",
+        "visa interview",
+        "b1 b2",
+        "travel",
+        "ghana nigeria"
+      ],
       "image_query": "african traveller passport airport",
       "photo_pool": "careers",
       "vendor": "xumwell-mczenith",
@@ -4039,9 +4176,19 @@
       "price": 6,
       "format": "workbook",
       "audience": "US high school students in grades 9 to 12 (and their parents)",
-      "demand": ["study tips for high school", "study tips for high schoolers", "how to study in high school"],
+      "demand": [
+        "study tips for high school",
+        "study tips for high schoolers",
+        "how to study in high school"
+      ],
       "must_include": "weekly planning, note-taking methods, active recall and spaced practice, subject-specific strategies, test prep timeline, homework and procrastination, phones and focus, sleep and wellbeing (general), working with teachers, finals plan, trackers and worksheets",
-      "tags": ["study tips", "high school", "study skills", "test prep", "students"],
+      "tags": [
+        "study tips",
+        "high school",
+        "study skills",
+        "test prep",
+        "students"
+      ],
       "image_query": "teenager studying desk laptop",
       "photo_pool": "education",
       "vendor": "xumwell-mczenith",
@@ -4055,9 +4202,19 @@
       "price": 6,
       "format": "workbook",
       "audience": "UK first-year undergraduates and students starting university",
-      "demand": ["study tips for university", "how to study in university", "how to study in the university"],
+      "demand": [
+        "study tips for university",
+        "how to study in university",
+        "how to study in the university"
+      ],
       "must_include": "how university study differs, timetable and independent hours, lectures and seminars, reading lists, note systems, essays and referencing basics, academic integrity, revision and exams, using office hours and support services, wellbeing and money basics, term planner worksheets",
-      "tags": ["university", "study skills", "fresher", "undergraduate", "revision"],
+      "tags": [
+        "university",
+        "study skills",
+        "fresher",
+        "undergraduate",
+        "revision"
+      ],
       "image_query": "university students library studying",
       "photo_pool": "education",
       "vendor": "xumwell-mczenith",
@@ -4071,9 +4228,19 @@
       "price": 6,
       "format": "guide",
       "audience": "US high school and college students who take notes but struggle to study from them",
-      "demand": ["how to study notes", "study tips for notes", "how to study your notes"],
+      "demand": [
+        "how to study notes",
+        "study tips for notes",
+        "how to study your notes"
+      ],
       "must_include": "same-day review, cleaning up notes, condensing to one-page summaries, turning notes into questions, Cornell cue columns, flashcards from notes, blurting, spaced review calendar, studying notes for different test types, group review, fixing bad or missing notes, trackers and worksheets",
-      "tags": ["study tips", "note taking", "active recall", "students", "exam prep"],
+      "tags": [
+        "study tips",
+        "note taking",
+        "active recall",
+        "students",
+        "exam prep"
+      ],
       "image_query": "student reviewing notebook notes desk",
       "photo_pool": "education",
       "vendor": "xumwell-mczenith",
@@ -4087,9 +4254,19 @@
       "price": 5,
       "format": "guide",
       "audience": "UK secondary, sixth-form and university students with an exam tomorrow (or in a few days)",
-      "demand": ["how to study night before exam", "study tips for night before exam", "how to study the night before the exam"],
+      "demand": [
+        "how to study night before exam",
+        "study tips for night before exam",
+        "how to study the night before the exam"
+      ],
       "must_include": "triage of topics, a timed evening plan, active recall in short blocks, past-paper questions, formula and quote sheets, when to stop, sleep and caffeine basics (general, not medical), exam-morning routine, bag checklist, handling panic in the exam hall, 3-day and 1-day versions, plus how to avoid needing this next time",
-      "tags": ["exam revision", "last minute revision", "exam tips", "students", "uk"],
+      "tags": [
+        "exam revision",
+        "last minute revision",
+        "exam tips",
+        "students",
+        "uk"
+      ],
       "image_query": "exam revision flashcards highlighter",
       "photo_pool": "education",
       "vendor": "xumwell-mczenith",
@@ -4103,9 +4280,19 @@
       "price": 7,
       "format": "workbook",
       "audience": "adults anywhere who feel stuck or scattered and want a clear plan for the next 1-5 years",
-      "demand": ["plan for life", "plan for your life", "how to plan a life"],
+      "demand": [
+        "plan for life",
+        "plan for your life",
+        "how to plan a life"
+      ],
       "must_include": "life audit wheel, values discovery, vision writing, ten life areas (health, money, career, relationships, learning, home, fun, contribution, etc.), 5-year/1-year/90-day goals, habits, quarterly review, handling setbacks and changing plans, worksheets for every step",
-      "tags": ["life planning", "goal setting", "personal development", "vision", "workbook"],
+      "tags": [
+        "life planning",
+        "goal setting",
+        "personal development",
+        "vision",
+        "workbook"
+      ],
       "image_query": "person journaling planning notebook coffee",
       "photo_pool": "planning",
       "vendor": "xumwell-mczenith",
@@ -4119,9 +4306,19 @@
       "price": 7,
       "format": "workbook",
       "audience": "UK homeowners planning a new or refitted kitchen",
-      "demand": ["how to plan a kitchen", "plan for kitchen", "how to plan a new kitchen"],
+      "demand": [
+        "how to plan a kitchen",
+        "plan for kitchen",
+        "how to plan a new kitchen"
+      ],
       "must_include": "needs and wish list, work triangle and zones, layout types, measuring guide, budget planner in £ with example figures labelled as examples, choosing units/worktops/flooring/lighting, appliance checklist, getting and comparing quotes, trades sequence, living without a kitchen, snagging list; warning: building regs, gas and electrical work must use qualified/registered trades — confirm with local building control; no prices stated as fact",
-      "tags": ["kitchen renovation", "kitchen planner", "home improvement", "uk", "budget"],
+      "tags": [
+        "kitchen renovation",
+        "kitchen planner",
+        "home improvement",
+        "uk",
+        "budget"
+      ],
       "image_query": "modern kitchen renovation interior",
       "photo_pool": "planning",
       "vendor": "xumwell-mczenith",
@@ -4135,9 +4332,19 @@
       "price": 5,
       "format": "workbook",
       "audience": "busy adults and students anywhere who want calmer, more productive days",
-      "demand": ["plan for day", "plan for the day", "how to plan a day"],
+      "demand": [
+        "plan for day",
+        "plan for the day",
+        "how to plan a day"
+      ],
       "must_include": "why daily plans fail, brain dump, choosing top 3, time blocking, energy mapping, buffers, planning for shift workers and parents, paper vs digital, evening shutdown, weekly review link, troubleshooting, many daily page templates",
-      "tags": ["daily planner", "time blocking", "productivity", "planning", "printable"],
+      "tags": [
+        "daily planner",
+        "time blocking",
+        "productivity",
+        "planning",
+        "printable"
+      ],
       "image_query": "daily planner desk morning coffee",
       "photo_pool": "planning",
       "vendor": "xumwell-mczenith",
@@ -4151,9 +4358,19 @@
       "price": 7,
       "format": "templates",
       "audience": "new and growing video creators on any platform, any country",
-      "demand": ["ideas for youtube videos", "ideas for videos on youtube", "template for youtube video"],
+      "demand": [
+        "ideas for youtube videos",
+        "ideas for videos on youtube",
+        "template for youtube video"
+      ],
       "must_include": "idea generation methods, 250 numbered video ideas grouped by format and niche, title and thumbnail-text brainstorm, hook formulas, script and outline templates, series planning, content calendar, idea scoring, repurposing; no claims about any platform's algorithm stated as fact, no view or income promises",
-      "tags": ["video ideas", "content creator", "video script", "content calendar", "creators"],
+      "tags": [
+        "video ideas",
+        "content creator",
+        "video script",
+        "content calendar",
+        "creators"
+      ],
       "image_query": "content creator filming camera home studio",
       "photo_pool": "creative",
       "vendor": "xumwell-mczenith",
@@ -4167,9 +4384,19 @@
       "price": 7,
       "format": "workbook",
       "audience": "adult English learners worldwide (intermediate and lower) studying on their own",
-      "demand": ["how to learn english", "how to learn good english", "tips for how to learn english"],
+      "demand": [
+        "how to learn english",
+        "how to learn good english",
+        "tips for how to learn english"
+      ],
       "must_include": "self-assessment of level, daily 30-60 minute routine, vocabulary system, listening with free materials, shadowing and speaking practice alone, pronunciation basics, grammar priorities, writing practice, finding conversation partners safely, 12-week plan, progress trackers, common mistakes tables",
-      "tags": ["learn english", "english speaking", "esl", "self study", "vocabulary"],
+      "tags": [
+        "learn english",
+        "english speaking",
+        "esl",
+        "self study",
+        "vocabulary"
+      ],
       "image_query": "english dictionary language learning",
       "photo_pool": "education",
       "vendor": "xumwell-mczenith",
@@ -4183,9 +4410,19 @@
       "price": 7,
       "format": "workbook",
       "audience": "US households carrying credit card, personal loan or other consumer debt",
-      "demand": ["how to save money to pay off debt", "how to save money and pay off debt", "how to pay off debt and save money"],
+      "demand": [
+        "how to save money to pay off debt",
+        "how to save money and pay off debt",
+        "how to pay off debt and save money"
+      ],
       "must_include": "save-or-pay decision framework, starter emergency fund, spending audit, cutting fixed bills, food and subscription savings, extra income ideas, where freed-up money goes, snowball vs avalanche briefly, staying motivated, avoiding new debt; all figures labelled examples; warning: general education, not financial advice — talk to a nonprofit credit counselor or qualified advisor; no named lenders' rates",
-      "tags": ["pay off debt", "save money", "budgeting", "emergency fund", "personal finance"],
+      "tags": [
+        "pay off debt",
+        "save money",
+        "budgeting",
+        "emergency fund",
+        "personal finance"
+      ],
       "image_query": "couple reviewing bills budget kitchen table",
       "photo_pool": "finance",
       "vendor": "xumwell-mczenith",
@@ -4199,9 +4436,19 @@
       "price": 5,
       "format": "workbook",
       "audience": "US young adults aged 18-25: students, first jobbers and people moving out",
-      "demand": ["budget worksheet for young adults", "budget worksheet for young adults pdf", "budget worksheet for young adults excel"],
+      "demand": [
+        "budget worksheet for young adults",
+        "budget worksheet for young adults pdf",
+        "budget worksheet for young adults excel"
+      ],
       "must_include": "understanding a paycheck (gross vs net, deductions in general terms), monthly budget worksheet, 50/30/20 and zero-based options, irregular income, first apartment costs, credit card basics, saving goals, debt and student loans in general terms, monthly review, many worksheets; figures labelled examples; not financial advice",
-      "tags": ["budget worksheet", "young adults", "first budget", "money basics", "printable"],
+      "tags": [
+        "budget worksheet",
+        "young adults",
+        "first budget",
+        "money basics",
+        "printable"
+      ],
       "image_query": "young adult budgeting laptop apartment",
       "photo_pool": "finance",
       "vendor": "xumwell-mczenith",
@@ -4215,9 +4462,19 @@
       "price": 6,
       "format": "workbook",
       "audience": "US middle school students in grades 6-8 and the parents who help them",
-      "demand": ["study tips for middle school students", "study guide for middle school students", "study tips for middle school students pdf"],
+      "demand": [
+        "study tips for middle school students",
+        "study guide for middle school students",
+        "study tips for middle school students pdf"
+      ],
       "must_include": "binder and backpack organization, planner use, homework routine, simple note-taking, flashcards and self-quizzing, test prep countdown, reading for understanding, asking teachers for help, screens and focus, managing big projects, parent tips, kid-friendly worksheets and checklists",
-      "tags": ["middle school", "study skills", "homework", "organization", "students"],
+      "tags": [
+        "middle school",
+        "study skills",
+        "homework",
+        "organization",
+        "students"
+      ],
       "image_query": "child homework pencil worksheet",
       "photo_pool": "education",
       "vendor": "xumwell-mczenith",
@@ -4231,9 +4488,19 @@
       "price": 5,
       "format": "guide",
       "audience": "US teens and adults preparing for a learner's permit or driver knowledge test",
-      "demand": ["study guide for permit test", "how to study for permit test", "study guide for your permit test"],
+      "demand": [
+        "study guide for permit test",
+        "how to study for permit test",
+        "study guide for your permit test"
+      ],
       "must_include": "how knowledge tests are generally structured, getting your official state handbook, 7-day and 14-day study plans, chapter-by-chapter note method, sign and signal memorization techniques, number facts flashcards (reader fills from their handbook), right-of-way reasoning, practice question method, test-day checklist, after you pass; warning: rules, ages, documents and fees vary by state — always use the official state DMV/handbook; do not state any specific state rule, fee or number",
-      "tags": ["permit test", "drivers ed", "learners permit", "dmv test", "teen drivers"],
+      "tags": [
+        "permit test",
+        "drivers ed",
+        "learners permit",
+        "dmv test",
+        "teen drivers"
+      ],
       "image_query": "teen learner driver car steering wheel",
       "photo_pool": "education",
       "vendor": "xumwell-mczenith",
@@ -4247,9 +4514,18 @@
       "price": 6,
       "format": "templates",
       "audience": "applicants in Ghana, Nigeria and elsewhere preparing a supporting cover letter for a UK visa application",
-      "demand": ["cover letter for uk visa", "cover letter for a uk visa"],
+      "demand": [
+        "cover letter for uk visa",
+        "cover letter for a uk visa"
+      ],
       "must_include": "what a supporting cover letter is and is not, structure, tone, matching every claim to evidence, sample letters for visitor (tourism, family visit, business), study and sponsor letters, employer leave letter, document index template, common mistakes, honesty; prominent warning: not legal or immigration advice, never misrepresent, confirm requirements on the official GOV.UK website or with a regulated immigration adviser; no fees or processing times",
-      "tags": ["uk visa", "cover letter", "visitor visa", "visa application", "ghana nigeria"],
+      "tags": [
+        "uk visa",
+        "cover letter",
+        "visitor visa",
+        "visa application",
+        "ghana nigeria"
+      ],
       "image_query": "african applicant writing letter laptop documents",
       "photo_pool": "careers",
       "vendor": "xumwell-mczenith",
@@ -4263,9 +4539,19 @@
       "price": 5,
       "format": "templates",
       "audience": "job seekers in Ghana and Nigeria (and anywhere) applying for administrative assistant, office assistant and receptionist roles",
-      "demand": ["cover letter for administrative assistant", "cover letter for administrative assistant examples", "cover letter for a administrative assistant"],
+      "demand": [
+        "cover letter for administrative assistant",
+        "cover letter for administrative assistant examples",
+        "cover letter for a administrative assistant"
+      ],
       "must_include": "what admin hiring managers look for, decoding job adverts, structure, opening lines bank, skills phrase bank (scheduling, filing, customer service, software in generic terms), 10+ full example letters (entry-level, school leaver, NYSP/NSS graduate, experienced, receptionist, office manager, career changer, email application), email body versions, checklist, follow-up message",
-      "tags": ["cover letter", "administrative assistant", "job application", "office jobs", "templates"],
+      "tags": [
+        "cover letter",
+        "administrative assistant",
+        "job application",
+        "office jobs",
+        "templates"
+      ],
       "image_query": "african office administrator desk computer",
       "photo_pool": "careers",
       "vendor": "xumwell-mczenith",
@@ -4279,9 +4565,19 @@
       "price": 6,
       "format": "templates",
       "audience": "UK law students, graduates, paralegals and legal secretaries applying to law firms",
-      "demand": ["cover letter for law firm", "cover letter for law firms", "cover letter for a law firm"],
+      "demand": [
+        "cover letter for law firm",
+        "cover letter for law firms",
+        "cover letter for a law firm"
+      ],
       "must_include": "what firms assess, researching a firm without inventing facts, why this firm/why law/why you structure, commercial awareness paragraph, evidencing skills, sample letters (vacation scheme, training contract, SQE route paralegal, legal secretary, legal assistant, in-house, career changer, speculative), proofreading checklist, attention-to-detail traps; do not name real firms with invented details",
-      "tags": ["law firm", "cover letter", "training contract", "paralegal", "uk legal jobs"],
+      "tags": [
+        "law firm",
+        "cover letter",
+        "training contract",
+        "paralegal",
+        "uk legal jobs"
+      ],
       "image_query": "law graduate writing application office",
       "photo_pool": "careers",
       "vendor": "xumwell-mczenith",
@@ -4295,9 +4591,19 @@
       "price": 5,
       "format": "templates",
       "audience": "aspiring virtual assistants in Nigeria, Ghana and worldwide with no formal VA experience",
-      "demand": ["cover letter for virtual assistant with no experience", "cover letter for virtual assistant no experience", "cover letter for a virtual assistant with no experience"],
+      "demand": [
+        "cover letter for virtual assistant with no experience",
+        "cover letter for virtual assistant no experience",
+        "cover letter for a virtual assistant with no experience"
+      ],
       "must_include": "what clients look for, transferable skills mapping, building proof (sample tasks, mini portfolio), cover letter structure, short proposal vs long letter, 12+ examples by niche (admin, inbox, social media, ecommerce support, customer service, research, bookkeeping support), handling time zones and internet reliability honestly, scam warning signs, follow-up messages; no income promises",
-      "tags": ["virtual assistant", "cover letter", "remote work", "freelance", "no experience"],
+      "tags": [
+        "virtual assistant",
+        "cover letter",
+        "remote work",
+        "freelance",
+        "no experience"
+      ],
       "image_query": "african woman working remotely laptop home",
       "photo_pool": "freelance",
       "vendor": "xumwell-mczenith",
@@ -4311,9 +4617,19 @@
       "price": 8,
       "format": "templates",
       "audience": "US small business owners, team leads and new project coordinators running projects in a spreadsheet",
-      "demand": ["excel project tracker template", "excel template for project tracking", "google sheets template for project tracking"],
+      "demand": [
+        "excel project tracker template",
+        "excel template for project tracking",
+        "google sheets template for project tracking"
+      ],
       "must_include": "project charter, work breakdown, task tracker column layout with formulas explained in generic spreadsheet terms, status and priority keys, timeline/Gantt-style layout and conditional formatting steps, RAID log, budget tracker, resource plan, weekly status report, meeting notes and decisions log, close-out review; works in any spreadsheet app; no trademarks in title",
-      "tags": ["project tracker", "spreadsheet template", "project management", "gantt chart", "small business"],
+      "tags": [
+        "project tracker",
+        "spreadsheet template",
+        "project management",
+        "gantt chart",
+        "small business"
+      ],
       "image_query": "team project planning whiteboard office",
       "photo_pool": "business",
       "vendor": "xumwell-mczenith",
@@ -4327,9 +4643,19 @@
       "price": 5,
       "format": "templates",
       "audience": "US households and individuals juggling monthly bills, subscriptions and irregular payments",
-      "demand": ["google sheets bill tracker", "excel template for bill tracking", "google sheets template for bill tracking"],
+      "demand": [
+        "google sheets bill tracker",
+        "excel template for bill tracking",
+        "google sheets template for bill tracking"
+      ],
       "must_include": "bill inventory, monthly tracker layout, due-date calendar, paycheck-to-bill mapping, autopay checklist, subscriptions audit, annual and irregular bills, sinking funds for bills, spreadsheet setup steps with formulas in generic terms, late-payment recovery steps, negotiation scripts; figures labelled examples; no named companies' fees",
-      "tags": ["bill tracker", "budget printable", "monthly bills", "spreadsheet", "money organization"],
+      "tags": [
+        "bill tracker",
+        "budget printable",
+        "monthly bills",
+        "spreadsheet",
+        "money organization"
+      ],
       "image_query": "person paying bills laptop calculator home",
       "photo_pool": "finance",
       "vendor": "xumwell-mczenith",
@@ -4343,9 +4669,19 @@
       "price": 5,
       "format": "guide",
       "audience": "shy or out-of-practice young men in the US and UK who want to talk to women confidently and respectfully",
-      "demand": ["how to start a conversation with a girl", "how to start a conversation with a girl online", "how to start a good conversation with a girl"],
+      "demand": [
+        "how to start a conversation with a girl",
+        "how to start a conversation with a girl online",
+        "how to start a good conversation with a girl"
+      ],
       "must_include": "mindset and nerves, consent and respect, reading context and signals, situational openers by setting, online opener principles and examples, keeping the conversation going (questions, threading, sharing), humour, avoiding common mistakes, handling rejection gracefully, asking for a number or date, practice drills; no manipulation or pickup tactics",
-      "tags": ["conversation starters", "dating advice", "confidence", "social skills", "online dating"],
+      "tags": [
+        "conversation starters",
+        "dating advice",
+        "confidence",
+        "social skills",
+        "online dating"
+      ],
       "image_query": "young couple talking coffee shop",
       "photo_pool": "lifestyle",
       "vendor": "xumwell-mczenith",
@@ -4359,9 +4695,19 @@
       "price": 6,
       "format": "guide",
       "audience": "UK GCSE and A-level Business students (and first-year business undergraduates)",
-      "demand": ["how to study business studies", "study tips for business studies", "how to study business"],
+      "demand": [
+        "how to study business studies",
+        "study tips for business studies",
+        "how to study business"
+      ],
       "must_include": "how business exams reward knowledge, application, analysis and evaluation in general terms, building a topic map, key calculations practice (with example numbers), learning definitions, using case studies and context, chains of reasoning, evaluation phrases, extended-response planning, keeping up with business news, revision timetable; tell readers to check their own exam board specification; no invented exam board rules",
-      "tags": ["business studies", "gcse business", "a level business", "revision", "exam technique"],
+      "tags": [
+        "business studies",
+        "gcse business",
+        "a level business",
+        "revision",
+        "exam technique"
+      ],
       "image_query": "business charts graphs analysis paper",
       "photo_pool": "business",
       "vendor": "xumwell-mczenith",
@@ -4375,9 +4721,19 @@
       "price": 6,
       "format": "guide",
       "audience": "US college students, adult learners and professionals studying for courses or certifications",
-      "demand": ["how to study to retain information", "how to study and retain information", "study tips for retaining information"],
+      "demand": [
+        "how to study to retain information",
+        "how to study and retain information",
+        "study tips for retaining information"
+      ],
       "must_include": "why we forget (in general terms), encoding vs retrieval, retrieval practice formats, spacing schedules, interleaving, elaboration and self-explanation, concrete examples and dual coding, memory palace and mnemonics, sleep, attention and multitasking (general), reading textbooks to remember, retention plan and trackers; describe research findings generally without invented statistics",
-      "tags": ["memory", "study tips", "retrieval practice", "spaced repetition", "learning"],
+      "tags": [
+        "memory",
+        "study tips",
+        "retrieval practice",
+        "spaced repetition",
+        "learning"
+      ],
       "image_query": "college student studying flashcards library",
       "photo_pool": "education",
       "vendor": "xumwell-mczenith",
@@ -4391,9 +4747,19 @@
       "price": 4,
       "format": "templates",
       "audience": "US families and individuals who want faster, cheaper grocery trips",
-      "demand": ["printable grocery list", "google sheets template for grocery list", "google docs template for grocery list"],
+      "demand": [
+        "printable grocery list",
+        "google sheets template for grocery list",
+        "google docs template for grocery list"
+      ],
       "must_include": "master grocery list by aisle, weekly meal planner, pantry/fridge/freezer inventory, staples restock list, budget per trip worksheet, price book, list for special diets and allergies (general), batch cooking list, shopping with kids, digital setup steps in any doc/sheet app; figures labelled examples; no named stores' prices",
-      "tags": ["grocery list", "meal planner", "printable", "save money", "family organization"],
+      "tags": [
+        "grocery list",
+        "meal planner",
+        "printable",
+        "save money",
+        "family organization"
+      ],
       "image_query": "grocery shopping list kitchen counter vegetables",
       "photo_pool": "lifestyle",
       "vendor": "xumwell-mczenith",
@@ -4407,9 +4773,19 @@
       "price": 5,
       "format": "templates",
       "audience": "UK employees resigning from a job (also useful in Ireland)",
-      "demand": ["template for resignation letter", "template for letter of resignation", "letter template for resignation"],
+      "demand": [
+        "template for resignation letter",
+        "template for letter of resignation",
+        "letter template for resignation"
+      ],
       "must_include": "before you resign checklist, checking your contract's notice period, structure, 20 templates (standard, short notice, immediate with reason, new job, relocation, career change, return to study, health reasons, retirement, part-time request instead, rescinding, email versions, apprentice/temp), telling your manager, handover plan, counter-offers, references, final pay questions; warning: general information, not legal advice — check your contract and ACAS guidance or a qualified adviser",
-      "tags": ["resignation letter", "notice period", "career change", "uk jobs", "templates"],
+      "tags": [
+        "resignation letter",
+        "notice period",
+        "career change",
+        "uk jobs",
+        "templates"
+      ],
       "image_query": "office worker writing letter desk",
       "photo_pool": "careers",
       "vendor": "xumwell-mczenith",
@@ -4423,9 +4799,19 @@
       "price": 5,
       "format": "guide",
       "audience": "young adults in Nigeria and Ghana planning a first date (in person or after meeting online)",
-      "demand": ["ideas for a first date", "tips for a first date", "tips for first date"],
+      "demand": [
+        "ideas for a first date",
+        "tips for a first date",
+        "tips for first date"
+      ],
       "must_include": "choosing the right date for the person, 60+ ideas by budget (₦/GH₵ examples labelled as examples) and setting, planning logistics, who pays conversations, what to wear, conversation topics and questions, reading interest, safety for online matches (meet in public, tell a friend, own transport), respectful behaviour and consent, handling awkwardness, following up, worksheets",
-      "tags": ["first date", "dating tips", "date ideas", "relationships", "nigeria ghana"],
+      "tags": [
+        "first date",
+        "dating tips",
+        "date ideas",
+        "relationships",
+        "nigeria ghana"
+      ],
       "image_query": "african couple first date restaurant",
       "photo_pool": "lifestyle",
       "vendor": "xumwell-mczenith",
@@ -4439,9 +4825,19 @@
       "price": 5,
       "format": "templates",
       "audience": "managers, teachers, landlords and colleagues in the UK and Ireland asked to write a reference (and people requesting one)",
-      "demand": ["template for reference letter", "template for a reference letter", "letter template for reference"],
+      "demand": [
+        "template for reference letter",
+        "template for a reference letter",
+        "letter template for reference"
+      ],
       "must_include": "when to agree or decline, accuracy and fairness, factual vs full references, structure, phrase banks by quality, 16+ templates (employment, short factual, manager, colleague, academic, personal character, tenancy/landlord, volunteer, childcare, apprentice, student placement, email versions), requesting a reference kit, checklist; warning: references must be accurate and fair — check your organisation's policy and seek HR or legal advice if unsure",
-      "tags": ["reference letter", "employment reference", "character reference", "templates", "uk"],
+      "tags": [
+        "reference letter",
+        "employment reference",
+        "character reference",
+        "templates",
+        "uk"
+      ],
       "image_query": "manager writing reference letter office",
       "photo_pool": "careers",
       "vendor": "xumwell-mczenith",
@@ -4455,13 +4851,357 @@
       "price": 5,
       "format": "templates",
       "audience": "US small business owners, HR staff and employees who need a verification of employment letter",
-      "demand": ["template for employment verification letter", "letter template for employment verification", "template letter for verification of employment"],
+      "demand": [
+        "template for employment verification letter",
+        "letter template for employment verification",
+        "template letter for verification of employment"
+      ],
       "must_include": "what verification letters contain, employee consent and privacy, what not to include, structure, 12+ templates (standard, with salary, without salary, mortgage/loan, rental, visa/immigration support, former employee, part-time, contractor confirmation, self-employed self-declaration, email reply), request form, internal log, checklist; warning: general information — follow company policy, applicable privacy rules and get legal/HR advice; lenders and agencies may require their own forms",
-      "tags": ["employment verification", "hr templates", "proof of employment", "small business", "letters"],
+      "tags": [
+        "employment verification",
+        "hr templates",
+        "proof of employment",
+        "small business",
+        "letters"
+      ],
       "image_query": "hr manager office paperwork",
       "photo_pool": "business",
       "vendor": "xumwell-mczenith",
       "topic_id": "employment-lett-verification"
+    },
+    {
+      "slug": "christmas-gift-tags-wrapping-paper",
+      "title": "Christmas Gift Tags and Wrapping Paper to Print",
+      "subtitle": "128 tags in eight designs, plus six sheets of patterned paper",
+      "category": "Printables & Planners",
+      "price": 4,
+      "format": "pack",
+      "audience": "anyone wrapping gifts at home, and small sellers packing orders",
+      "demand": [
+        "christmas gift tags printable",
+        "printable christmas wrapping paper"
+      ],
+      "tags": [
+        "gift tags",
+        "wrapping paper",
+        "christmas printable",
+        "gift wrapping"
+      ],
+      "seo_title": "Christmas Gift Tags Printable + Wrapping Paper (PDF)",
+      "short": "Forgot tags? Print 128 of them tonight. Eight illustrated designs with space for names, plus six sheets of matching wrapping paper.",
+      "vendor": "xumwell-mczenith"
+    },
+    {
+      "slug": "last-minute-christmas-gift-vouchers",
+      "title": "Last-Minute Christmas Gift Vouchers: 24 to Print and Fill In",
+      "subtitle": "Written promises, blank tickets and an envelope to fold",
+      "category": "Printables & Planners",
+      "price": 4,
+      "format": "pack",
+      "audience": "partners, parents, children and friends who ran out of time",
+      "demand": [
+        "last minute christmas gifts",
+        "printable gift voucher",
+        "christmas coupons for him and her"
+      ],
+      "tags": [
+        "gift voucher",
+        "last minute gift",
+        "christmas coupons",
+        "printable gift"
+      ],
+      "seo_title": "Last-Minute Christmas Gift Vouchers to Print (24 Designs)",
+      "short": "Breakfast in bed, a night off, dinner cooked for you. Print one of 24 illustrated vouchers, add two names and a date, and you have a real gift.",
+      "vendor": "xumwell-mczenith"
+    },
+    {
+      "slug": "christmas-colouring-book",
+      "title": "Christmas Colouring Book: 24 Pages to Print",
+      "subtitle": "Big bold pictures for children, a few detailed ones for grown-ups",
+      "category": "Printables & Planners",
+      "price": 4,
+      "format": "pack",
+      "audience": "parents, teachers, Sunday schools and anyone with children in the house this week",
+      "demand": [
+        "christmas colouring pages",
+        "printable christmas coloring book",
+        "christmas coloring pages for kids"
+      ],
+      "tags": [
+        "colouring book",
+        "coloring pages",
+        "christmas kids",
+        "printable activity"
+      ],
+      "seo_title": "Christmas Colouring Book PDF: 24 Printable Coloring Pages",
+      "short": "24 hand-drawn-style Christmas colouring pages: Santa, angel, palm trees, robin, village, drum and more. Print once or a hundred times.",
+      "vendor": "xumwell-mczenith"
+    },
+    {
+      "slug": "christmas-party-games-printable",
+      "title": "Christmas Party Games to Print: Bingo, Quiz, Charades and More",
+      "subtitle": "Ten games for families, offices and church groups",
+      "category": "Printables & Planners",
+      "price": 5,
+      "format": "pack",
+      "audience": "hosts, teachers, office organisers and youth leaders",
+      "demand": [
+        "christmas party games printable",
+        "christmas bingo printable",
+        "christmas trivia questions and answers",
+        "office christmas party games"
+      ],
+      "tags": [
+        "party games",
+        "christmas bingo",
+        "christmas trivia",
+        "charades",
+        "family games"
+      ],
+      "seo_title": "Christmas Party Games Printable: Bingo, Trivia, Charades",
+      "short": "Ten ready-to-print Christmas games: 30 picture bingo cards, a 36-question quiz with answers, charades, would you rather, word search and more.",
+      "vendor": "xumwell-mczenith"
+    },
+    {
+      "slug": "letter-to-santa-nice-list-kit",
+      "title": "Letter to Santa and Nice List Kit",
+      "subtitle": "Letters both ways, a certificate, envelopes and Christmas Eve notes",
+      "category": "Templates & Themes",
+      "price": 4,
+      "format": "pack",
+      "audience": "parents, grandparents and teachers of children who still believe",
+      "demand": [
+        "letter from santa template",
+        "letter to santa printable",
+        "nice list certificate"
+      ],
+      "tags": [
+        "letter to santa",
+        "letter from santa",
+        "nice list",
+        "christmas eve"
+      ],
+      "seo_title": "Letter to Santa + Letter from Santa Printable Kit (PDF)",
+      "short": "Everything for Christmas Eve: two letters to Santa, two replies from him, a Nice List certificate, envelopes, reindeer food labels and a snack note.",
+      "vendor": "xumwell-mczenith",
+      "topic_id": "christma-fath-lett"
+    },
+    {
+      "slug": "christmas-carol-songbook-large-print",
+      "title": "Christmas Carol Songbook in Large Print",
+      "subtitle": "20 carols, an order of service and tips for leading the singing",
+      "category": "Ebooks & Guides",
+      "price": 4,
+      "format": "pack",
+      "audience": "churches, schools, care homes, families and street carol groups",
+      "demand": [
+        "christmas carol lyrics printable",
+        "large print christmas carols",
+        "carol service order of service template"
+      ],
+      "tags": [
+        "christmas carols",
+        "song book",
+        "carol service",
+        "large print",
+        "church"
+      ],
+      "seo_title": "Christmas Carols Large Print Songbook PDF: 20 Carol Lyrics",
+      "short": "Twenty traditional carols, one to a page in large, clear type. With an order of service to fill in and advice for leading people who do not usually sing.",
+      "vendor": "xumwell-mczenith"
+    },
+    {
+      "slug": "christmas-table-menus-place-cards",
+      "title": "Christmas Table Set: Menus, Place Cards and Food Labels",
+      "subtitle": "Three matching designs, with labels for jollof as well as turkey",
+      "category": "Templates & Themes",
+      "price": 5,
+      "format": "pack",
+      "audience": "anyone hosting Christmas lunch, a buffet or an office party",
+      "demand": [
+        "christmas menu template",
+        "christmas place cards printable",
+        "food labels for buffet printable"
+      ],
+      "tags": [
+        "christmas menu",
+        "place cards",
+        "food labels",
+        "christmas dinner",
+        "table setting"
+      ],
+      "seo_title": "Christmas Menu Template, Place Cards & Food Labels to Print",
+      "short": "Dress the table in an evening: three matching sets of menus, place cards and signs, plus 32 food labels from jollof and waakye to roast turkey and mince pies.",
+      "vendor": "xumwell-mczenith",
+      "topic_id": "menu-xma"
+    },
+    {
+      "slug": "christmas-shop-signs-sale-posters",
+      "title": "Christmas Shop Signs and Sale Posters",
+      "subtitle": "16 window signs and 24 price tags for small businesses",
+      "category": "Marketing & Ad Creatives",
+      "price": 5,
+      "format": "pack",
+      "audience": "shops, salons, food sellers, market stalls and home businesses",
+      "demand": [
+        "christmas sale poster",
+        "christmas opening hours sign template",
+        "shop closed for christmas sign"
+      ],
+      "tags": [
+        "sale poster",
+        "shop sign",
+        "christmas sale",
+        "small business",
+        "price tags"
+      ],
+      "seo_title": "Christmas Sale Posters & Shop Signs to Print (16 Designs)",
+      "short": "Bold A4 signs for the season: sale, last orders, open Boxing Day, closed for Christmas, hampers, mobile money, delivery and New Year sale. Plus 24 price tags.",
+      "vendor": "xumwell-mczenith"
+    },
+    {
+      "slug": "christmas-hamper-business-kit-ghana-nigeria",
+      "title": "Hamper Business Kit for Ghana and Nigeria",
+      "subtitle": "Pricing, proposal letter, quotation, order form and WhatsApp scripts in Word",
+      "category": "Business & Legal Documents",
+      "price": 7,
+      "format": "pack",
+      "audience": "people selling Christmas and New Year hampers from home, a shop or WhatsApp",
+      "demand": [
+        "hamper business in ghana",
+        "christmas hamper proposal letter",
+        "hamper price list template"
+      ],
+      "tags": [
+        "hamper business",
+        "christmas hampers",
+        "ghana",
+        "nigeria",
+        "business templates"
+      ],
+      "seo_title": "Hamper Business Kit: Price List, Proposal & Order Form (Word)",
+      "short": "Price hampers so you keep a profit, pitch to companies and collect the balance. An editable Word kit with a price calculator, proposal letter, quotation, order form and 10 WhatsApp messages.",
+      "vendor": "xumwell-mczenith"
+    },
+    {
+      "slug": "new-years-eve-2027-party-pack",
+      "title": "New Year's Eve 2027 Party Pack",
+      "subtitle": "Countdown signs, big 2027 numbers, bingo, props and prediction cards",
+      "category": "Printables & Planners",
+      "price": 5,
+      "format": "pack",
+      "audience": "hosts, families and church groups seeing in 2027",
+      "demand": [
+        "new years eve games printable",
+        "new years eve bingo",
+        "2027 photo booth props",
+        "new year predictions cards"
+      ],
+      "tags": [
+        "new years eve",
+        "2027",
+        "party games",
+        "photo props",
+        "countdown"
+      ],
+      "seo_title": "New Year's Eve 2027 Party Printables: Bingo, Props, Countdown",
+      "short": "Fill the hours before midnight: 10-to-1 countdown signs, wall-size 2027 numbers, ten bingo cards, photo props, prediction cards and a watch night page.",
+      "vendor": "xumwell-mczenith"
+    },
+    {
+      "slug": "2027-illustrated-wall-calendar",
+      "title": "2027 Illustrated Wall Calendar",
+      "subtitle": "Twelve bright pictures with room to write",
+      "category": "Printables & Planners",
+      "price": 5,
+      "format": "pack",
+      "audience": "homes, kitchens, classrooms and small offices",
+      "demand": [
+        "2027 calendar printable",
+        "printable wall calendar 2027",
+        "2027 monthly calendar pdf"
+      ],
+      "tags": [
+        "2027 calendar",
+        "wall calendar",
+        "monthly calendar",
+        "printable calendar"
+      ],
+      "seo_title": "2027 Calendar Printable: Illustrated Monthly Wall Calendar PDF",
+      "short": "A calendar you will want to look at. Twelve original illustrations, Monday-start months with space to write, a whole-year page and a birthday list.",
+      "vendor": "xumwell-mczenith"
+    },
+    {
+      "slug": "2027-savings-challenge-christmas-budget-printables",
+      "title": "2027 Savings Challenges and Christmas Budget Sheets",
+      "subtitle": "Pay for next Christmas before it comes",
+      "category": "Printables & Planners",
+      "price": 5,
+      "format": "pack",
+      "audience": "families, workers and traders who want January to hurt less next time",
+      "demand": [
+        "52 week savings challenge 2027",
+        "100 envelope challenge printable",
+        "christmas budget planner",
+        "monthly budget printable"
+      ],
+      "tags": [
+        "savings challenge",
+        "2027 budget",
+        "52 week challenge",
+        "100 envelopes",
+        "christmas budget"
+      ],
+      "seo_title": "52-Week Savings Challenge 2027 + Christmas Budget Printables",
+      "short": "Colour in your savings for 2027: two 52-week challenges, 100 envelopes, a pay-for-Christmas tracker, plus gift, monthly, bill and debt sheets. Any currency.",
+      "vendor": "xumwell-mczenith",
+      "topic_id": "budget-christma-plann"
+    },
+    {
+      "slug": "christmas-wall-art-print-set",
+      "title": "Christmas Wall Art: 12 Illustrated Prints",
+      "subtitle": "From a folk-pattern tree to a palm at sunset",
+      "category": "Printables & Planners",
+      "price": 6,
+      "format": "pack",
+      "audience": "homes, shops, churches and offices that want decoration without the tinsel",
+      "demand": [
+        "christmas wall art printable",
+        "christmas prints for wall",
+        "african christmas decor"
+      ],
+      "tags": [
+        "christmas wall art",
+        "printable art",
+        "christmas decor",
+        "posters"
+      ],
+      "seo_title": "Christmas Wall Art Printable: 12 Illustrated Prints (PDF)",
+      "short": "Twelve bold Christmas prints in one palette, sharp from postcard to poster size. Hang three together or fill a wall. Some can stay up all year.",
+      "vendor": "xumwell-mczenith"
+    },
+    {
+      "slug": "christmas-new-year-ai-image-prompts",
+      "title": "60 Christmas and New Year AI Image Prompts",
+      "subtitle": "Backdrops, product shots, cards, food, sale posters and New Year scenes",
+      "category": "AI Prompts & Models",
+      "price": 4,
+      "format": "pack",
+      "audience": "small shops, creators and designers who need festive pictures quickly",
+      "demand": [
+        "christmas ai image prompts",
+        "ai prompts for christmas product photography",
+        "new year ai prompts"
+      ],
+      "tags": [
+        "ai prompts",
+        "image prompts",
+        "christmas marketing",
+        "product photography"
+      ],
+      "seo_title": "60 Christmas AI Image Prompts for Shops and Creators (PDF)",
+      "short": "Sixty ready-to-paste prompts for festive images, written to avoid the shiny AI look: product shots, backdrops, cards, food, sale posters and New Year scenes.",
+      "vendor": "xumwell-mczenith"
     }
   ]
 }

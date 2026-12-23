@@ -385,6 +385,7 @@ async function cmdGenerate() {
   const all = await readQueue();
   const todo = [];
   for (const spec of all) {
+    if (spec.format === 'pack') continue; // designed packs are built by hand, never by a text model
     if (!(await fileExists(path.join(dirOf(spec.slug), 'content.md')))) todo.push(spec);
   }
   const models = await freeModels();
@@ -1154,8 +1155,12 @@ async function resolveHouseStore(slug) {
 async function publishOne(spec, { draft, update = false }) {
   const dir = dirOf(spec.slug);
   const meta = await readJson(path.join(dir, 'meta.json'), {});
-  const md = await readFile(path.join(dir, 'content.md'), 'utf8');
-  const pdf = path.join(dir, 'book.pdf');
+  // format "pack": a designed product (printables, signs, Word kits). It brings its
+  // own listing.md and may deliver a file type other than PDF via meta.file/fileType.
+  const pack = spec.format === 'pack';
+  const md = await readFile(path.join(dir, pack ? 'listing.md' : 'content.md'), 'utf8');
+  const ext = (pack && meta.fileType) || 'pdf';
+  const pdf = path.join(dir, (pack && meta.file) || 'book.pdf');
 
   const existing = await sb(`/rest/v1/products?select=id,vendor_id,is_published,published_at&slug=eq.${encodeURIComponent(spec.slug)}`);
   const updating = existing.length > 0;
@@ -1173,16 +1178,16 @@ async function publishOne(spec, { draft, update = false }) {
   if (meta.pdfBytes > cap) throw new Error(`PDF is ${meta.pdfBytes} bytes, over the ${cap}-byte product file cap`);
 
   const stamp = Date.now();
-  const filePath = `files/${stamp}-${spec.slug}.pdf`;
-  await upload('books', filePath, pdf, 'application/pdf');
+  const filePath = `files/${stamp}-${spec.slug}.${ext}`;
+  await upload('books', filePath, pdf, ext === 'docx' ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' : 'application/pdf');
   const coverUrl = await upload('product-images', `covers/${stamp}-${spec.slug}.png`, path.join(dir, 'cover.png'), 'image/png');
   const gallery = []; // the product page already leads with cover_url
   for (let k = 1; k <= (meta.previews || 0); k += 1) {
     gallery.push(await upload('product-images', `gallery/${stamp}-${spec.slug}-${k}.png`, path.join(dir, `preview-${k}.png`), 'image/png'));
   }
 
-  const description = listingMarkdown(spec, md, meta);
-  const shortDescription = `${spec.subtitle}. ${meta.pages}-page PDF with ${meta.worksheets} worksheets, ${meta.tables} tables and worked examples.`;
+  const description = pack ? md : listingMarkdown(spec, md, meta);
+  const shortDescription = pack ? spec.short : `${spec.subtitle}. ${meta.pages}-page PDF with ${meta.worksheets} worksheets, ${meta.tables} tables and worked examples.`;
   const fields = {
     title: spec.title,
     category: spec.category,
@@ -1193,12 +1198,12 @@ async function publishOne(spec, { draft, update = false }) {
     cover_url: coverUrl,
     gallery_urls: gallery,
     file_path: filePath,
-    file_type: 'pdf',
+    file_type: ext,
     file_size_bytes: meta.pdfBytes,
     license_type: 'single-seat',
-    delivery_note: `${spec.title} — ${meta.pages}-page PDF, delivered instantly to your Digistorify vault.`,
+    delivery_note: `${spec.title} — ${meta.pages}-page ${ext === 'docx' ? 'Word document' : 'PDF'}, delivered instantly to your Digistorify vault.`,
     tags: spec.tags || [],
-    seo: { title: `${spec.title} — ${spec.subtitle}`.slice(0, 70), description: shortDescription.slice(0, 160) },
+    seo: { title: (spec.seo_title || `${spec.title} — ${spec.subtitle}`).slice(0, 70), description: shortDescription.slice(0, 160) },
   };
   let row;
   if (updating) {

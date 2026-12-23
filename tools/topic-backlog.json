@@ -1,6 +1,6 @@
 {
  "_doc": "Deduplicated search-demand topics for the Digistorify product factory. Managed by tools/topic-backlog.mjs — statuses: new | planned | used | rejected. Do not hand-edit statuses.",
- "updated": "2026-12-23T09:03:55.389Z",
+ "updated": "2026-12-23T11:38:41.745Z",
  "topics": [
   {
    "id": "nclex-study",
@@ -159391,8 +159391,9 @@
     "ng"
    ],
    "score": 7.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "slug": "2027-savings-challenge-christmas-budget-printables"
   },
   {
    "id": "christma-plann-trail-wedd",
@@ -173005,8 +173006,9 @@
     "ng"
    ],
    "score": 7.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "slug": "christmas-table-menus-place-cards"
   },
   {
    "id": "thumbnail-youtube",
@@ -177755,8 +177757,9 @@
     "ng"
    ],
    "score": 7.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "slug": "letter-to-santa-nice-list-kit"
   },
   {
    "id": "deposit-gifted-lett",
