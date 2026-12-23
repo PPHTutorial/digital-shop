@@ -134,7 +134,8 @@ function renderInfo() {
 
   // Products live at /product/<slug> — pin the canonical there (otherwise
   // Google folds every product into /product) and expose Product/Offer
-  // structured data. prerender.mjs writes the same tags into the static file.
+  // structured data. prerender.mjs writes fuller JSON-LD into the static file,
+  // so only add it here when that is absent — two Product blocks conflict.
   const productUrl = `${SITE_ORIGIN}/product/${encodeURIComponent(product.slug || product.id)}`;
   setCanonical(productUrl);
   const descMeta = document.querySelector('meta[name="description"]');
@@ -143,7 +144,8 @@ function renderInfo() {
   document.querySelector('meta[property="og:description"]')?.setAttribute('content', product.short_description || '');
   document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', `${product.title} | Digistorify`);
   document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', product.short_description || '');
-  setJsonLd({
+  const prerendered = document.querySelector('#pd-content')?.dataset.prerendered === 'true';
+  if (!prerendered) setJsonLd({
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.title,

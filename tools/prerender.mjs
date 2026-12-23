@@ -270,7 +270,20 @@ function renderPost(shell, post) {
    Product  ->  product/<slug>.html
    ========================================================================== */
 
+/** Short description, or a plain-text excerpt of the full one when it's blank. */
+function productSummary(p) {
+  if (p.short_description?.trim()) return p.short_description;
+  const text = String(p.description ?? '')
+    .replace(/^#{1,6}\s+.*$/gm, '')                // headings
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')       // links -> their text
+    .replace(/[*`]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim() || p.title;
+  return text.length <= 160 ? text : `${text.slice(0, 159).replace(/\s+\S*$/, '')}…`;
+}
+
 function renderProduct(shell, p) {
+  const summary = productSummary(p);
   const clean = `${SITE}/product/${encodeURIComponent(p.slug)}`;
   const price = `${p.currency} ${Number(p.price).toFixed(2)}`;
   const hasDiscount = p.original_price && Number(p.original_price) > Number(p.price);
@@ -278,7 +291,7 @@ function renderProduct(shell, p) {
 
   html = headMeta(html, {
     title: `${p.title} | Digistorify`,
-    description: p.short_description,
+    description: summary,
     canonical: clean,
     jsonLd: {
       '@context': 'https://schema.org',
@@ -288,7 +301,7 @@ function renderProduct(shell, p) {
       url: clean,
       sku: p.id,
       name: p.title,
-      description: p.short_description || '',
+      description: summary,
       image: p.cover_url || `${SITE}/img/brand/og-image.png`,
       category: p.category || undefined,
       brand: { '@type': 'Brand', name: 'Digistorify' },
@@ -296,8 +309,22 @@ function renderProduct(shell, p) {
         '@type': 'Offer', price: Number(p.price).toFixed(2), priceCurrency: p.currency,
         availability: 'https://schema.org/InStock', url: clean,
         itemCondition: 'https://schema.org/NewCondition',
+        validFrom: p.published_at || p.created_at,
         priceValidUntil: new Date(Date.now() + 365 * 86_400_000).toISOString().slice(0, 10),
         seller: { '@id': `${SITE}/#organization`, '@type': 'Organization', name: 'Digistorify' },
+        // Digital download: free, delivered to the buyer's vault on payment.
+        shippingDetails: {
+          '@type': 'OfferShippingDetails',
+          shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: p.currency },
+          shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'US' },
+          deliveryTime: {
+            '@type': 'ShippingDeliveryTime',
+            handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
+            transitTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
+          },
+        },
+        // No returnMethod: Google only accepts by-mail / in-store / kiosk, and
+        // none of those is true of a download.
         hasMerchantReturnPolicy: {
           '@type': 'MerchantReturnPolicy',
           applicableCountry: 'US',
@@ -374,7 +401,7 @@ const [posts, products, social, rawBlogShell, rawProductShell] = await Promise.a
   fetchRows(creds, 'blog_posts?select=id,slug,title,excerpt,content,cover_url,published_at,updated_at,tags,seo_title,seo_description&status=eq.published')
     // Columns added by migration 20261212000000 — fall back if it isn't applied yet.
     .catch(() => fetchRows(creds, 'blog_posts?select=id,slug,title,excerpt,content,cover_url,published_at,updated_at&status=eq.published')),
-  fetchRows(creds, 'products?select=id,slug,title,short_description,description,price,original_price,currency,cover_url,category,rating_sum,rating_count&is_published=eq.true'),
+  fetchRows(creds, 'products?select=id,slug,title,short_description,description,price,original_price,currency,cover_url,category,rating_sum,rating_count,published_at,created_at&is_published=eq.true'),
   fetchRows(creds, 'site_settings?select=social&id=eq.1').then((rows) => rows[0]?.social || {}).catch(() => ({})),
   readFile(path.join(ROOT, 'blog.html'), 'utf8').then((s) => s.replace(/\r\n/g, '\n')),
   readFile(path.join(ROOT, 'product.html'), 'utf8').then((s) => s.replace(/\r\n/g, '\n')),
