@@ -1,6 +1,6 @@
 {
  "_doc": "Deduplicated search-demand topics for the Digistorify product factory. Managed by tools/topic-backlog.mjs — statuses: new | planned | used | rejected. Do not hand-edit statuses.",
- "updated": "2026-12-22T09:04:59.465Z",
+ "updated": "2026-12-23T09:03:55.389Z",
  "topics": [
   {
    "id": "nclex-study",
@@ -13758,8 +13758,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:how-to-study-the-bible-journal"
   },
   {
    "id": "not-study",
@@ -13787,8 +13788,10 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-23",
+   "slug": "how-to-study-your-notes-guide"
   },
   {
    "id": "before-exam-night-study",
@@ -13815,8 +13818,10 @@
     "gh"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-23",
+   "slug": "night-before-exam-revision-plan"
   },
   {
    "id": "house-plan",
@@ -13844,8 +13849,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "visual deliverable (nail art, floor plans) a text PDF can't deliver well"
   },
   {
    "id": "life-plan",
@@ -13873,8 +13879,10 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-23",
+   "slug": "life-plan-workbook"
   },
   {
    "id": "meet-schedule-zoom",
@@ -13902,8 +13910,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "brand-specific how-to; product would centre on a third-party trademark"
   },
   {
    "id": "plan-vacation",
@@ -13931,8 +13940,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "overlaps live travel-itinerary-planner-templates and moving-and-travel-checklists-bundle"
   },
   {
    "id": "kitchen-plan",
@@ -13960,8 +13970,10 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-23",
+   "slug": "kitchen-renovation-planner-uk"
   },
   {
    "id": "kitchen-layout-plan",
@@ -13989,8 +14001,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of backlog:kitchen-plan"
   },
   {
    "id": "plan-trip-ujjain",
@@ -14018,8 +14031,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "destination-specific travel facts (temple timings, routes) that can't be verified; outside target markets"
   },
   {
    "id": "plan-year",
@@ -14047,8 +14061,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:meal-plan-for-4-year-old-guide"
   },
   {
    "id": "day-plan",
@@ -14076,8 +14091,10 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-23",
+   "slug": "daily-planning-system"
   },
   {
    "id": "instagram-post-schedule",
@@ -14105,8 +14122,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "brand-specific how-to (platform/game feature); navigational"
   },
   {
    "id": "post-schedule",
@@ -14134,8 +14152,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of backlog:instagram-post-schedule"
   },
   {
    "id": "instagram-story",
@@ -14163,8 +14182,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "brand-specific how-to; product would centre on a third-party trademark"
   },
   {
    "id": "video-youtube",
@@ -14192,8 +14212,10 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-23",
+   "slug": "video-ideas-planner-creators"
   },
   {
    "id": "design-nail",
@@ -14221,8 +14243,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "visual deliverable (nail art, floor plans) a text PDF can't deliver well"
   },
   {
    "id": "english-learn",
@@ -14250,8 +14273,10 @@
     "de"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-23",
+   "slug": "learn-english-self-study-plan"
   },
   {
    "id": "facebook-marketplace-sell",
@@ -14278,8 +14303,9 @@
     "gh"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "brand-specific how-to; product would centre on a third-party trademark"
   },
   {
    "id": "los-weight",
@@ -14307,8 +14333,9 @@
     "us"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:ghanaian-weight-loss-meal-plan"
   },
   {
    "id": "driv-test",
@@ -14336,8 +14363,9 @@
     "us"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:pass-your-driving-test-guide"
   },
   {
    "id": "busines-ghana-lady",
@@ -14363,8 +14391,9 @@
     "us"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:40-low-capital-business-ideas-ghana"
   },
   {
    "id": "busines-lady-nigeria",
@@ -14390,8 +14419,9 @@
     "gh"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:start-a-business-in-nigeria-guide"
   },
   {
    "id": "debt-money-off-pay-save",
@@ -14418,8 +14448,10 @@
     "gh"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-23",
+   "slug": "save-money-to-pay-off-debt"
   },
   {
    "id": "debt-off-pay",
@@ -14447,8 +14479,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of backlog:debt-money-off-pay-save"
   },
   {
    "id": "budget-college-student",
@@ -14476,8 +14509,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:resume-templates-for-freshers"
   },
   {
    "id": "budget-student",
@@ -14505,8 +14539,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:biweekly-paycheck-budget-system"
   },
   {
    "id": "budget-busines",
@@ -14534,8 +14569,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:biweekly-paycheck-budget-system"
   },
   {
    "id": "budget-company",
@@ -14563,8 +14599,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:biweekly-paycheck-budget-system"
   },
   {
    "id": "adult-budget-worksheet-young",
@@ -14591,8 +14628,10 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-23",
+   "slug": "young-adult-budget-worksheets"
   },
   {
    "id": "habit-notion-track",
@@ -14620,8 +14659,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:tracker-habit-app-guide"
   },
   {
    "id": "plann-school",
@@ -14649,8 +14689,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:2027-yearly-planner-work-life"
   },
   {
    "id": "gym-plan-workout",
@@ -14678,8 +14719,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:workout-plan-for-me-guide"
   },
   {
    "id": "clean-office-schedule",
@@ -14706,8 +14748,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:home-cleaning-schedule-printables"
   },
   {
    "id": "budget-dres-wedd",
@@ -14735,8 +14778,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:wedding-budget-destination-guide"
   },
   {
    "id": "busines-gcse-revision",
@@ -14763,8 +14807,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:gcse-revision-guide-planner"
   },
   {
    "id": "biology-gcse-revision",
@@ -14791,8 +14836,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:gcse-revision-guide-planner"
   },
   {
    "id": "gcse-history-revision",
@@ -14819,8 +14865,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:gcse-revision-guide-planner"
   },
   {
    "id": "gcse-macbeth-revision",
@@ -14847,8 +14894,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:gcse-revision-guide-planner"
   },
   {
    "id": "gcse-physic-revision",
@@ -14875,8 +14923,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:gcse-revision-guide-planner"
   },
   {
    "id": "gcse-revision-science",
@@ -14903,8 +14952,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:gcse-revision-guide-planner"
   },
   {
    "id": "chemistry-gcse-revision-video",
@@ -14931,8 +14981,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:gcse-revision-guide-planner"
   },
   {
    "id": "history-level-not-revision",
@@ -14958,8 +15009,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:a-level-revision-guide-planner"
   },
   {
    "id": "teach-year",
@@ -14986,8 +15038,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "navigational: searchers want curriculum/textbook companion guides for a specific year"
   },
   {
    "id": "lesson-plan-zambia",
@@ -15014,8 +15067,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:lesson-plan-templates-and-guide"
   },
   {
    "id": "medical-student-study",
@@ -15043,8 +15097,9 @@
     "gh"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:student-study-planner-revision-system"
   },
   {
    "id": "middle-school-student-study",
@@ -15072,8 +15127,10 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-23",
+   "slug": "middle-school-study-skills-guide"
   },
   {
    "id": "bible-study-women",
@@ -15101,8 +15158,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:how-to-study-the-bible-journal"
   },
   {
    "id": "exam-rbt-study",
@@ -15130,8 +15188,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "certification exam tied to a credentialing body's proprietary content outline; high risk of inaccurate exam content"
   },
   {
    "id": "driv-license-study-test",
@@ -15159,8 +15218,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "overlaps permit-study-test; state-specific rules can't be stated, so one generic study system covers both"
   },
   {
    "id": "permit-study-test",
@@ -15188,8 +15248,10 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-23",
+   "slug": "permit-test-study-guide"
   },
   {
    "id": "study-tea-test",
@@ -15217,8 +15279,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of backlog:permit-study-test"
   },
   {
    "id": "cov-job-lett-teach",
@@ -15246,8 +15309,9 @@
     "de"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:cover-letter-templates-job-application"
   },
   {
    "id": "cov-lett-write",
@@ -15275,8 +15339,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:cover-letter-templates-job-application"
   },
   {
    "id": "administrative-assistant-cov-lett",
@@ -15304,8 +15369,10 @@
     "de"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-23",
+   "slug": "administrative-assistant-cover-letters"
   },
   {
    "id": "application-cov-lett-visa",
@@ -15333,8 +15400,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:cover-letter-templates-job-application"
   },
   {
    "id": "cov-high-lett-school-student",
@@ -15362,8 +15430,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:resume-templates-for-freshers"
   },
   {
    "id": "cov-faculty-lett-position",
@@ -15391,8 +15460,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:cover-letter-for-teaching-position-guide"
   },
   {
    "id": "cov-internal-lett-position",
@@ -15420,8 +15490,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:cover-letter-for-teaching-position-guide"
   },
   {
    "id": "cov-it-job-lett",
@@ -15449,8 +15520,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:cover-letter-templates-job-application"
   },
   {
    "id": "cov-firm-law-lett",
@@ -15478,8 +15550,10 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-23",
+   "slug": "law-firm-cover-letter-guide-uk"
   },
   {
    "id": "application-cov-lett-university",
@@ -15507,8 +15581,9 @@
     "us"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:cover-letter-templates-job-application"
   },
   {
    "id": "cov-lett-uk-visa",
@@ -15535,8 +15610,10 @@
     "us"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-23",
+   "slug": "uk-visa-cover-letter-guide"
   },
   {
    "id": "apprenticeship-cov-lett",
@@ -15564,8 +15641,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:cover-letter-templates-job-application"
   },
   {
    "id": "cov-fresh-lett",
@@ -15593,8 +15671,9 @@
     "us"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:cover-letter-templates-job-application"
   },
   {
    "id": "cov-job-lett-retail",
@@ -15622,8 +15701,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:cover-letter-templates-job-application"
   },
   {
    "id": "assistant-cov-experience-lett-no-virtual",
@@ -15651,8 +15731,10 @@
     "us"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-23",
+   "slug": "virtual-assistant-cover-letter-no-experience"
   },
   {
    "id": "ask-email-raise",
@@ -15679,8 +15761,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:how-to-ask-for-a-raise-guide"
   },
   {
    "id": "icu-interview-nurs-question",
@@ -15708,8 +15791,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:nursing-midwifery-interview-questions"
   },
   {
    "id": "award-busines-small-uk",
@@ -15735,8 +15819,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:small-business-income-expense-tracker"
   },
   {
    "id": "busines-saturday-small-uk",
@@ -15762,8 +15847,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:small-business-income-expense-tracker"
   },
   {
    "id": "busines-from-home-start-uk",
@@ -15789,8 +15875,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:starting-a-small-business-from-home-uk-guide"
   },
   {
    "id": "christma-plann-printabl",
@@ -15817,8 +15904,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:christmas-gift-planner-guide"
   },
   {
    "id": "christma-plann-uk",
@@ -15844,8 +15932,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:christmas-gift-planner-guide"
   },
   {
    "id": "abroad-checklist-mov",
@@ -15873,8 +15962,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:moving-and-travel-checklists-bundle"
   },
   {
    "id": "budget-plann-retirement",
@@ -15902,8 +15992,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of live:couples-budget-planner"
   },
   {
    "id": "project-track",
@@ -15931,8 +16022,10 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-23",
+   "slug": "project-tracker-templates-kit"
   },
   {
    "id": "bill-track",
@@ -15960,8 +16053,10 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-23",
+   "slug": "bill-tracker-printable-kit"
   },
   {
    "id": "etsy-shop-start",
@@ -15989,8 +16084,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:etsy-shop-tips-guide"
   },
   {
    "id": "channel-start-youtube",
@@ -16018,8 +16114,9 @@
     "gh"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:get-clients-as-a-video-editor"
   },
   {
    "id": "conversation-girl-start",
@@ -16046,8 +16143,10 @@
     "ie"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-20"
+   "status": "used",
+   "added": "2026-12-20",
+   "planned": "2026-12-23",
+   "slug": "how-to-start-a-conversation-guide"
   },
   {
    "id": "interview-nurse-question",
@@ -16075,8 +16174,9 @@
     "de"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:nursing-midwifery-interview-questions"
   },
   {
    "id": "efootball-play-sell",
@@ -16102,8 +16202,9 @@
     "ng"
    ],
    "score": 11.5,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "brand-specific how-to (platform/game feature); navigational"
   },
   {
    "id": "budget-car",
@@ -16128,8 +16229,9 @@
     "us"
    ],
    "score": 11.4,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:biweekly-paycheck-budget-system"
   },
   {
    "id": "backflip-learn",
@@ -16155,8 +16257,9 @@
     "ie"
    ],
    "score": 11.4,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "injury risk; acrobatics need in-person coaching, can't be made safe as a PDF"
   },
   {
    "id": "chart-gantt",
@@ -16183,8 +16286,9 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "overlaps project-track; the project tracker kit includes a timeline/Gantt layout"
   },
   {
    "id": "expens-income",
@@ -16211,8 +16315,9 @@
     "us"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:small-business-income-expense-tracker"
   },
   {
    "id": "grocery-list",
@@ -16239,8 +16344,10 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-23",
+   "slug": "printable-grocery-list-meal-planner"
   },
   {
    "id": "lett-resignation",
@@ -16267,8 +16374,10 @@
     "gh"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-23",
+   "slug": "resignation-letter-templates-uk"
   },
   {
    "id": "lett-reference",
@@ -16295,8 +16404,10 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-23",
+   "slug": "reference-letter-templates"
   },
   {
    "id": "employment-lett-verification",
@@ -16323,8 +16434,10 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-23",
+   "slug": "employment-verification-letter-templates"
   },
   {
    "id": "quot-writ",
@@ -16435,8 +16548,10 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-23",
+   "slug": "business-studies-revision-guide"
   },
   {
    "id": "information-retain-study",
@@ -16463,8 +16578,10 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-23",
+   "slug": "study-to-retain-information-guide"
   },
   {
    "id": "date-first",
@@ -16491,8 +16608,10 @@
     "gh"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-23",
+   "slug": "first-date-ideas-guide"
   },
   {
    "id": "busines-drink-ghana",
@@ -16518,8 +16637,9 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:40-low-capital-business-ideas-ghana"
   },
   {
    "id": "busines-egg-ghana",
@@ -16545,8 +16665,9 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:40-low-capital-business-ideas-ghana"
   },
   {
    "id": "busines-ghana-small",
@@ -16572,8 +16693,9 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:small-business-income-expense-tracker"
   },
   {
    "id": "busines-ghana-school",
@@ -16599,8 +16721,9 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:40-low-capital-business-ideas-ghana"
   },
   {
    "id": "busines-ghana-invest",
@@ -16626,8 +16749,9 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:40-low-capital-business-ideas-ghana"
   },
   {
    "id": "busines-exportation-nigeria",
@@ -16653,8 +16777,9 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:start-a-business-in-nigeria-guide"
   },
   {
    "id": "busines-nigeria-registration",
@@ -16680,8 +16805,9 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:start-a-business-in-nigeria-guide"
   },
   {
    "id": "africa-busines-regist-south",
@@ -16707,8 +16833,9 @@
     "us"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "government registration process outside our markets; steps/fees change and can't be verified"
   },
   {
    "id": "adult-budget-young",
