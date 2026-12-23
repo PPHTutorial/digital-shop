@@ -323,14 +323,12 @@ function renderProduct(shell, p) {
             transitTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
           },
         },
-        // No returnMethod: Google only accepts by-mail / in-store / kiosk, and
-        // none of those is true of a download.
+        // Downloads can't be sent back, so no return window, fees or method.
+        // Refunds for faulty or misdescribed files are in the linked policy.
         hasMerchantReturnPolicy: {
           '@type': 'MerchantReturnPolicy',
           applicableCountry: 'US',
-          returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-          merchantReturnDays: 14,
-          returnFees: 'https://schema.org/FreeReturn',
+          returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
           merchantReturnLink: `${SITE}/legal?doc=refunds`,
         },
       },
