@@ -1,6 +1,6 @@
 {
  "_doc": "Deduplicated search-demand topics for the Digistorify product factory. Managed by tools/topic-backlog.mjs — statuses: new | planned | used | rejected. Do not hand-edit statuses.",
- "updated": "2026-12-23T13:21:15.337Z",
+ "updated": "2026-12-24T09:56:07.577Z",
  "topics": [
   {
    "id": "nclex-study",
@@ -16464,8 +16464,10 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-24",
+   "slug": "quote-estimate-templates-uk"
   },
   {
    "id": "eagl-schedule",
@@ -16492,8 +16494,9 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "navigational sports team schedule (trademark), not a paid PDF"
   },
   {
    "id": "schedule-viking",
@@ -16520,8 +16523,9 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "navigational sports team schedule (trademark), not a paid PDF"
   },
   {
    "id": "busines-study",
@@ -16862,8 +16866,9 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:young-adult-budget-worksheets"
   },
   {
    "id": "budget-project",
@@ -16890,8 +16895,9 @@
     "ie"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:biweekly-paycheck-budget-system"
   },
   {
    "id": "budget-work",
@@ -16918,8 +16924,9 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:biweekly-paycheck-budget-system"
   },
   {
    "id": "apply-file-numb-tax",
@@ -16946,8 +16953,9 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:us-tax-filing-workbook"
   },
   {
    "id": "file-nigeria-tax",
@@ -16973,8 +16981,9 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:us-tax-filing-workbook"
   },
   {
    "id": "plann-week",
@@ -17001,8 +17010,9 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:2027-yearly-planner-work-life"
   },
   {
    "id": "meal-patient-plan-ulc",
@@ -17029,8 +17039,9 @@
     "gh"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:meal-plan-for-diabetic-patient-guide"
   },
   {
    "id": "checklist-clean-house",
@@ -17057,8 +17068,9 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:moving-and-travel-checklists-bundle"
   },
   {
    "id": "budget-nigeria-wedd",
@@ -17084,8 +17096,9 @@
     "gh"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:wedding-budget-destination-guide"
   },
   {
    "id": "gcse-religiou-revision-study",
@@ -17111,8 +17124,9 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:gcse-revision-guide-planner"
   },
   {
    "id": "quran-study",
@@ -17140,8 +17154,10 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-24",
+   "slug": "quran-study-guide-planner"
   },
   {
    "id": "bible-book-study",
@@ -17168,8 +17184,9 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:how-to-study-the-bible-journal"
   },
   {
    "id": "cov-lett-zealand",
@@ -17197,8 +17214,9 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:cover-letter-templates-job-application"
   },
   {
    "id": "cov-essay-lett",
@@ -17225,8 +17243,9 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:cover-letter-templates-job-application"
   },
   {
    "id": "care-change-cov-lett",
@@ -17253,8 +17272,10 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-24",
+   "slug": "career-change-cover-letters"
   },
   {
    "id": "cov-job-lett-serv",
@@ -17281,8 +17302,9 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:cover-letter-templates-job-application"
   },
   {
    "id": "cov-lett-nurse",
@@ -17309,8 +17331,9 @@
     "de"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:cover-letter-templates-job-application"
   },
   {
    "id": "ask-performance-raise-review",
@@ -17337,8 +17360,9 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:performance-review-self-assessment-kit"
   },
   {
    "id": "jamb-registration-requirement",
@@ -17363,8 +17387,9 @@
     "gh"
    ],
    "score": 11.1,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "news-like annual requirements and fees; must not state fees"
   },
   {
    "id": "robinhood-sell-stock",
@@ -17390,8 +17415,9 @@
     "gh"
    ],
    "score": 11.1,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "brand-specific platform how-to; policies change"
   },
   {
    "id": "apply-driv-licence",
@@ -17415,8 +17441,9 @@
     "ie"
    ],
    "score": 10.9,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "navigational official process covered free on GOV.UK; too thin for paid"
   },
   {
    "id": "english-improve-speak",
@@ -17442,8 +17469,10 @@
     "de"
    ],
    "score": 10.9,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-24",
+   "slug": "improve-english-speaking-guide"
   },
   {
    "id": "cov-germany-job-lett",
@@ -17467,8 +17496,9 @@
     "us"
    ],
    "score": 10.9,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:cover-letter-templates-job-application"
   },
   {
    "id": "cov-germany-lett",
@@ -17492,8 +17522,9 @@
     "us"
    ],
    "score": 10.9,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:cover-letter-templates-job-application"
   },
   {
    "id": "formal-informal-lett",
@@ -17520,8 +17551,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:letter-format-formal-guide"
   },
   {
    "id": "leave-lett-office",
@@ -17548,8 +17580,10 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-24",
+   "slug": "office-leave-letter-templates"
   },
   {
    "id": "busines-lett-writ",
@@ -17576,8 +17610,10 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-24",
+   "slug": "business-letter-format-templates"
   },
   {
    "id": "email-writ",
@@ -17604,8 +17640,10 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-24",
+   "slug": "professional-email-format-templates"
   },
   {
    "id": "debate-writ",
@@ -17632,8 +17670,10 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-24",
+   "slug": "debate-speech-writing-guide"
   },
   {
    "id": "application-writ",
@@ -17798,8 +17838,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:visa-application-document-checklists"
   },
   {
    "id": "monetization-requirement-youtube",
@@ -17826,8 +17867,9 @@
     "gh"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "brand-specific platform how-to; policies change"
   },
   {
    "id": "document-needed-passport",
@@ -17854,8 +17896,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "navigational official requirement, varies by country; covered free by issuing agencies"
   },
   {
    "id": "document-jee-main-needed-registration",
@@ -17882,8 +17925,9 @@
     "us"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "news-like annual exam timetable/registration requirements"
   },
   {
    "id": "clean-room-step",
@@ -17910,8 +17954,10 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-24",
+   "slug": "room-cleaning-checklist-system"
   },
   {
    "id": "journal-plann",
@@ -17938,8 +17984,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:2027-yearly-planner-work-life"
   },
   {
    "id": "board-exam-schedule",
@@ -17966,8 +18013,9 @@
     "us"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "news-like annual exam timetable/registration requirements"
   },
   {
    "id": "cat-track",
@@ -17994,8 +18042,10 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-24",
+   "slug": "cat-care-tracker-health-log"
   },
   {
    "id": "bike-track",

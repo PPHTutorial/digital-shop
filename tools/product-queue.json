@@ -4501,7 +4501,7 @@
         "dmv test",
         "teen drivers"
       ],
-      "image_query": "teen learner driver car steering wheel",
+      "image_query": "teen driving lesson car driver",
       "photo_pool": "education",
       "vendor": "xumwell-mczenith",
       "topic_id": "permit-study-test"
@@ -4552,7 +4552,7 @@
         "office jobs",
         "templates"
       ],
-      "image_query": "african office administrator desk computer",
+      "image_query": "african receptionist administrator telephone filing documents",
       "photo_pool": "careers",
       "vendor": "xumwell-mczenith",
       "topic_id": "administrative-assistant-cov-lett"
@@ -4578,7 +4578,7 @@
         "paralegal",
         "uk legal jobs"
       ],
-      "image_query": "law graduate writing application office",
+      "image_query": "solicitor courtroom gavel lawbooks",
       "photo_pool": "careers",
       "vendor": "xumwell-mczenith",
       "topic_id": "cov-firm-law-lett"
@@ -4682,7 +4682,7 @@
         "social skills",
         "online dating"
       ],
-      "image_query": "young couple talking coffee shop",
+      "image_query": "flirting chatting strangers",
       "photo_pool": "lifestyle",
       "vendor": "xumwell-mczenith",
       "topic_id": "conversation-girl-start"
@@ -4760,7 +4760,7 @@
         "save money",
         "family organization"
       ],
-      "image_query": "grocery shopping list kitchen counter vegetables",
+      "image_query": "grocery supermarket cart produce aisle",
       "photo_pool": "lifestyle",
       "vendor": "xumwell-mczenith",
       "topic_id": "grocery-list"
@@ -4786,7 +4786,7 @@
         "uk jobs",
         "templates"
       ],
-      "image_query": "office worker writing letter desk",
+      "image_query": "resignation quitting cardboard belongings",
       "photo_pool": "careers",
       "vendor": "xumwell-mczenith",
       "topic_id": "lett-resignation"
@@ -4812,7 +4812,7 @@
         "relationships",
         "nigeria ghana"
       ],
-      "image_query": "african couple first date restaurant",
+      "image_query": "romantic dinner date african lovers",
       "photo_pool": "lifestyle",
       "vendor": "xumwell-mczenith",
       "topic_id": "date-first"
@@ -4838,7 +4838,7 @@
         "templates",
         "uk"
       ],
-      "image_query": "manager writing reference letter office",
+      "image_query": "handwriting signature recommendation",
       "photo_pool": "careers",
       "vendor": "xumwell-mczenith",
       "topic_id": "lett-reference"
@@ -5448,6 +5448,265 @@
       "seo_title": "Wedding Signs, Table Numbers 1-20, Menus and Place Cards PDF",
       "short": "A matching wedding set to print and write on: welcome sign, tables 1 to 20, menus, place cards, ten signs, order of service and tags.",
       "vendor": "xumwell-mczenith"
+    },
+    {
+      "slug": "quote-estimate-templates-uk",
+      "title": "How to Write a Quote: Templates for Tradespeople, Freelancers and Small Businesses",
+      "subtitle": "Fill-in quote and estimate templates, pricing worksheets and follow-up messages that win more work",
+      "category": "Business & Legal Documents",
+      "price": 7,
+      "format": "templates",
+      "audience": "UK and Irish sole traders, tradespeople, freelancers and small service businesses writing quotes for customers",
+      "demand": [
+        "template for quotes writing",
+        "template for writing quotes",
+        "template for writing quotes free download"
+      ],
+      "must_include": "quote vs estimate vs tender, gathering the brief, site visit checklist, costing labour and materials, overheads and margin worksheet, VAT in general terms (tell readers to check HMRC guidance and their own registration), payment terms, deposits, validity period, exclusions and assumptions, variations, 12+ fill-in templates by trade (builder, decorator, electrician, cleaner, gardener, web designer, photographer, caterer, event hire, consultant), email cover messages, follow-up scripts, quote log; figures labelled examples; general information not legal or tax advice",
+      "tags": [
+        "quote template",
+        "estimate template",
+        "small business",
+        "tradespeople",
+        "freelancers"
+      ],
+      "image_query": "builder contractor clipboard estimate",
+      "photo_pool": "business",
+      "vendor": "xumwell-mczenith",
+      "topic_id": "quot-writ"
+    },
+    {
+      "slug": "quran-study-guide-planner",
+      "title": "How to Study the Quran: A Study Method, Reading Plan and Reflection Journal",
+      "subtitle": "Build a steady daily habit of reading, understanding and reflecting — with plans, trackers and journal pages",
+      "category": "Printables & Planners",
+      "price": 6,
+      "format": "workbook",
+      "audience": "Muslim adults, students and new Muslims in the US, UK and Europe who want a consistent, structured Quran study routine",
+      "demand": [
+        "study guide for quran",
+        "how to study quran"
+      ],
+      "must_include": "setting intentions and goals, choosing a reading pace, reading plans (30-day, 60-day, one-year, juz-a-week), using a translation and reputable tafsir in general terms, word-by-word study method, thematic study, reflection (tadabbur) journal prompts, memorisation planning and revision cycles, building a routine around daily life, studying with family and children, finding a qualified teacher for recitation and tajweed, trackers; respectful tone; do not issue religious rulings; tell readers to learn recitation and rulings from qualified scholars and teachers; no invented quotes or translations",
+      "tags": [
+        "quran study",
+        "islamic planner",
+        "quran journal",
+        "muslim",
+        "reading plan"
+      ],
+      "image_query": "quran mushaf muslim islamic",
+      "photo_pool": "education",
+      "vendor": "xumwell-mczenith",
+      "topic_id": "quran-study"
+    },
+    {
+      "slug": "career-change-cover-letters",
+      "title": "Career Change Cover Letters: Templates That Turn Your Past Into Your Pitch",
+      "subtitle": "Transferable-skills mapping, a proven structure and 15 example letters for people switching fields",
+      "category": "Business & Legal Documents",
+      "price": 6,
+      "format": "templates",
+      "audience": "US professionals changing careers (also useful in the UK and Ireland), from mid-career switchers to returners",
+      "demand": [
+        "cover letter for career change",
+        "cover letter for a career change",
+        "cover letter for a change of career"
+      ],
+      "must_include": "why career-change letters are different, the bridge narrative, transferable skills mapping worksheet, addressing the elephant (no direct experience) positively, structure, opening lines bank, 15+ example letters (teacher to instructional design, retail to HR, military to civilian, nurse to health tech, hospitality to sales, finance to nonprofit, lawyer to policy, parent returning to work, engineer to product management, creative to marketing, admin to project coordination, sales to customer success), using courses and projects as proof, networking referral letter, ATS and formatting tips, checklist",
+      "tags": [
+        "career change",
+        "cover letter",
+        "transferable skills",
+        "job search",
+        "templates"
+      ],
+      "image_query": "professional changing career laptop interview",
+      "photo_pool": "careers",
+      "vendor": "xumwell-mczenith",
+      "topic_id": "care-change-cov-lett"
+    },
+    {
+      "slug": "improve-english-speaking-guide",
+      "title": "Speak English With Confidence: A 60-Day Speaking Improvement Plan",
+      "subtitle": "Daily drills for fluency, pronunciation, vocabulary and confidence at work, school and in interviews",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "workbook",
+      "audience": "English speakers in Nigeria and Ghana (and other second-language speakers) who want to sound clearer and more confident in professional and social settings",
+      "demand": [
+        "how to improve english speaking",
+        "how to improve my english speaking",
+        "how to improve your english speaking"
+      ],
+      "must_include": "self-assessment, setting speaking goals, shadowing technique, recording and reviewing yourself, pronunciation (stress, rhythm, common sound confusions) explained respectfully without mocking local accents, vocabulary for work and everyday topics, filler words and pauses, thinking in English, conversation practice options, phone and video call English, interview and presentation speaking, 60-day plan with daily drills, trackers; accent is not a problem — clarity is the goal",
+      "tags": [
+        "english speaking",
+        "spoken english",
+        "fluency",
+        "pronunciation",
+        "confidence"
+      ],
+      "image_query": "african woman speaking presentation confident",
+      "photo_pool": "education",
+      "vendor": "xumwell-mczenith",
+      "topic_id": "english-improve-speak"
+    },
+    {
+      "slug": "office-leave-letter-templates",
+      "title": "Office Leave Letter Templates: Annual, Sick, Casual, Maternity and More",
+      "subtitle": "The correct letter format plus 25 fill-in leave applications and emails for every situation",
+      "category": "Business & Legal Documents",
+      "price": 4,
+      "format": "templates",
+      "audience": "office workers, civil servants and teachers in Ghana and Nigeria (and elsewhere) applying for leave from work",
+      "demand": [
+        "letter format for leave in office",
+        "letter format for office leave",
+        "leave letter format for office"
+      ],
+      "must_include": "formal letter format explained with layout diagram in text, addressing the right person, tone, 25+ templates (annual leave, casual leave, sick leave with or without doctor's note, maternity, paternity, study/exam leave, compassionate/bereavement, leave extension, half-day, emergency, leave to travel abroad, leave without pay, NYSC/NSS staff, teacher's leave, civil service-style memo), email versions, WhatsApp/text notice etiquette, handover note, leave planner; tell readers to check their organisation's leave policy and contract; no statements of statutory leave entitlements",
+      "tags": [
+        "leave letter",
+        "leave application",
+        "office letters",
+        "ghana nigeria",
+        "templates"
+      ],
+      "image_query": "african professional writing notes",
+      "photo_pool": "careers",
+      "vendor": "xumwell-mczenith",
+      "topic_id": "leave-lett-office"
+    },
+    {
+      "slug": "business-letter-format-templates",
+      "title": "Business Letter Format: Layouts, Rules and 30 Ready-to-Use Templates",
+      "subtitle": "Block, modified block and semi-block formats explained, with templates for every common business situation",
+      "category": "Business & Legal Documents",
+      "price": 5,
+      "format": "templates",
+      "audience": "US and UK small business owners, office staff and students who need to write correct, professional business letters",
+      "demand": [
+        "format for writing a business letter",
+        "format for writing business letter",
+        "format of writing business letter"
+      ],
+      "must_include": "parts of a business letter, block vs modified block vs semi-block with text layout diagrams, US vs UK conventions (dates, salutations, sign-offs, spelling), tone and plain English, paragraph structure, enclosures and cc, 30 templates (enquiry, quotation request, order, complaint, response to complaint, apology, payment reminder series, final demand (non-legal), price increase notice, thank you, introduction, sales letter, partnership proposal, meeting request, confirmation, cancellation, refund, recommendation request, resignation of contract (non-legal), supplier change, change of address, invitation, acceptance, decline), proofreading checklist; general information, not legal advice",
+      "tags": [
+        "business letter",
+        "letter format",
+        "business writing",
+        "templates",
+        "office"
+      ],
+      "image_query": "typewriter envelope stationery handwritten",
+      "photo_pool": "business",
+      "vendor": "xumwell-mczenith",
+      "topic_id": "busines-lett-writ"
+    },
+    {
+      "slug": "cat-care-tracker-health-log",
+      "title": "Cat Care Tracker and Health Log",
+      "subtitle": "Feeding, weight, vet visits, vaccines, medications, litter and behaviour — all in one printable record",
+      "category": "Printables & Planners",
+      "price": 4,
+      "format": "workbook",
+      "audience": "US cat owners, new kitten adopters and multi-cat households who want organised care records",
+      "demand": [
+        "tracker for cats",
+        "tracker for a cat",
+        "tracker for my cat"
+      ],
+      "must_include": "cat profile pages, new kitten/adoption checklist, daily care tracker, feeding log and food transition plan in general terms, weight log, vet visit record, vaccine and parasite prevention record (fill-in, no schedules stated), medication log, litter box log, grooming and dental care log, behaviour and mood log, signs to call the vet (general, prominent warning), pet sitter instructions sheet, multi-cat planner, costs tracker, emergency contacts; warning: general information, always follow your veterinarian's advice",
+      "tags": [
+        "cat tracker",
+        "pet health log",
+        "cat care",
+        "kitten",
+        "printable"
+      ],
+      "image_query": "cat kitten feline",
+      "photo_pool": "lifestyle",
+      "vendor": "xumwell-mczenith",
+      "topic_id": "cat-track"
+    },
+    {
+      "slug": "professional-email-format-templates",
+      "title": "Professional Email Format: Write Clear Emails at Work, With 60 Templates",
+      "subtitle": "Subject lines, structure, tone and ready-to-adapt emails for requests, follow-ups, complaints and more",
+      "category": "Business & Legal Documents",
+      "price": 5,
+      "format": "templates",
+      "audience": "UK and US employees, students and job seekers who want to write clear, professional emails",
+      "demand": [
+        "format for writing an email",
+        "format for writing email",
+        "format of writing email"
+      ],
+      "must_include": "anatomy of an email, subject line formulas, greetings and sign-offs (formal to informal, UK vs US), structure (BLUF), tone and politeness, plain English, formatting and length, attachments and cc/bcc etiquette, replies and threads, 60 templates grouped by situation (introductions, requests, follow-ups, meeting scheduling, status updates, saying no, apologies, complaints, job applications, networking, thank-you, out of office, chasing payment politely, escalation), proofreading checklist, email habits",
+      "tags": [
+        "email writing",
+        "professional email",
+        "business writing",
+        "templates",
+        "workplace"
+      ],
+      "image_query": "person typing email laptop office",
+      "photo_pool": "business",
+      "vendor": "xumwell-mczenith",
+      "topic_id": "email-writ"
+    },
+    {
+      "slug": "debate-speech-writing-guide",
+      "title": "How to Write a Debate Speech: Format, Templates and Winning Arguments",
+      "subtitle": "The debate format examiners and judges expect, with outlines, rebuttal techniques and sample speeches",
+      "category": "Ebooks & Guides",
+      "price": 5,
+      "format": "workbook",
+      "audience": "secondary school and university students in Ghana and Nigeria preparing debate essays (including exam-style debate writing) and competitive debates",
+      "demand": [
+        "format for writing a debate",
+        "format for writing debate",
+        "format for debate writing"
+      ],
+      "must_include": "debate writing vs debate speaking, the standard written debate format (salutation, introduction, stating your stand, points, conclusion) explained generally with a note to check their syllabus and teacher's guidance, choosing a side, researching evidence without inventing statistics, PEEL paragraphs, signposting, rebuttal techniques, persuasive language, delivery tips, common debate topics with outline examples, 3 full sample debate essays (labelled samples), timing, judging criteria in general terms, practice worksheets",
+      "tags": [
+        "debate",
+        "debate writing",
+        "public speaking",
+        "students",
+        "essay writing"
+      ],
+      "image_query": "debate podium microphone speech",
+      "photo_pool": "education",
+      "vendor": "xumwell-mczenith",
+      "topic_id": "debate-writ"
+    },
+    {
+      "slug": "room-cleaning-checklist-system",
+      "title": "How to Clean Your Room: Step-by-Step Checklists for a Fast, Thorough Reset",
+      "subtitle": "15-minute, 1-hour and deep-clean routines, decluttering steps and printable checklists for teens and adults",
+      "category": "Printables & Planners",
+      "price": 4,
+      "format": "workbook",
+      "audience": "US teens, college students and adults who want a clean, organised bedroom without feeling overwhelmed (and parents helping kids)",
+      "demand": [
+        "steps to cleaning your room",
+        "steps to clean room",
+        "steps to clean your room"
+      ],
+      "must_include": "why rooms get messy, supplies list, the top-to-bottom left-to-right method, 15-minute reset, 1-hour clean, deep clean, decluttering with keep/donate/trash/relocate, closet and drawer organising, desk and study space, bed and laundry routine, kids' room version with picture-style steps, motivation tricks (timers, music, body doubling), maintenance daily/weekly checklists, printable checklists; safety note on mixing cleaning products",
+      "tags": [
+        "clean your room",
+        "cleaning checklist",
+        "declutter",
+        "organization",
+        "printable"
+      ],
+      "image_query": "cleaning vacuum tidying laundry",
+      "photo_pool": "lifestyle",
+      "vendor": "xumwell-mczenith",
+      "topic_id": "clean-room-step"
     }
   ]
 }
