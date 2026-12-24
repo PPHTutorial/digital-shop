@@ -1,5 +1,6 @@
 import { supabase } from "./client.js";
-import { escapeHtml, finishPageLoader, icon, mountFooter, mountHeader, renderIcons, toast } from './ui.js';
+import { escapeHtml, finishPageLoader, icon, mountFooter, mountHeader, renderIcons, setButtonLoading, toast } from './ui.js';
+import { buildPack, saveBlob } from './pack-download.js';
 
 mountHeader();
 mountFooter();
@@ -20,6 +21,7 @@ const area = document.querySelector("#download-area");
 
 let pollTimer = null;
 let pollAttempts = 0;
+let delivered = false; // files are on screen: nothing may re-render over them
 const MAX_POLL_ATTEMPTS = 15; // 15 x 2.5s = ~37s
 
 // Icon container color only changes by state — layout (.success-icon) stays.
@@ -106,6 +108,25 @@ async function renderOrderDetails(oId) {
   return { firstCategory, firstProductId };
 }
 
+async function downloadPack(button, files) {
+  const status = document.querySelector('#pack-download-status');
+  const say = (text, kind = '') => {
+    status.textContent = text;
+    status.className = `status-line ${kind} mt-2 text-xs`;
+  };
+  setButtonLoading(button, true, 'Preparing your ZIP…');
+  try {
+    const { blob, failed } = await buildPack(files, { onProgress: (n, total) => say(`Adding file ${n} of ${total}…`) });
+    saveBlob(blob, `Digistorify-order-${(orderId || 'pack').slice(0, 8)}.zip`);
+    if (failed.length) say(`Your ZIP is saved, but these are not in it. Use their own buttons below: ${failed.join(', ')}.`, 'error');
+    else say(`All ${files.length} files are in your ZIP. Check your downloads folder.`, 'success');
+  } catch {
+    say('We could not build the ZIP. Reload this page to refresh your links, or download the files one at a time below.', 'error');
+  } finally {
+    setButtonLoading(button, false);
+  }
+}
+
 function showState(type, data = {}) {
   setIconState(type);
 
@@ -171,11 +192,18 @@ function showState(type, data = {}) {
       // Every file in the order (multi-item carts used to deliver only the first).
       const files = Array.isArray(data.files) && data.files.length ? data.files : [{ title: 'Your Product', url: data.url }];
       const buttons = files.map((f) => `
-          <a href="${escapeHtml(withDl(f.url))}" download rel="noopener" class="button button-primary !min-h-11 !px-8 text-sm inline-flex items-center gap-2">
+          <a href="${escapeHtml(withDl(f.url))}" download rel="noopener" class="button ${files.length > 1 ? '' : 'button-primary '}!min-h-11 !px-8 text-sm inline-flex items-center gap-2">
             <i data-lucide="download" width="18" height="18"></i><span>Download ${escapeHtml(files.length > 1 ? f.title : 'Your Product')}</span>
           </a>`).join('');
       area.innerHTML = `
         <div class="mt-6 space-y-4">
+          ${files.length > 1 ? `
+          <div>
+            <button type="button" id="pack-download-btn" class="button button-primary !min-h-11 !px-8 text-sm inline-flex items-center gap-2">
+              ${icon('package', 18)}<span>Download all ${files.length} files (ZIP)</span>
+            </button>
+            <p id="pack-download-status" class="status-line mt-2 text-xs" aria-live="polite">Or download them one at a time:</p>
+          </div>` : ''}
           <div class="flex flex-col items-center gap-2">${buttons}</div>
           <div>
             <a href="./account" class="inline-flex items-center gap-1 text-xs font-bold" style="color:var(--text-muted)">
@@ -184,6 +212,7 @@ function showState(type, data = {}) {
           </div>
         </div>`;
     }
+    document.querySelector('#pack-download-btn')?.addEventListener('click', (event) => downloadPack(event.currentTarget, data.files));
     toast('Your protected download is ready.');
 
     if (orderId) {
@@ -204,6 +233,8 @@ async function tryFetchDownload(t = token, oId = orderId) {
     });
     if (!error && data?.url) {
       if (pollTimer) clearInterval(pollTimer);
+      if (delivered) return true;
+      delivered = true;
       showState('paid', { url: data.url, files: data.files });
       return true;
     }
@@ -212,6 +243,7 @@ async function tryFetchDownload(t = token, oId = orderId) {
 }
 
 async function checkPaymentStatus() {
+  if (delivered) return;
   pollAttempts++;
 
   // 1. Direct download token check
@@ -289,6 +321,7 @@ async function run() {
   // Case 4: Start active polling and realtime listening
   showState('processing');
   await checkPaymentStatus();
+  if (delivered) return;
 
   // Subscribe to Realtime DB updates on the orders table
   if (orderId || txRef) {

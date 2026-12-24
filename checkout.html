@@ -33,8 +33,8 @@
   <meta name="twitter:description" content="Premium digital ebooks, software, tools, templates, and courses with instant secure downloads.">
   <meta name="twitter:image" content="https://digistorify.com/img/brand/og-image.png">
   <script>try{var t=localStorage.getItem("digistore-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-  <link rel="stylesheet" href="./css/app.css?v=afa4e60b">
-  <link rel="stylesheet" href="./css/tailwind.css?v=fc49760d">
+  <link rel="stylesheet" href="./css/app.css?v=36cc003e">
+  <link rel="stylesheet" href="./css/tailwind.css?v=1b512cb4">
 </head>
 <body class="selection:bg-[color:var(--accent)] selection:text-[color:var(--accent-ink)]" style="background:var(--bg);color:var(--text)">
   <div id="page-loader" class="page-loader">
@@ -103,12 +103,17 @@
           <i data-lucide="lock" width="12" height="12"></i>
           <span>256-bit encrypted checkout · Instant delivery upon completion</span>
         </p>
+        <p class="mt-2 text-[11px] inline-flex items-center gap-1" style="color:var(--text-muted)">
+          <i data-lucide="package" width="12" height="12"></i>
+          <span>Buying several products? After payment you can download them one by one or all together as a ZIP.</span>
+        </p>
       </section>
 
       <!-- RIGHT: itemized order summary + promo + total + submit -->
       <aside class="checkout-summary-col">
         <h2>Order Summary</h2>
         <div id="checkout-summary-items" class="checkout-summary-items"></div>
+        <div id="offer-status" aria-live="polite"></div>
 
         <div>
           <div class="checkout-promo-row">
@@ -124,7 +129,7 @@
             <strong id="subtotal" style="color:var(--text)">—</strong>
           </div>
           <div id="discount-row" class="hidden justify-between" style="color:#2dab66">
-            <span class="font-semibold">Discount applied</span>
+            <span id="discount-label" class="font-semibold">Discount applied</span>
             <strong id="discount" class="font-bold">—</strong>
           </div>
           <div class="flex justify-between items-baseline pt-3" style="border-top:1px solid var(--border)">

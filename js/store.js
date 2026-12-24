@@ -5,6 +5,7 @@ import { enhanceSelect } from './select.js';
 import { enhanceCheckboxes, enhanceRadios } from './form-controls.js';
 import { wishlistButton, loadWishlist, paintWishlist, wireWishlist } from './wishlist.js';
 import { AD_LISTING_COLS, stripAdListings } from './ad-listing.js';
+import { mountOfferNotice } from './offers.js';
 
 let adCampaigns = new Map();
 
@@ -656,6 +657,7 @@ async function renderVendorStore(slug) {
 async function init() {
   mountHeader();
   mountFooter();
+  mountOfferNotice((el) => document.querySelector('main').prepend(el)).catch(() => {});
   wirePriceSlider();
 
   // Consolidate the many filter/sort/search/page permutations of this URL onto

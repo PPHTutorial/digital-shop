@@ -513,6 +513,7 @@ async function loadOverview(force = false) {
   renderProducts(products, categories);
   renderCategories(categories, products);
   renderPromos(promos);
+  loadOffers();
   renderTickets(tickets);
 
   await loadGovernance();
@@ -1589,6 +1590,108 @@ function openPromoModal(promo = null) {
 }
 
 document.querySelector('#new-promo')?.addEventListener('click', () => openPromoModal());
+
+/* --- Pack offers: automatic multi-product discounts (store_offers) --- */
+
+async function loadOffers() {
+  const host = document.querySelector('#offers-table');
+  if (!host) return;
+  const { data, error } = await supabase.from('store_offers').select('*').order('min_items', { ascending: false });
+  if (error) {
+    host.innerHTML = `<p class="text-sm" style="color:var(--danger);padding:16px">Offers could not be loaded: ${escapeHtml(error.message)}</p>`;
+    return;
+  }
+  const offers = data || [];
+  const window_ = (o) => {
+    if (new Date(o.starts_at) > new Date()) return `From ${new Date(o.starts_at).toLocaleString()}`;
+    if (!o.ends_at) return 'Until turned off';
+    return `${new Date(o.ends_at) <= new Date() ? 'Ended' : 'Until'} ${new Date(o.ends_at).toLocaleString()}`;
+  };
+  renderDataTable(host, {
+    columns: [
+      { key: 'name', label: 'Offer', render: (o) => `<strong>${escapeHtml(o.name)}</strong>` },
+      { key: 'min_items', label: 'Buy at least', render: (o) => `${o.min_items} products` },
+      { key: 'percent_off', label: 'Discount', render: (o) => `${Number(o.percent_off)}%` },
+      { key: 'include_marketplace', label: 'Applies to', render: (o) => o.include_marketplace ? 'All products' : 'Your own stores' },
+      { key: 'ends_at', label: 'Runs', render: (o) => escapeHtml(window_(o)) },
+      { key: 'is_active', label: 'On / off', render: (o) => `<button type="button" class="button !min-h-8 !px-3 text-xs" role="switch" aria-checked="${o.is_active}" aria-label="${escapeHtml(o.name)}" data-offer-toggle="${o.id}">${o.is_active ? 'On' : 'Off'}</button>` },
+    ],
+    rows: offers, page: 1, pageSize: offers.length || 1, total: offers.length,
+    rowActions: (o) => rowMenu([
+      { label: 'Edit offer', icon: 'pencil', act: 'edit', id: o.id },
+      { sep: true },
+      { label: 'Delete offer', icon: 'trash-2', act: 'del', id: o.id, danger: true },
+    ]),
+    emptyMessage: 'No pack offers yet.',
+  });
+  host.querySelectorAll('[data-offer-toggle]').forEach((btn) => btn.addEventListener('click', async () => {
+    const offer = offers.find((o) => o.id === btn.dataset.offerToggle);
+    btn.disabled = true;
+    const { error: saveError } = await supabase.from('store_offers').update({ is_active: !offer.is_active }).eq('id', offer.id);
+    toast(saveError ? saveError.message : `${offer.name} is now ${offer.is_active ? 'off' : 'on'}.`, saveError ? 'error' : undefined);
+    await loadOffers();
+  }));
+  wireRowMenus(host, {
+    edit: (id) => openOfferModal(offers.find((o) => o.id === id)),
+    del: async (id) => {
+      const ok = await confirmDialog({ title: 'Delete this offer?', body: 'Past orders keep their discount. To pause it instead, turn it off.', confirmLabel: 'Delete offer' });
+      if (!ok) return;
+      const { error: delError } = await supabase.from('store_offers').delete().eq('id', id);
+      if (delError) toast(delError.message, 'error'); else { toast('Offer deleted.'); await loadOffers(); }
+    },
+  });
+  renderIcons();
+}
+
+function openOfferModal(offer = null) {
+  const { dialog } = openModal({
+    id: 'offer-modal', title: offer ? `Edit ${offer.name}` : 'New pack offer',
+    body: `
+      <form id="offer-form">
+        <label class="adm-field"><span class="label">Name shoppers see</span><input class="field" name="name" required minlength="2" maxlength="60" placeholder="e.g. Festive Pack" value="${escapeHtml(offer?.name || '')}"></label>
+        <div class="adm-modal-grid" style="margin-top:14px">
+          <label class="adm-field"><span class="label">Different products needed</span><input class="field" name="min_items" type="number" min="2" max="20" step="1" required value="${offer?.min_items ?? 10}"></label>
+          <label class="adm-field"><span class="label">Discount (%)</span><input class="field" name="percent_off" type="number" min="1" max="90" step="0.01" required value="${offer ? Number(offer.percent_off) : 25}"></label>
+        </div>
+        <label class="adm-field" style="margin-top:14px"><span class="label">Ends (optional)</span><input class="field" name="ends_at" type="datetime-local" value="${offer?.ends_at ? toLocalDateTimeValue(offer.ends_at) : ''}"></label>
+        <label class="adm-check-line" style="margin-top:12px"><input type="checkbox" name="include_marketplace" ${offer?.include_marketplace ? 'checked' : ''}> Include other sellers' products (they are still paid on the full price, so you cover the discount)</label>
+        <label class="adm-check-line" style="margin-top:12px"><input type="checkbox" name="is_active" ${offer?.is_active ? 'checked' : ''}> Turned on</label>
+        <p id="offer-feedback" class="status-line text-xs my-0" style="margin-top:10px"></p>
+      </form>`,
+    footer: `<button type="button" class="button" data-uk-cancel>Cancel</button><button type="submit" form="offer-form" class="button button-primary">${offer ? 'Save changes' : 'Create offer'}</button>`,
+  });
+  enhanceDateTimeInput(dialog.querySelector('[name="ends_at"]'));
+  dialog.querySelector('[data-uk-cancel]').addEventListener('click', () => dialog.close());
+  dialog.querySelector('#offer-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const { elements } = event.currentTarget;
+    const button = dialog.querySelector('button[form="offer-form"]');
+    const payload = {
+      name: elements.name.value.trim(),
+      min_items: parseInt(elements.min_items.value, 10),
+      percent_off: Number(elements.percent_off.value),
+      ends_at: elements.ends_at.value ? new Date(elements.ends_at.value).toISOString() : null,
+      include_marketplace: elements.include_marketplace.checked,
+      is_active: elements.is_active.checked,
+    };
+    setBusy(button, true, 'Saving…');
+    const { error } = offer
+      ? await supabase.from('store_offers').update(payload).eq('id', offer.id)
+      : await supabase.from('store_offers').insert(payload);
+    setBusy(button, false);
+    if (error) {
+      const feedback = dialog.querySelector('#offer-feedback');
+      feedback.textContent = error.message;
+      feedback.className = 'status-line error text-xs my-0';
+      return;
+    }
+    dialog.close();
+    toast(offer ? 'Offer updated.' : 'Offer created.');
+    await loadOffers();
+  });
+}
+
+document.querySelector('#new-offer')?.addEventListener('click', () => openOfferModal());
 
 /* ==========================================================================
    Stores — approved/suspended vendor management (separate from the pending-

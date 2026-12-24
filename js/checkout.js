@@ -4,6 +4,7 @@ import { convertAmount, formatCurrency, getExchangeRates } from './currency.js';
 import { refreshCartBadges } from './cart-actions.js';
 import { enhanceRadios } from './form-controls.js';
 import { AD_LISTING_COLS, isAdListing } from './ad-listing.js';
+import { offerStatusHtml, quoteOffer } from './offers.js';
 
 enhanceRadios('input[name="payment_provider"]');
 
@@ -23,6 +24,7 @@ let items = [];
 let fromCart = false;
 let baseCurrency = 'USD';
 let promotion = null;
+let offer = null;
 let exchangeRates = null;
 let selectedProvider = 'flutterwave';
 
@@ -37,10 +39,16 @@ function getActiveCurrency() {
   return baseCurrency;
 }
 
+/** Offers and codes do not stack: the larger saving wins, as in create_order. */
+function offerWins() {
+  const saving = Number(offer?.discount_amount || 0);
+  return saving > 0 && saving >= Number(promotion?.discount_amount || 0);
+}
+
 function getCalculatedTotals() {
   const activeCurrency = getActiveCurrency().toUpperCase();
   const basePrice = subtotalBase();
-  const baseDiscount = Number(promotion?.discount_amount || 0);
+  const baseDiscount = Math.min(basePrice, Number((offerWins() ? offer : promotion)?.discount_amount || 0));
   const baseTotal = Math.max(0, basePrice - baseDiscount);
 
   const convPrice = convertAmount(basePrice, baseCurrency, activeCurrency, exchangeRates);
@@ -72,6 +80,11 @@ function renderTotals() {
   const discountRow = document.querySelector('#discount-row');
   discountRow.classList.toggle('hidden', !baseDiscount);
   discountRow.classList.toggle('flex', Boolean(baseDiscount));
+  document.querySelector('#discount-label').textContent = offerWins()
+    ? `${offer.name} (${Number(offer.percent_off)}% off)`
+    : 'Discount applied';
+  document.querySelector('#offer-status').innerHTML = offerStatusHtml(offer);
+  renderIcons();
   document.querySelector('#discount').textContent = `−${formatCurrency(convDiscount, activeCurrency)}`;
 
   const noteEl = document.querySelector('#conversion-note');
@@ -154,6 +167,7 @@ async function load() {
   }
 
   renderSummaryItems();
+  offer = await quoteOffer(items);
 
   try {
     exchangeRates = await getExchangeRates(baseCurrency);
@@ -250,6 +264,12 @@ async function applyPromoCode(code, { button = null, fromLink = false } = {}) {
   if (input) input.value = data.code;
   renderTotals();
 
+  if (offerWins()) {
+    feedback.textContent = `Code ${data.code} is valid, but the ${offer.name} saves you more, so we used that instead. They can't be combined.`;
+    feedback.className = 'status-line mt-2 text-xs';
+    return true;
+  }
+
   feedback.textContent = fromLink
     ? `Code ${data.code} applied automatically.`
     : `Code ${data.code} applied. You saved!`;
@@ -294,6 +314,19 @@ document.querySelector('#checkout-form').addEventListener('submit', async (event
   setButtonLoading(submitBtn, true, 'Preparing payment…');
   feedback.textContent = 'Securing transaction session…';
   feedback.className = 'status-line mt-3 text-xs';
+
+  // An offer can end while this page is open. Never charge more than was shown.
+  const shownTotal = getCalculatedTotals().baseTotal;
+  const freshOffer = await quoteOffer(items);
+  if (freshOffer) offer = freshOffer;
+  if (getCalculatedTotals().baseTotal > shownTotal) {
+    setButtonLoading(submitBtn, false);
+    submitBtn.innerHTML = '<span id="pay-btn-label"></span>'; // the loading state replaced it; renderTotals writes the new total here
+    renderTotals();
+    feedback.textContent = 'An offer in your order has changed. Please check the new total, then continue.';
+    feedback.className = 'status-line error mt-3 text-xs';
+    return;
+  }
 
   const p_items = items.map((it) => ({ product_id: it.product_id, quantity: it.quantity }));
   const p_billing = { name: nameEl.value.trim(), email: emailEl.value.trim(), country: countryEl.value.trim() };

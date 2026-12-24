@@ -4,6 +4,7 @@ import { initTabs, openModal } from './uikit.js';
 import { wishlistButton, loadWishlist, paintWishlist, wireWishlist } from './wishlist.js';
 import { openFileViewer } from './preview.js';
 import { addToCart } from './cart-actions.js';
+import { mountOfferNotice } from './offers.js';
 import { isAdListing, openLeavingInterstitial, stripAdListings } from './ad-listing.js';
 
 // Products live at /product/<slug>. Legacy ?product=/?slug=/?id= links still
@@ -397,6 +398,7 @@ function recordView(productId) {
 async function init() {
   mountHeader();
   mountFooter();
+  mountOfferNotice((el) => document.querySelector('main').prepend(el)).catch(() => {});
 
   if (!slug) {
     document.querySelector('#pd-loading').classList.add('hidden');

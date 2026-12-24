@@ -7131,6 +7131,28 @@ dialog[open].admin-modal-container {
   color: var(--text);
 }
 
+/* Phones: title on its own line, so the row (and the page) fits the screen. */
+@media (max-width: 560px) {
+  .cart-items-list,
+  .cart-summary {
+    min-width: 0;
+  }
+
+  .cart-item-row {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .cart-item-row__details {
+    flex: 1 1 calc(100% - 92px);
+  }
+
+  .cart-item-row__price {
+    margin-left: auto;
+  }
+}
+
 .cart-qty-stepper {
   display: flex;
   align-items: center;
@@ -8038,6 +8060,86 @@ dialog[open].admin-modal-container {
   font-size: .85rem;
   font-weight: 700;
   color: var(--text);
+}
+
+/* Pack offers: progress line in the cart/checkout, notice on browsing pages */
+.offer-status,
+.offer-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  color: var(--text);
+  font-size: .84rem;
+  line-height: 1.5;
+}
+
+.cart-summary-line + .offer-status {
+  margin-top: 16px;
+}
+
+.offer-status > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.offer-status svg,
+.offer-notice svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.offer-status progress {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  appearance: none;
+  background: var(--border);
+}
+
+.offer-status progress::-webkit-progress-bar {
+  background: var(--border);
+}
+
+.offer-status progress::-webkit-progress-value {
+  background: var(--accent);
+}
+
+.offer-status progress::-moz-progress-bar {
+  background: var(--accent);
+}
+
+.offer-notice {
+  margin-bottom: 24px;
+}
+
+.offer-notice--home {
+  max-width: 1392px;
+  margin: 24px auto 0;
+}
+
+@media (max-width: 1440px) {
+  .offer-notice--home {
+    margin-inline: 24px;
+  }
+}
+
+.offer-notice p {
+  flex: 1;
+  min-width: 0;
+}
+
+.offer-notice a {
+  flex: none;
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: underline;
 }
 
 .checkout-promo-row {

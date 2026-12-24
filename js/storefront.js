@@ -4,6 +4,7 @@ import { categoryLook } from './category-look.js';
 import { wishlistButton, loadWishlist, paintWishlist, wireWishlist } from './wishlist.js';
 import { paintSkeletonGrid } from './uikit.js';
 import { AD_LISTING_COLS, stripAdListings } from './ad-listing.js';
+import { mountOfferNotice } from './offers.js';
 
 let allProducts = []; // full published catalogue — powers the category-specific rails + jumbotron counts
 let managedCategories = [];
@@ -235,6 +236,7 @@ function renderHeroVisual(products) {
 async function load() {
   mountHeader();
   mountFooter();
+  mountOfferNotice((el) => { el.classList.add('offer-notice--home'); document.querySelector('#hero').after(el); }).catch(() => {});
 
   try {
     const [productsResult, categoriesResult] = await Promise.all([

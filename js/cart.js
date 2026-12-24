@@ -1,8 +1,11 @@
 import { supabase } from './client.js';
 import { escapeHtml, finishPageLoader, getAccount, mountFooter, mountHeader, renderIcons, toast, redirectToAuth } from './ui.js';
 import { refreshCartBadges } from './cart-actions.js';
+import { offerStatusHtml, quoteOffer } from './offers.js';
 
 let rows = [];
+let offer = null;
+let offerRequest = 0;
 
 function lineTotal(row) {
   return Number(row.product.price) * row.quantity;
@@ -33,13 +36,19 @@ function cartRowHtml(row) {
 function renderSummary() {
   const currency = rows[0]?.product.currency || 'USD';
   const subtotal = rows.reduce((sum, r) => sum + lineTotal(r), 0);
+  const discount = Math.min(subtotal, Number(offer?.discount_amount || 0));
 
   document.querySelector('#cart-summary-lines').innerHTML = `
     <div class="cart-summary-line">
       <span>${rows.length} product${rows.length === 1 ? '' : 's'}</span>
       <strong>${currency} ${subtotal.toFixed(2)}</strong>
-    </div>`;
-  document.querySelector('#cart-total').textContent = `${currency} ${subtotal.toFixed(2)}`;
+    </div>
+    ${discount ? `<div class="cart-summary-line">
+      <span>${escapeHtml(offer.name)} (${Number(offer.percent_off)}% off)</span>
+      <strong>−${currency} ${discount.toFixed(2)}</strong>
+    </div>` : ''}
+    ${offerStatusHtml(offer)}`;
+  document.querySelector('#cart-total').textContent = `${currency} ${(subtotal - discount).toFixed(2)}`;
 
   // Checkout loads the real cart itself — no product param needed here.
   document.querySelector('#cart-checkout-btn').href = './checkout';
@@ -62,6 +71,18 @@ function render() {
   listHost.innerHTML = rows.map(cartRowHtml).join('');
   renderSummary();
   renderIcons();
+}
+
+/** Re-prices the pack offer; a slower earlier answer never replaces a newer one. */
+async function refreshOffer() {
+  const request = ++offerRequest;
+  // An order holds one currency, so only the rows that would check out together count.
+  const currency = rows[0]?.product.currency;
+  const next = await quoteOffer(rows.filter((r) => r.product.currency === currency)
+    .map((r) => ({ product_id: r.product.id, quantity: r.quantity })));
+  if (request !== offerRequest) return;
+  offer = next;
+  if (rows.length) { renderSummary(); renderIcons(); }
 }
 
 async function loadCart(userId) {
@@ -90,11 +111,13 @@ async function updateQuantity(rowId, delta) {
   render();
   const { error } = await supabase.from('cart_items').update({ quantity: nextQty }).eq('id', rowId);
   if (error) toast('Could not update quantity.', 'error');
+  await refreshOffer();
 }
 
 async function removeRow(rowId) {
   rows = rows.filter((r) => r.id !== rowId);
   render();
+  refreshOffer();
   const { error } = await supabase.from('cart_items').delete().eq('id', rowId);
   if (error) {
     toast('Could not remove that item.', 'error');
@@ -124,6 +147,7 @@ async function init() {
   }
 
   await loadCart(user.id);
+  await refreshOffer();
   render();
   refreshCartBadges();
   finishPageLoader();
