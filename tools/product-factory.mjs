@@ -1194,6 +1194,8 @@ async function publishOne(spec, { draft, update = false }) {
     description,
     short_description: shortDescription.slice(0, 280),
     price: spec.price,
+    // The full price a launch offer rises to. Set it only when that rise is real, and say the date in delivery_note.
+    ...(spec.original_price ? { original_price: spec.original_price } : {}),
     currency: 'USD',
     cover_url: coverUrl,
     gallery_urls: gallery,
@@ -1201,9 +1203,9 @@ async function publishOne(spec, { draft, update = false }) {
     file_type: ext,
     file_size_bytes: meta.pdfBytes,
     license_type: 'single-seat',
-    delivery_note: `${spec.title} — ${meta.pages}-page ${ext === 'docx' ? 'Word document' : 'PDF'}, delivered instantly to your Digistorify vault.`,
+    delivery_note: spec.delivery_note || `${spec.title} — ${meta.pages}-page ${ext === 'docx' ? 'Word document' : 'PDF'}, delivered instantly to your Digistorify vault.`,
     tags: spec.tags || [],
-    seo: { title: (spec.seo_title || `${spec.title} — ${spec.subtitle}`).slice(0, 70), description: shortDescription.slice(0, 160) },
+    seo: { title: (spec.seo_title || `${spec.title} — ${spec.subtitle}`).slice(0, 70), description: (spec.seo_description || shortDescription).slice(0, 160), ...(spec.page_title ? { page_title: spec.page_title } : {}), ...(spec.price_until ? { price_until: spec.price_until } : {}) },
   };
   let row;
   if (updating) {

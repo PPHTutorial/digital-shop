@@ -272,6 +272,8 @@ function renderPost(shell, post) {
 
 /** Short description, or a plain-text excerpt of the full one when it's blank. */
 function productSummary(p) {
+  // A description written for search wins, unless the factory had to cut it off mid-sentence.
+  if (/[.!?]$/.test(p.seo?.description || '')) return p.seo.description;
   if (p.short_description?.trim()) return p.short_description;
   const text = String(p.description ?? '')
     .replace(/^#{1,6}\s+.*$/gm, '')                // headings
@@ -290,7 +292,7 @@ function renderProduct(shell, p) {
   let html = shell.replace(PAGE_LOADER, '');
 
   html = headMeta(html, {
-    title: `${p.title} | Digistorify`,
+    title: `${p.seo?.page_title || p.title} | Digistorify`,
     description: summary,
     canonical: clean,
     jsonLd: {
@@ -310,7 +312,8 @@ function renderProduct(shell, p) {
         availability: 'https://schema.org/InStock', url: clean,
         itemCondition: 'https://schema.org/NewCondition',
         validFrom: p.published_at || p.created_at,
-        priceValidUntil: new Date(Date.now() + 365 * 86_400_000).toISOString().slice(0, 10),
+        // A launch price says when it ends; anything else is good for a year.
+        priceValidUntil: p.seo?.price_until || new Date(Date.now() + 365 * 86_400_000).toISOString().slice(0, 10),
         seller: { '@id': `${SITE}/#organization`, '@type': 'Organization', name: 'Digistorify' },
         // Digital download: free, delivered to the buyer's vault on payment.
         shippingDetails: {
@@ -399,7 +402,7 @@ const [posts, products, social, rawBlogShell, rawProductShell] = await Promise.a
   fetchRows(creds, 'blog_posts?select=id,slug,title,excerpt,content,cover_url,published_at,updated_at,tags,seo_title,seo_description&status=eq.published')
     // Columns added by migration 20261212000000 — fall back if it isn't applied yet.
     .catch(() => fetchRows(creds, 'blog_posts?select=id,slug,title,excerpt,content,cover_url,published_at,updated_at&status=eq.published')),
-  fetchRows(creds, 'products?select=id,slug,title,short_description,description,price,original_price,currency,cover_url,category,rating_sum,rating_count,published_at,created_at&is_published=eq.true'),
+  fetchRows(creds, 'products?select=id,slug,title,short_description,description,price,original_price,currency,cover_url,category,rating_sum,rating_count,seo,published_at,created_at&is_published=eq.true'),
   fetchRows(creds, 'site_settings?select=social&id=eq.1').then((rows) => rows[0]?.social || {}).catch(() => ({})),
   readFile(path.join(ROOT, 'blog.html'), 'utf8').then((s) => s.replace(/\r\n/g, '\n')),
   readFile(path.join(ROOT, 'product.html'), 'utf8').then((s) => s.replace(/\r\n/g, '\n')),

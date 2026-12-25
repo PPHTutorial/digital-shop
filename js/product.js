@@ -131,7 +131,7 @@ function renderInfo() {
   document.querySelector('#pd-crumb-title').textContent = product.title;
   document.querySelector('#pd-crumb-category').textContent = product.category || 'Shop';
   document.querySelector('#pd-crumb-category').href = `./store?category=${encodeURIComponent(product.category || '')}`;
-  document.title = `${product.title} | Digistorify`;
+  document.title = `${product.seo?.page_title || product.title} | Digistorify`;
 
   // Products live at /product/<slug> — pin the canonical there (otherwise
   // Google folds every product into /product) and expose Product/Offer

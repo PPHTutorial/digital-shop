@@ -3640,6 +3640,19 @@ dialog[open].admin-modal-container {
 }
 
 /* Category tile grid — icon-circle cards, replaces the bare-icon strip on the homepage only. */
+/* Home page band for 2027: the year's red and yellow, links to /2027 */
+@font-face { font-family: "IM Fell English"; src: url(/fonts/im-fell-english.woff2) format("woff2"); font-display: swap; }
+.y27 { display: block; position: relative; overflow: hidden; background: #B8171A; color: #FFF3CF; text-decoration: none; }
+.y27__in { display: block; position: relative; z-index: 1; max-width: 90rem; margin: 0 auto; padding: 2.6rem 1.25rem 2.8rem; }
+.y27 strong { display: block; max-width: 9.4em; font: 400 clamp(2.3rem, 5.2vw, 4rem)/.98 "IM Fell English", Georgia, serif; color: #FFCF4D; }
+.y27__in > span { display: block; max-width: 24em; margin-top: .9rem; font-size: 1.0625rem; line-height: 1.45; text-decoration: underline; text-underline-offset: .2em; }
+.y27 img { position: absolute; right: max(1rem, calc(50vw - 43rem)); bottom: -5.5rem; width: 23rem; max-width: none; height: auto; }
+.y27:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+@media (max-width: 47.99rem) {
+  .y27__in { padding-bottom: 15.5rem; }
+  .y27 img { width: 19rem; right: -1.5rem; bottom: -4.5rem; }
+}
+
 .cattile-section {
   background: var(--surface-sunken);
   padding: 56px clamp(20px, 5vw, 80px);

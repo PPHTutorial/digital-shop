@@ -32,6 +32,7 @@ const SITE = (process.env.PUBLIC_SITE_URL || 'https://digistorify.com').replace(
 const STATIC_PATHS = [
   { loc: '/', priority: '1.0', changefreq: 'daily' },
   { loc: '/store', priority: '0.9', changefreq: 'daily' },
+  { loc: '/2027', priority: '0.9', changefreq: 'weekly' },
   { loc: '/blog', priority: '0.8', changefreq: 'daily' },
   { loc: '/leaderboard', priority: '0.6', changefreq: 'daily' },
   { loc: '/categories', priority: '0.6', changefreq: 'weekly' },

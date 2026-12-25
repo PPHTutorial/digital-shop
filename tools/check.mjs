@@ -197,7 +197,8 @@ async function checkHtml() {
     if (!/<html[^>]+lang=/.test(source)) fail(file, 'missing lang attribute on <html>');
     if (!/<meta[^>]+name="viewport"/.test(source)) fail(file, 'missing viewport meta');
     if (!/<title>[^<]+<\/title>/.test(source)) fail(file, 'missing or empty <title>');
-    if (!/href="\.\/css\/app\.css\?v=[a-f0-9]{8}"/.test(source)) {
+    // 2027.html is an ads page with its own look: its styles are inline and it never loads app.css.
+    if (path.basename(file) !== '2027.html' && !/href="\.\/css\/app\.css\?v=[a-f0-9]{8}"/.test(source)) {
       fail(file, 'stylesheet link is missing its cache stamp — run npm run build');
     }
     if (/<img(?![^>]*\balt=)/.test(source)) fail(file, '<img> without an alt attribute');
