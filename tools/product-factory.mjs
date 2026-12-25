@@ -1358,7 +1358,7 @@ TAGS: <3–5 comma-separated tags>
 }
 
 /**
- * article --file=<path> --slugs=a,b,c [--post-slug=clean-address]
+ * article --file=<path> --slugs=a,b,c [--post-slug=clean-address] [--cover=url] [--update]
  * Publish a hand-written Journal article (same TITLE/EXCERPT/TAGS/--- format
  * the blog command expects from the model) and mark the linked products as
  * blogged. Used when the free model quota is spent.
@@ -1383,14 +1383,19 @@ async function cmdArticle() {
   }
   const fixed = flag('post-slug'); // --post-slug=clean-address when other pages must link to it
   const postSlug = typeof fixed === 'string' ? slugify(fixed) : `${slugify(title)}-${Date.now().toString(36).slice(-4)}`;
-  await sb('/rest/v1/blog_posts', {
-    method: 'POST',
-    body: {
-      slug: postSlug, title, excerpt, content: html, cover_url: items[0].pub.coverUrl,
-      status: 'published', published_at: new Date().toISOString(), tags,
-      seo_title: title.slice(0, 65), seo_description: excerpt.slice(0, 160),
-    },
-  });
+  const cover = flag('cover'); // --cover=https://… when the article has a picture of its own
+  const body = {
+    slug: postSlug, title, excerpt, content: html, tags,
+    cover_url: typeof cover === 'string' ? cover : items[0].pub.coverUrl,
+    seo_title: title.slice(0, 65), seo_description: excerpt.slice(0, 160),
+  };
+  if (flag('update')) { // correct an article that is already live, keeping its address and date
+    if (typeof fixed !== 'string') throw new Error('--update needs --post-slug');
+    const rows = await sb(`/rest/v1/blog_posts?slug=eq.${postSlug}`, { method: 'PATCH', headers: { prefer: 'return=representation' }, body });
+    if (rows?.length !== 1) throw new Error(`no article at ${postSlug}`);
+  } else {
+    await sb('/rest/v1/blog_posts', { method: 'POST', body: { ...body, status: 'published', published_at: new Date().toISOString() } });
+  }
   await mkdir(BLOG_DIR, { recursive: true });
   await writeFile(path.join(BLOG_DIR, `${postSlug}.html`), html);
   for (const { slug, pub } of items) await writeJson(path.join(dirOf(slug), 'published.json'), { ...pub, blogged: postSlug });
