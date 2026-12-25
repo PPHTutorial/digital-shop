@@ -216,7 +216,7 @@ function renderPost(shell, post) {
     title: `${post.seo_title || post.title} | Digistorify Journal`,
     description: post.seo_description || post.excerpt,
     canonical: clean,
-    image: post.cover_url?.startsWith(`${SITE}/img/`) ? post.cover_url : undefined,
+    image: post.cover_url?.startsWith(`${SITE}/img/`) && !post.cover_url.includes('/img/brand/') ? post.cover_url : undefined,
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
