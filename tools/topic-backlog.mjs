@@ -79,11 +79,12 @@ async function save(db) {
     for (const d of disk.topics || []) {
       const m = mine.get(d.id);
       if (!m) { db.topics.push(d); continue; }
-      if (m.status === 'new' && d.status !== 'new') { m.status = d.status; for (const k of ['planned', 'slug', 'note']) if (d[k]) m[k] = d[k]; }
+      if (m.status === 'new' && d.status !== 'new' && !(m._released && d.status === 'planned')) { m.status = d.status; for (const k of ['planned', 'slug', 'note']) if (d[k]) m[k] = d[k]; }
     }
   }
   db._doc = 'Deduplicated search-demand topics for the Digistorify product factory. Managed by tools/topic-backlog.mjs — statuses: new | planned | used | rejected. Do not hand-edit statuses.';
   db.updated = new Date().toISOString();
+  for (const t of db.topics) delete t._released;
   db.topics.sort((a, b) => b.score - a.score);
   await writeFile(FILE, `${JSON.stringify(db, null, 1)}\n`);
 }
@@ -237,7 +238,7 @@ async function release() {
   await syncUsed(db);
   const cutoff = new Date(Date.now() - 3 * 864e5).toISOString().slice(0, 10);
   let n = 0;
-  for (const t of db.topics) if (t.status === 'planned' && t.planned < cutoff) { t.status = 'new'; delete t.planned; n += 1; }
+  for (const t of db.topics) if (t.status === 'planned' && t.planned < cutoff) { t.status = 'new'; delete t.planned; t._released = true; n += 1; }
   await save(db);
   console.log(`released ${n} stale planned topics`);
 }

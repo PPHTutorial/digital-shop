@@ -1,6 +1,6 @@
 {
  "_doc": "Deduplicated search-demand topics for the Digistorify product factory. Managed by tools/topic-backlog.mjs — statuses: new | planned | used | rejected. Do not hand-edit statuses.",
- "updated": "2026-12-24T09:56:07.577Z",
+ "updated": "2026-12-25T09:05:27.236Z",
  "topics": [
   {
    "id": "nclex-study",
@@ -6024,9 +6024,8 @@
     "ng"
    ],
    "score": 14.3,
-   "status": "planned",
-   "added": "2026-12-18",
-   "planned": "2026-12-21"
+   "status": "new",
+   "added": "2026-12-18"
   },
   {
    "id": "application-job",
@@ -7481,9 +7480,8 @@
     "ng"
    ],
    "score": 13.8,
-   "status": "planned",
-   "added": "2026-12-20",
-   "planned": "2026-12-21"
+   "status": "new",
+   "added": "2026-12-20"
   },
   {
    "id": "ai-busines-use",
@@ -7543,9 +7541,8 @@
     "ng"
    ],
    "score": 13.8,
-   "status": "planned",
-   "added": "2026-12-18",
-   "planned": "2026-12-21"
+   "status": "new",
+   "added": "2026-12-18"
   },
   {
    "id": "essay-pte-writ",
@@ -8742,9 +8739,8 @@
     "ng"
    ],
    "score": 13.3,
-   "status": "planned",
-   "added": "2026-12-18",
-   "planned": "2026-12-21"
+   "status": "new",
+   "added": "2026-12-18"
   },
   {
    "id": "etsy-sell",
@@ -10592,9 +10588,8 @@
     "ng"
    ],
    "score": 12.3,
-   "status": "planned",
-   "added": "2026-12-18",
-   "planned": "2026-12-21"
+   "status": "new",
+   "added": "2026-12-18"
   },
   {
    "id": "plan-planet-zoo",
@@ -10682,9 +10677,8 @@
     "gh"
    ],
    "score": 12.3,
-   "status": "planned",
-   "added": "2026-12-18",
-   "planned": "2026-12-21"
+   "status": "new",
+   "added": "2026-12-18"
   },
   {
    "id": "communication-improve-skill",
@@ -10712,9 +10706,8 @@
     "gh"
    ],
    "score": 12.3,
-   "status": "planned",
-   "added": "2026-12-18",
-   "planned": "2026-12-21"
+   "status": "new",
+   "added": "2026-12-18"
   },
   {
    "id": "improve-sing-voice",
@@ -10741,9 +10734,8 @@
     "ie"
    ],
    "score": 12.3,
-   "status": "planned",
-   "added": "2026-12-18",
-   "planned": "2026-12-21"
+   "status": "new",
+   "added": "2026-12-18"
   },
   {
    "id": "improve-quality-video",
@@ -10771,9 +10763,8 @@
     "ng"
    ],
    "score": 12.3,
-   "status": "planned",
-   "added": "2026-12-18",
-   "planned": "2026-12-21"
+   "status": "new",
+   "added": "2026-12-18"
   },
   {
    "id": "bit-from-kitten-stop",
@@ -10800,9 +10791,8 @@
     "gh"
    ],
    "score": 12.3,
-   "status": "planned",
-   "added": "2026-12-18",
-   "planned": "2026-12-21"
+   "status": "new",
+   "added": "2026-12-18"
   },
   {
    "id": "busines-ghana-now",
@@ -11116,9 +11106,8 @@
     "ng"
    ],
    "score": 12.3,
-   "status": "planned",
-   "added": "2026-12-18",
-   "planned": "2026-12-21"
+   "status": "new",
+   "added": "2026-12-18"
   },
   {
    "id": "kentucky-llc-start",
@@ -11441,9 +11430,8 @@
     "ng"
    ],
    "score": 12.3,
-   "status": "planned",
-   "added": "2026-12-18",
-   "planned": "2026-12-21"
+   "status": "new",
+   "added": "2026-12-18"
   },
   {
    "id": "file-llc-tax",
@@ -11560,9 +11548,8 @@
     "us"
    ],
    "score": 12.3,
-   "status": "planned",
-   "added": "2026-12-18",
-   "planned": "2026-12-21"
+   "status": "new",
+   "added": "2026-12-18"
   },
   {
    "id": "android-digital-plann",
@@ -12379,9 +12366,8 @@
     "de"
    ],
    "score": 12.3,
-   "status": "planned",
-   "added": "2026-12-18",
-   "planned": "2026-12-21"
+   "status": "new",
+   "added": "2026-12-18"
   },
   {
    "id": "cert-junior-study",
@@ -12409,9 +12395,8 @@
     "ng"
    ],
    "score": 12.3,
-   "status": "planned",
-   "added": "2026-12-18",
-   "planned": "2026-12-21"
+   "status": "new",
+   "added": "2026-12-18"
   },
   {
    "id": "roman-study",
@@ -17698,8 +17683,10 @@
     "us"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-25",
+   "slug": "application-letter-format-templates"
   },
   {
    "id": "diary-entry-writ",
@@ -17726,8 +17713,10 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-25",
+   "slug": "diary-entry-writing-guide"
   },
   {
    "id": "email-hindi-writ",
@@ -17754,8 +17743,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:professional-email-format-templates"
   },
   {
    "id": "script-writ",
@@ -17782,8 +17772,10 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-25",
+   "slug": "script-writing-format-templates"
   },
   {
    "id": "application-job-lett-writ",
@@ -17810,8 +17802,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:cover-letter-templates-job-application"
   },
   {
    "id": "checklist-japan-travel",
@@ -18072,8 +18065,9 @@
     "us"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "intent is a GPS tracker device, not a printable"
   },
   {
    "id": "child-track",
@@ -18100,8 +18094,9 @@
     "us"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "intent is a GPS tracker device, not a printable"
   },
   {
    "id": "runn-track",
@@ -18128,8 +18123,10 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-25",
+   "slug": "running-log-training-tracker"
   },
   {
    "id": "budget-gta",
@@ -18156,8 +18153,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:biweekly-paycheck-budget-system"
   },
   {
    "id": "meal-plan-week",
@@ -18184,8 +18182,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:meal-plan-for-family-guide"
   },
   {
    "id": "diabetic-meal-plan",
@@ -18212,8 +18211,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:meal-plan-for-family-guide"
   },
   {
    "id": "diabet-meal-plan-type",
@@ -18240,8 +18240,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of an existing product or of another pick today"
   },
   {
    "id": "family-meal-nigerian-plan",
@@ -18266,8 +18267,9 @@
     "gh"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:meal-plan-for-family-guide"
   },
   {
    "id": "meal-month-plan",
@@ -18293,8 +18295,9 @@
     "gh"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:meal-plan-for-family-guide"
   },
   {
    "id": "family-meal-plan-week",
@@ -18321,8 +18324,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:meal-plan-for-family-guide"
   },
   {
    "id": "ckd-meal-plan-stage",
@@ -18348,8 +18352,9 @@
     "us"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "kidney-disease diet is individual clinical advice that cannot be made safe in a generic PDF"
   },
   {
    "id": "guitar-learn",
@@ -18375,8 +18380,10 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-25",
+   "slug": "learn-guitar-12-week-plan"
   },
   {
    "id": "ai-learn",
@@ -18403,8 +18410,10 @@
     "gh"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-25",
+   "slug": "learn-ai-self-study-roadmap"
   },
   {
    "id": "draw-learn",
@@ -18431,8 +18440,10 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-25",
+   "slug": "learn-to-draw-30-day-sketchbook"
   },
   {
    "id": "learn-math",
@@ -18458,8 +18469,9 @@
     "de"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of an existing product or of another pick today"
   },
   {
    "id": "book-write",
@@ -18486,8 +18498,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of an existing product or of another pick today"
   },
   {
    "id": "cv-write",
@@ -18514,8 +18527,9 @@
     "de"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of an existing product or of another pick today"
   },
   {
    "id": "essay-write",
@@ -18542,8 +18556,9 @@
     "gh"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of an existing product or of another pick today"
   },
   {
    "id": "article-write",
@@ -18569,8 +18584,10 @@
     "us"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-25",
+   "slug": "article-writing-format-guide"
   },
   {
    "id": "interview-prepare",
@@ -18597,8 +18614,10 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-25",
+   "slug": "job-interview-prep-workbook"
   },
   {
    "id": "blackout-prepare",
@@ -18625,8 +18644,10 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-25",
+   "slug": "blackout-preparedness-plan"
   },
   {
    "id": "prepare-sat",
@@ -18652,8 +18673,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate: SAT prep guide already live; PhD CV merged into today's grad-school CV product"
   },
   {
    "id": "prepare-xat",
@@ -18680,8 +18702,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "navigational or institution-specific (exam body, civil registry, broker app); fees and steps change by country"
   },
   {
    "id": "apply-birth-certificate",
@@ -18708,8 +18731,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "navigational or institution-specific (exam body, civil registry, broker app); fees and steps change by country"
   },
   {
    "id": "2077-cyberpunk-make-money",
@@ -18736,8 +18760,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "video-game money tips: trademarked game titles, free wiki content, nobody pays for a PDF"
   },
   {
    "id": "fast-gta-make-money",
@@ -18762,8 +18787,9 @@
     "de"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "video-game money tips: trademarked game titles, free wiki content, nobody pays for a PDF"
   },
   {
    "id": "make-money-stardew-valley",
@@ -18790,8 +18816,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "video-game money tips: trademarked game titles, free wiki content, nobody pays for a PDF"
   },
   {
    "id": "busines-teen",
@@ -18818,8 +18845,10 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-25",
+   "slug": "business-ideas-for-teens-workbook"
   },
   {
    "id": "busines-small-town",
@@ -18845,8 +18874,9 @@
     "gh"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:small-business-income-expense-tracker"
   },
   {
    "id": "busines-student",
@@ -18873,8 +18903,9 @@
     "us"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:40-low-capital-business-ideas-ghana"
   },
   {
    "id": "busines-teenag",
@@ -18901,8 +18932,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of an existing product or of another pick today"
   },
   {
    "id": "busines-student-university",
@@ -18929,8 +18961,9 @@
     "us"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:40-low-capital-business-ideas-ghana"
   },
   {
    "id": "busines-mom",
@@ -18957,8 +18990,10 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-25",
+   "slug": "business-ideas-for-moms"
   },
   {
    "id": "hustle-side-teach",
@@ -18985,8 +19020,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:side-hustle-x-guide"
   },
   {
    "id": "hustle-side-teen",
@@ -19013,8 +19049,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:side-hustle-x-guide"
   },
   {
    "id": "beginn-hustle-side",
@@ -19041,8 +19078,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:side-hustle-x-guide"
   },
   {
    "id": "hustle-job-side",
@@ -19069,8 +19107,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:side-hustle-x-guide"
   },
   {
    "id": "house-money-save",
@@ -19097,8 +19136,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:couples-budget-planner"
   },
   {
    "id": "money-save-wedd",
@@ -19123,8 +19163,9 @@
     "de"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:couples-budget-planner"
   },
   {
    "id": "income-low-money-save",
@@ -19151,8 +19192,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:low-income-budget-playbook"
   },
   {
    "id": "buy-car-money-save",
@@ -19179,8 +19221,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of an existing product or of another pick today"
   },
   {
    "id": "kid-money-save",
@@ -19207,8 +19250,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:couples-budget-planner"
   },
   {
    "id": "jar-money-save",
@@ -19235,8 +19279,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:couples-budget-planner"
   },
   {
    "id": "gta-invest",
@@ -19262,8 +19307,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:investment-tracker-and-beginners-guide"
   },
   {
    "id": "invest-money",
@@ -19290,8 +19336,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:investment-tracker-and-beginners-guide"
   },
   {
    "id": "sell-ticket-ticketmast",
@@ -19317,8 +19364,9 @@
     "gh"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "brand-specific platform how-to; policies change and the platform's own help pages answer it free"
   },
   {
    "id": "item-roblox-sell",
@@ -19345,8 +19393,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "brand-specific platform how-to; policies change and the platform's own help pages answer it free"
   },
   {
    "id": "amazon-book-sell",
@@ -19373,8 +19422,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "brand-specific platform how-to; policies change and the platform's own help pages answer it free"
   },
   {
    "id": "art-sell",
@@ -19399,8 +19449,10 @@
     "us"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-25",
+   "slug": "sell-your-art-playbook"
   },
   {
    "id": "account-fortnite-sell",
@@ -19426,8 +19478,9 @@
     "gh"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "brand-specific platform how-to (selling game accounts also breaks platform terms); freelancing client guides already live"
   },
   {
    "id": "interview-lead-position-question-team",
@@ -19454,8 +19507,10 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-25",
+   "slug": "team-lead-interview-questions"
   },
   {
    "id": "a-get-job-teen",
@@ -19482,8 +19537,10 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-25",
+   "slug": "first-job-for-teens-guide"
   },
   {
    "id": "a-fresh-get-job",
@@ -19510,8 +19567,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of backlog:a-get-job-teen"
   },
   {
    "id": "experience-get-job-no",
@@ -19538,8 +19596,10 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-25",
+   "slug": "get-a-job-no-experience"
   },
   {
    "id": "cv-grad-school",
@@ -19566,8 +19626,10 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-25",
+   "slug": "academic-cv-grad-school-phd"
   },
   {
    "id": "application-cv-job",
@@ -19594,8 +19656,9 @@
     "de"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:job-application-tracker-and-strategy"
   },
   {
    "id": "application-cv-phd",
@@ -19622,8 +19685,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate: SAT prep guide already live; PhD CV merged into today's grad-school CV product"
   },
   {
    "id": "cv-driv-job",
@@ -19650,8 +19714,10 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-25",
+   "slug": "driver-cv-templates"
   },
   {
    "id": "cv-job-uk",
@@ -19677,8 +19743,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:how-to-get-a-job-uk-guide"
   },
   {
    "id": "a-client-get-personal-train",
@@ -19705,8 +19772,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:freelancing-for-beginners-first-client"
   },
   {
    "id": "a-client-get-hairstylist",
@@ -19733,8 +19801,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:virtual-assistant-starter-kit"
   },
   {
    "id": "agency-care-client-get-home",
@@ -19761,8 +19830,10 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-25",
+   "slug": "home-care-agency-client-playbook"
   },
   {
    "id": "client-get-upwork",
@@ -19789,8 +19860,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "brand-specific platform how-to (selling game accounts also breaks platform terms); freelancing client guides already live"
   },
   {
    "id": "client-get-id-zerodha",
@@ -19817,8 +19889,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "navigational or institution-specific (exam body, civil registry, broker app); fees and steps change by country"
   },
   {
    "id": "busines-chatgpt-prompt",
@@ -19845,8 +19918,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:chatgpt-prompts-for-teachers"
   },
   {
    "id": "analysi-chatgpt-data-prompt",
@@ -19873,8 +19947,10 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-25",
+   "slug": "ai-prompts-for-data-analysis"
   },
   {
    "id": "ai-busines-tool",
@@ -19901,8 +19977,10 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-25",
+   "slug": "ai-for-small-business-workbook"
   },
   {
    "id": "college-student-study",
@@ -19929,8 +20007,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:resume-templates-for-freshers"
   },
   {
    "id": "pas-volleyball",
@@ -19957,8 +20036,10 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-25",
+   "slug": "volleyball-passing-drills-guide"
   },
   {
    "id": "nclex-pas",
@@ -19983,8 +20064,9 @@
     "gh"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of a live product (nursing licensure study guide; wedding planning checklist and budget)"
   },
   {
    "id": "27-madden-pas",
@@ -20010,8 +20092,9 @@
     "gh"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "video-game tips for a trademarked title"
   },
   {
    "id": "common-entrance-past-question",
@@ -20038,8 +20121,10 @@
     "gh"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-25",
+   "slug": "common-entrance-practice-questions"
   },
   {
    "id": "past-question-wassce",
@@ -20064,8 +20149,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:past-questions-for-bece-guide"
   },
   {
    "id": "gce-neco-past-question",
@@ -20090,8 +20176,9 @@
     "gh"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "overlaps the live WAEC past-questions guide (same senior secondary syllabus); official past papers can't be reproduced"
   },
   {
    "id": "english-jamb-past-question",
@@ -20116,8 +20203,10 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-25",
+   "slug": "utme-use-of-english-practice"
   },
   {
    "id": "junior-past-question-waec",
@@ -20419,8 +20508,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of a live product (nursing licensure study guide; wedding planning checklist and budget)"
   },
   {
    "id": "europe-plan-trip",
@@ -20446,8 +20536,10 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-25",
+   "slug": "europe-trip-planner"
   },
   {
    "id": "interview-job",
