@@ -1358,7 +1358,7 @@ TAGS: <3–5 comma-separated tags>
 }
 
 /**
- * article --file=<path> --slugs=a,b,c
+ * article --file=<path> --slugs=a,b,c [--post-slug=clean-address]
  * Publish a hand-written Journal article (same TITLE/EXCERPT/TAGS/--- format
  * the blog command expects from the model) and mark the linked products as
  * blogged. Used when the free model quota is spent.
@@ -1381,7 +1381,8 @@ async function cmdArticle() {
     if (!html.includes(`/product/${slug}`)) throw new Error(`article does not link /product/${slug}`);
     items.push({ slug, pub });
   }
-  const postSlug = `${slugify(title)}-${Date.now().toString(36).slice(-4)}`;
+  const fixed = flag('post-slug'); // --post-slug=clean-address when other pages must link to it
+  const postSlug = typeof fixed === 'string' ? slugify(fixed) : `${slugify(title)}-${Date.now().toString(36).slice(-4)}`;
   await sb('/rest/v1/blog_posts', {
     method: 'POST',
     body: {

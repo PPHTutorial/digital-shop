@@ -6744,6 +6744,36 @@ dialog[open].admin-modal-container {
   text-decoration: underline;
 }
 
+/* Tables in Journal articles (town times, lists of dates) */
+.pd-markdown table {
+  width: 100%;
+  margin: 4px 0 22px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+}
+
+.pd-markdown th,
+.pd-markdown td {
+  padding: 9px 12px 9px 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.pd-markdown th {
+  border-bottom: 2px solid var(--text);
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .pd-markdown th,
+  .pd-markdown td {
+    padding-right: 8px;
+    font-size: .94em;
+  }
+}
+
 .pd-markdown code {
   padding: 2px 6px;
   border-radius: 4px;
