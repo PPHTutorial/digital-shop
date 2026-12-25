@@ -5607,10 +5607,10 @@
     {
       "slug": "cat-care-tracker-health-log",
       "title": "Cat Care Tracker and Health Log",
-      "subtitle": "Feeding, weight, vet visits, vaccines, medications, litter and behaviour — all in one printable record",
+      "subtitle": "28 illustrated pages for the fridge, the vet and the sitter",
       "category": "Printables & Planners",
       "price": 4,
-      "format": "workbook",
+      "format": "pack",
       "audience": "US cat owners, new kitten adopters and multi-cat households who want organised care records",
       "demand": [
         "tracker for cats",
@@ -5625,8 +5625,8 @@
         "kitten",
         "printable"
       ],
-      "image_query": "cat kitten feline",
-      "photo_pool": "lifestyle",
+      "seo_title": "Cat Care Tracker Printable: Health Log, Vet and Weight Records",
+      "short": "28 illustrated pages to print or type into: monthly tick chart, weight chart, vet visits, vaccines, medicine, litter, claws, tail guide, sitter sheet and lost cat poster.",
       "vendor": "xumwell-mczenith",
       "topic_id": "cat-track"
     },
@@ -6107,6 +6107,80 @@
       "photo_pool": "education",
       "vendor": "xumwell-mczenith",
       "topic_id": "english-jamb-past-question"
+    },
+    {
+      "slug": "vegetable-garden-planner",
+      "title": "Vegetable Garden Planner",
+      "subtitle": "Plan your beds with cut-out vegetables, then track them to harvest",
+      "category": "Printables & Planners",
+      "price": 5,
+      "format": "pack",
+      "audience": "US home gardeners with raised beds, small plots or pots, including first-timers",
+      "demand": ["garden planner vegetable", "vegetable garden planner", "raised bed garden planner"],
+      "tags": ["garden planner", "vegetable garden", "raised bed", "seed starting", "printable"],
+      "seo_title": "Vegetable Garden Planner Printable: Raised Beds, Seeds, Harvest",
+      "short": "22 illustrated pages to print or type into. Cut out the vegetables, arrange them on a square foot bed grid, then track sowing, watering, pests and harvest.",
+      "vendor": "xumwell-mczenith",
+      "topic_id": "garden-plan-vegetable"
+    },
+    {
+      "slug": "chess-for-beginners-in-pictures",
+      "title": "Chess for Beginners in Pictures",
+      "subtitle": "The rules, first tactics and 18 puzzles, one clear diagram at a time",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "pack",
+      "audience": "Adults and older children learning chess from nothing, and parents teaching it",
+      "demand": ["learn chess", "chess for beginners", "how to play chess"],
+      "tags": ["chess", "chess for beginners", "learn chess", "board games", "puzzles"],
+      "seo_title": "Chess for Beginners in Pictures: Rules, Tactics and Puzzles PDF",
+      "short": "A 28-page illustrated chess guide. How every piece moves, check, mate, castling, forks and pins, a famous game, 18 puzzles, and a board and pieces to cut out.",
+      "vendor": "xumwell-mczenith",
+      "topic_id": "ches-learn"
+    },
+    {
+      "slug": "us-road-trip-planner",
+      "title": "US Road Trip Planner",
+      "subtitle": "20 road-sign pages for the route, the gas, the pie and the back seat",
+      "category": "Printables & Planners",
+      "price": 5,
+      "format": "pack",
+      "audience": "Families, couples and friends planning a road trip across the United States",
+      "demand": ["road trip planner", "plan a road trip usa", "road trip planner printable"],
+      "tags": ["road trip", "travel planner", "usa travel", "road trip games", "printable"],
+      "seo_title": "US Road Trip Planner Printable: Route, Gas Log, Budget, Games",
+      "short": "20 illustrated pages to print or type into: draw your route, plan each day, track gas and budget, check the car, tick off 63 national parks, play road bingo.",
+      "vendor": "xumwell-mczenith",
+      "topic_id": "plan-road-trip-usa"
+    },
+    {
+      "slug": "restaurant-kitchen-logbook",
+      "title": "Restaurant Kitchen Logbook",
+      "subtitle": "Temperature, cleaning, allergen and prep sheets, each made for the place it hangs",
+      "category": "Business & Legal Documents",
+      "price": 9,
+      "format": "pack",
+      "audience": "Restaurant, cafe, takeaway and catering kitchens in the UK, US and elsewhere",
+      "demand": ["restaurant cleaning schedule", "kitchen temperature log", "food safety log sheets"],
+      "tags": ["restaurant", "food safety", "cleaning schedule", "temperature log", "allergens"],
+      "seo_title": "Restaurant Kitchen Logbook: Temperature, Cleaning, Allergen Logs",
+      "short": "20 printable A4 kitchen sheets: fridge, cooking and cooling temperatures, deliveries, cleaning by day, week and month, allergen matrix, prep list, labels and signs.",
+      "vendor": "xumwell-mczenith",
+      "topic_id": "clean-restaurant-schedule"
+    },
+    {
+      "slug": "safari-tracing-activity-book",
+      "title": "Safari Tracing and Activity Book",
+      "subtitle": "24 pages of lines, numbers, mazes and scissors for ages 3 to 6",
+      "category": "Printables & Planners",
+      "price": 4,
+      "format": "pack",
+      "audience": "Parents, grandparents and preschool teachers of children aged 3 to 6",
+      "demand": ["preschool tracing worksheets", "safari activity book", "tracing pages for kids"],
+      "tags": ["preschool", "tracing", "kids activities", "safari animals", "printable"],
+      "seo_title": "Safari Tracing Activity Book Printable for Ages 3 to 6",
+      "short": "24 pages with ten drawn animals. Trace lines, shapes and numbers 1 to 10, solve two mazes, match shadows, colour, and cut out finger puppets and a pairs game.",
+      "vendor": "xumwell-mczenith"
     }
   ]
 }

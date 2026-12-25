@@ -1,6 +1,6 @@
 {
  "_doc": "Deduplicated search-demand topics for the Digistorify product factory. Managed by tools/topic-backlog.mjs — statuses: new | planned | used | rejected. Do not hand-edit statuses.",
- "updated": "2026-12-25T09:05:27.236Z",
+ "updated": "2026-12-25T12:50:26.299Z",
  "topics": [
   {
    "id": "nclex-study",
@@ -30835,8 +30835,9 @@
     "ng"
    ],
    "score": 10.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "slug": "restaurant-kitchen-logbook"
   },
   {
    "id": "clean-schedule-uk",
@@ -79728,8 +79729,9 @@
     "ng"
    ],
    "score": 8.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "slug": "us-road-trip-planner"
   },
   {
    "id": "appointment-schedule-xfinity",
@@ -116562,8 +116564,9 @@
     "ie"
    ],
    "score": 7.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "slug": "chess-for-beginners-in-pictures"
   },
   {
    "id": "arabic-learn",
@@ -141137,8 +141140,9 @@
     "us"
    ],
    "score": 7.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "slug": "vegetable-garden-planner"
   },
   {
    "id": "novel-plan-visual",
