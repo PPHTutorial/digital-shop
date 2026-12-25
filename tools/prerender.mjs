@@ -178,7 +178,10 @@ const PAGE_LOADER = `  <div id="page-loader" class="page-loader">
 
 `;
 
-function headMeta(html, { title, description, canonical, jsonLd }) {
+// `image` is what WhatsApp and Facebook show when the page is shared. WhatsApp
+// skips pictures over 600 KB and most covers are bigger, so a page only gets its
+// own picture when we have a light one for it. The others keep the shop's.
+function headMeta(html, { title, description, canonical, jsonLd, image }) {
   const desc = escapeHtml(description || '');
   const before = html;
   html = html
@@ -193,6 +196,7 @@ function headMeta(html, { title, description, canonical, jsonLd }) {
     .replace(/(<meta property="og:url" content=")[^"]*(">)/, `$1${canonical}$2`)
     .replace(/(<meta name="twitter:title" content=")[^"]*(">)/, `$1${escapeHtml(title)}$2`)
     .replace(/(<meta name="twitter:description" content=")[^"]*(">)/, `$1${desc}$2`)
+    .replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*(">)/g, (tag, a, b) => (image ? a + escapeHtml(image) + b : tag))
     // \u003c so a stray "</script>" in any field can't break out of the block.
     .replace('</head>', `  <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>\n</head>`);
   return html;
@@ -212,6 +216,7 @@ function renderPost(shell, post) {
     title: `${post.seo_title || post.title} | Digistorify Journal`,
     description: post.seo_description || post.excerpt,
     canonical: clean,
+    image: post.cover_url?.startsWith(`${SITE}/img/`) ? post.cover_url : undefined,
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [
@@ -295,6 +300,7 @@ function renderProduct(shell, p) {
     title: `${p.seo?.page_title || p.title} | Digistorify`,
     description: summary,
     canonical: clean,
+    image: p.seo?.share_image,
     jsonLd: {
       '@context': 'https://schema.org',
       '@graph': [{

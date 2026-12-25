@@ -1205,7 +1205,7 @@ async function publishOne(spec, { draft, update = false }) {
     license_type: 'single-seat',
     delivery_note: spec.delivery_note || `${spec.title} — ${meta.pages}-page ${ext === 'docx' ? 'Word document' : 'PDF'}, delivered instantly to your Digistorify vault.`,
     tags: spec.tags || [],
-    seo: { title: (spec.seo_title || `${spec.title} — ${spec.subtitle}`).slice(0, 70), description: (spec.seo_description || shortDescription).slice(0, 160), ...(spec.page_title ? { page_title: spec.page_title } : {}), ...(spec.price_until ? { price_until: spec.price_until } : {}) },
+    seo: { title: (spec.seo_title || `${spec.title} — ${spec.subtitle}`).slice(0, 70), description: (spec.seo_description || shortDescription).slice(0, 160), ...(spec.page_title ? { page_title: spec.page_title } : {}), ...(spec.price_until ? { price_until: spec.price_until } : {}), ...(spec.share_image ? { share_image: spec.share_image } : {}) },
   };
   let row;
   if (updating) {
