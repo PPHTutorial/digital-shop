@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomUUID, randomBytes } from 'node:crypto';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');0
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 try { process.loadEnvFile(path.join(ROOT, '.env')); } catch {}
 const SEED_DOMAIN = 'seed.example.com';
 const SEED_PROVIDER = 'seed';
@@ -477,12 +477,15 @@ async function engage() {
   const allPosts = await selectAll('blog_posts', 'select=id').catch(() => []);
 
   let targetProducts = allProducts;
+  const reviewedIds = new Set();
   if (slugFilter) {
     targetProducts = allProducts.filter((p) => slugFilter.has(p.slug));
   } else if (newOnly) {
-    const seedOrders = await selectAll('orders', `select=product_id&provider=eq.${SEED_PROVIDER}`);
-    const engagedProductIds = new Set(seedOrders.map((o) => o.product_id));
-    targetProducts = allProducts.filter((p) => !engagedProductIds.has(p.id) || Number(p.view_count || 0) === 0);
+    // Engaged = has reviews and views. Orders alone do not count: a run that
+    // stopped early leaves orders behind but no reviews or views.
+    for (const r of await selectAll('reviews', 'select=product_id&order=id')) reviewedIds.add(r.product_id);
+    targetProducts = allProducts.filter((p) => !reviewedIds.has(p.id) || Number(p.view_count || 0) === 0);
+    console.log(`Skipping ${allProducts.length - targetProducts.length} product(s) that already have engagement.`);
   }
 
   let targetPosts = allPosts;
@@ -502,73 +505,86 @@ async function engage() {
   console.log(`Engaging ${targetProducts.length} product(s) and ${targetPosts.length} blog post(s) using ${users.length} existing seed users…`);
 
   if (targetProducts.length) {
-    const existingReviews = (await Promise.all(chunk(targetProducts.map((p) => p.id), 100).map((ids) =>
-      selectAll('reviews', `select=product_id,user_id&product_id=${inList(ids)}`),
-    ))).flat();
-    const seenReviews = new Set(existingReviews.map((r) => `${r.product_id}:${r.user_id}`));
+    const manifest = await readManifest();
+    let totalOrders = 0, totalReviews = 0, totalWish = 0, totalCart = 0;
 
-    const orders = [], items = [], reviews = [], wish = [], cart = [];
-    for (const p of targetProducts) {
-      const buyers = sample(users, 18 + rand(28));
-      for (const u of buyers) {
-        const id = randomUUID();
-        const created = daysAgo(45);
-        const roll = rand(100);
-        const final = roll < 88 ? 'paid' : roll < 93 ? 'refunded' : 'failed';
-        orders.push({
-          id,
-          user_id: u.id,
-          product_id: p.id,
-          customer_email: u.email,
-          customer_name: u.name,
-          customer_country: u.country,
-          amount: Number(p.price).toFixed(2),
-          subtotal: Number(p.price).toFixed(2),
-          currency: p.currency || 'USD',
-          provider: SEED_PROVIDER,
-          provider_reference: `SEED-${id}`,
-          status: 'pending',
-          created_at: created,
-          paid_at: roll < 93 ? created : null,
-          _final: final,
-        });
-        items.push({ order_id: id, product_id: p.id, title_snapshot: p.title, unit_price: p.price, quantity: 1, currency: p.currency || 'USD' });
-        if (final === 'paid' && rand(100) < 65) {
-          const rk = `${p.id}:${u.id}`;
-          if (!seenReviews.has(rk)) {
-            seenReviews.add(rk);
-            const rating = pickRating();
-            const [title, body] = pick(REVIEW_TEXT[rating]);
-            reviews.push({ product_id: p.id, user_id: u.id, order_id: id, rating, title, body, status: rand(100) < 85 ? 'approved' : 'pending', created_at: daysAgo(40) });
+    for (const batch of chunk(targetProducts, 5)) {
+      const existingReviews = (await Promise.all(chunk(batch.map((p) => p.id), 100).map((ids) =>
+        selectAll('reviews', `select=product_id,user_id&product_id=${inList(ids)}`),
+      ))).flat();
+      const seenReviews = new Set(existingReviews.map((r) => `${r.product_id}:${r.user_id}`));
+
+      const orders = [], items = [], reviews = [], wish = [], cart = [];
+      for (const p of batch) {
+        if (reviewedIds.has(p.id)) continue; // only its views are missing
+        const buyers = sample(users, 18 + rand(28));
+        for (const u of buyers) {
+          const id = randomUUID();
+          const created = daysAgo(45);
+          const roll = rand(100);
+          const final = roll < 88 ? 'paid' : roll < 93 ? 'refunded' : 'failed';
+          orders.push({
+            id,
+            user_id: u.id,
+            product_id: p.id,
+            customer_email: u.email,
+            customer_name: u.name,
+            customer_country: u.country,
+            amount: Number(p.price).toFixed(2),
+            subtotal: Number(p.price).toFixed(2),
+            currency: p.currency || 'USD',
+            provider: SEED_PROVIDER,
+            provider_reference: `SEED-${id}`,
+            status: 'pending',
+            created_at: created,
+            paid_at: roll < 93 ? created : null,
+            _final: final,
+          });
+          items.push({ order_id: id, product_id: p.id, title_snapshot: p.title, unit_price: p.price, quantity: 1, currency: p.currency || 'USD' });
+          if (final === 'paid' && rand(100) < 65) {
+            const rk = `${p.id}:${u.id}`;
+            if (!seenReviews.has(rk)) {
+              seenReviews.add(rk);
+              const rating = pickRating();
+              const [title, body] = pick(REVIEW_TEXT[rating]);
+              reviews.push({ product_id: p.id, user_id: u.id, order_id: id, rating, title, body, status: rand(100) < 85 ? 'approved' : 'pending', created_at: daysAgo(40) });
+            }
           }
         }
+        for (const u of sample(users, 25 + rand(36))) wish.push({ user_id: u.id, product_id: p.id, added_at: daysAgo(45) });
+        for (const u of sample(users, 4 + rand(9))) cart.push({ user_id: u.id, product_id: p.id, quantity: 1, added_at: daysAgo(10) });
       }
-      for (const u of sample(users, 25 + rand(36))) wish.push({ user_id: u.id, product_id: p.id, added_at: daysAgo(45) });
-      for (const u of sample(users, 4 + rand(9))) cart.push({ user_id: u.id, product_id: p.id, quantity: 1, added_at: daysAgo(10) });
+
+      if (orders.length) {
+        const strip = (o) => Object.fromEntries(Object.entries(o).filter(([k]) => !k.startsWith('_')));
+        for (const part of chunk(orders, 200)) await rest('POST', 'orders', '', part.map(strip));
+        for (const part of chunk(items, 200)) await rest('POST', 'order_items', '', part);
+        const paidIds = orders.filter((o) => o._final !== 'failed').map((o) => o.id);
+        for (const part of chunk(paidIds, 20)) await rest('PATCH', 'orders', `id=${inList(part)}`, { status: 'paid' });
+        const refundIds = orders.filter((o) => o._final === 'refunded').map((o) => o.id);
+        for (const part of chunk(refundIds, 20)) await rest('PATCH', 'orders', `id=${inList(part)}`, { status: 'refunded', refunded_at: new Date().toISOString() });
+        const failIds = orders.filter((o) => o._final === 'failed').map((o) => o.id);
+        for (const part of chunk(failIds, 20)) await rest('PATCH', 'orders', `id=${inList(part)}`, { status: 'failed' });
+
+        for (const part of chunk(reviews, 200)) await rest('POST', 'reviews', '', part);
+        for (const part of chunk(wish, 500)) await rest('POST', 'wishlist_items', '', part, 'resolution=ignore-duplicates,return=minimal');
+        for (const part of chunk(cart, 500)) await rest('POST', 'cart_items', '', part, 'resolution=ignore-duplicates,return=minimal');
+      }
+
+      await pool(batch, 5, async (p) => {
+        const add = 150 + rand(750);
+        manifest.views[p.id] = (manifest.views[p.id] || 0) + add;
+        await rest('PATCH', 'products', `id=eq.${p.id}`, { view_count: Number(p.view_count || 0) + add });
+      });
+      await writeManifest(manifest);
+
+      totalOrders += orders.length;
+      totalReviews += reviews.length;
+      totalWish += wish.length;
+      totalCart += cart.length;
+      console.log(`  batch done (${batch.length} products): +${orders.length} orders, +${reviews.length} reviews`);
     }
-
-    const strip = (o) => Object.fromEntries(Object.entries(o).filter(([k]) => !k.startsWith('_')));
-    for (const part of chunk(orders, 500)) await rest('POST', 'orders', '', part.map(strip));
-    for (const part of chunk(items, 500)) await rest('POST', 'order_items', '', part);
-    const paidIds = orders.filter((o) => o._final !== 'failed').map((o) => o.id);
-    for (const part of chunk(paidIds, 200)) await rest('PATCH', 'orders', `id=${inList(part)}`, { status: 'paid' });
-    const refundIds = orders.filter((o) => o._final === 'refunded').map((o) => o.id);
-    for (const part of chunk(refundIds, 200)) await rest('PATCH', 'orders', `id=${inList(part)}`, { status: 'refunded', refunded_at: new Date().toISOString() });
-    const failIds = orders.filter((o) => o._final === 'failed').map((o) => o.id);
-    for (const part of chunk(failIds, 200)) await rest('PATCH', 'orders', `id=${inList(part)}`, { status: 'failed' });
-
-    for (const part of chunk(reviews, 500)) await rest('POST', 'reviews', '', part);
-    for (const part of chunk(wish, 1000)) await rest('POST', 'wishlist_items', '', part, 'resolution=ignore-duplicates,return=minimal');
-    for (const part of chunk(cart, 1000)) await rest('POST', 'cart_items', '', part, 'resolution=ignore-duplicates,return=minimal');
-
-    const manifest = await readManifest();
-    await pool(targetProducts, 10, async (p) => {
-      const add = 150 + rand(750);
-      manifest.views[p.id] = (manifest.views[p.id] || 0) + add;
-      await rest('PATCH', 'products', `id=eq.${p.id}`, { view_count: Number(p.view_count || 0) + add });
-    });
-    await writeManifest(manifest);
-    console.log(`  products: +${orders.length} orders, +${reviews.length} reviews, +${wish.length} saves, +${cart.length} cart items`);
+    console.log(`  products total: +${totalOrders} orders, +${totalReviews} reviews, +${totalWish} saves, +${totalCart} cart items`);
   }
 
   if (targetPosts.length) {
