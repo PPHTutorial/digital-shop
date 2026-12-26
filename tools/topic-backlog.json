@@ -1,6 +1,6 @@
 {
  "_doc": "Deduplicated search-demand topics for the Digistorify product factory. Managed by tools/topic-backlog.mjs — statuses: new | planned | used | rejected. Do not hand-edit statuses.",
- "updated": "2026-12-25T12:50:26.299Z",
+ "updated": "2026-12-26T10:36:31.622Z",
  "topics": [
   {
    "id": "nclex-study",
@@ -6024,8 +6024,9 @@
     "ng"
    ],
    "score": 14.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of a live product (write-a-book-planner, debt-payoff-planner and save-money-to-pay-off-debt, freelancing-for-beginners-first-client)"
   },
   {
    "id": "application-job",
@@ -7480,8 +7481,9 @@
     "ng"
    ],
    "score": 13.8,
-   "status": "new",
-   "added": "2026-12-20"
+   "status": "rejected",
+   "added": "2026-12-20",
+   "note": "needs claims about which named AI tools are free, which change and break the no-company-pricing rule; overlaps three live AI products"
   },
   {
    "id": "ai-busines-use",
@@ -7541,8 +7543,9 @@
     "ng"
    ],
    "score": 13.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of a live product (write-a-book-planner, debt-payoff-planner and save-money-to-pay-off-debt, freelancing-for-beginners-first-client)"
   },
   {
    "id": "essay-pte-writ",
@@ -8739,8 +8742,9 @@
     "ng"
    ],
    "score": 13.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of a live product (write-a-book-planner, debt-payoff-planner and save-money-to-pay-off-debt, freelancing-for-beginners-first-client)"
   },
   {
    "id": "etsy-sell",
@@ -10588,8 +10592,9 @@
     "ng"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "Indian entrance exam outside the target markets; syllabus and weightage claims can't be checked unattended"
   },
   {
    "id": "plan-planet-zoo",
@@ -10677,8 +10682,10 @@
     "gh"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-26",
+   "slug": "train-your-memory-workbook"
   },
   {
    "id": "communication-improve-skill",
@@ -10706,8 +10713,9 @@
     "gh"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "planned",
+   "added": "2026-12-18",
+   "planned": "2026-12-26"
   },
   {
    "id": "improve-sing-voice",
@@ -11106,8 +11114,9 @@
     "ng"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "state filing how-to with fees that change; the live how-to-start-an-llc-workbook covers forming an LLC"
   },
   {
    "id": "kentucky-llc-start",
@@ -11430,8 +11439,10 @@
     "ng"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-26",
+   "slug": "single-member-llc-tax-organizer"
   },
   {
    "id": "file-llc-tax",
@@ -11548,8 +11559,9 @@
     "us"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "planned",
+   "added": "2026-12-18",
+   "planned": "2026-12-26"
   },
   {
    "id": "android-digital-plann",
@@ -12366,8 +12378,10 @@
     "de"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-26",
+   "slug": "classroom-management-kit"
   },
   {
    "id": "cert-junior-study",

@@ -6201,6 +6201,51 @@
       "delivery_note": "Launch price until 6 February 2027. From that day it is $110. You get one PDF of 504 pages, in your Digistorify account as soon as you have paid.",
       "vendor": "xumwell-mczenith",
       "seo_description": "Work out your own 2027 from your birthday, your name and your birth town. A 504-page almanac of astrology, numerology and the Year of the Fire Goat."
+    },
+    {
+      "slug": "single-member-llc-tax-organizer",
+      "title": "Single-Member LLC Tax Organizer",
+      "subtitle": "A year of income, expense, mileage and estimated tax records, ready for your tax preparer",
+      "category": "Business & Legal Documents",
+      "price": 7,
+      "format": "pack",
+      "audience": "US owners of one-person LLCs, freelancers and sole proprietors who file with a tax preparer",
+      "demand": ["how to file taxes as a single member llc", "how to file taxes as an llc single member", "how to file your taxes as a single member llc"],
+      "tags": ["llc", "small business taxes", "bookkeeping", "tax organizer", "self employed"],
+      "seo_title": "Single-Member LLC Tax Organizer: Income, Expense and Mileage Logs",
+      "short": "19 fillable US Letter pages for a one-person LLC: income and expense ledgers coded to Schedule C lines, mileage, home office, tax set-aside, estimated payments, 1099s and a one-page summary for your preparer.",
+      "vendor": "xumwell-mczenith",
+      "topic_id": "a-file-llc-memb-single-tax"
+    },
+    {
+      "slug": "classroom-management-kit",
+      "title": "Classroom Management Kit",
+      "subtitle": "Seating charts, routine cards, behavior records, calm words and notes home for K-12 teachers",
+      "category": "Printables & Planners",
+      "price": 6,
+      "format": "pack",
+      "audience": "US K-12 teachers, new teachers and substitutes setting up classroom routines",
+      "demand": ["classroom management tips", "classroom management ideas", "classroom management examples", "classroom management guide"],
+      "tags": ["classroom management", "teacher printables", "seating chart", "classroom routines", "behavior log"],
+      "seo_title": "Classroom Management Kit: Seating Charts, Routine Cards, Logs",
+      "short": "18 printable, fillable US Letter pages for teachers: two seating plans, 12 routine cards to cut out plus blanks, the first five days, a four-week behavior grid, calm words, parent log, good news notes and a sub page.",
+      "vendor": "xumwell-mczenith",
+      "topic_id": "classroom-management"
+    },
+    {
+      "slug": "train-your-memory-workbook",
+      "title": "Train Your Memory: A 30-Day Fold-and-Test Workbook",
+      "subtitle": "Memory palace, number sounds, names and spaced review, practised on pages that test you",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "pack",
+      "audience": "Adults and older students in the UK, US and elsewhere who want a better everyday memory for names, lists and numbers",
+      "demand": ["how to improve memory", "how to improve my memory", "how to improve your memory", "how to improve on your memory"],
+      "tags": ["memory", "memory palace", "brain training", "study skills", "workbook"],
+      "seo_title": "Train Your Memory: 30-Day Memory Palace and Names Workbook",
+      "short": "18 printable A4 pages that test you: study the left half, fold it back, recall on the right. Starting score, memory palace, the major system for numbers, names, the story method, spaced review and weekly tests.",
+      "vendor": "xumwell-mczenith",
+      "topic_id": "improve-memory"
     }
   ]
 }
