@@ -80,6 +80,12 @@ jobs:
       - name: Prerender blog/ and product/ from live data
         run: node tools/prerender.mjs
 
+      # One landing page per product (tools/landing/), rebuilt so that its price
+      # follows the shop. A page that fails its check keeps its last good version.
+      - name: Rebuild product landing pages
+        continue-on-error: true
+        run: node tools/landing-pages.mjs
+
       - name: Rebuild Tailwind CSS for any new classes + restamp pages
         run: npm run build:css && node tools/build.mjs
 
@@ -89,14 +95,14 @@ jobs:
       - name: Commit & push if anything changed
         id: content
         run: |
-          if [ -z "$(git status --porcelain -- blog product sitemap.xml css/tailwind.css *.html)" ]; then
+          if [ -z "$(git status --porcelain -- blog product sitemap.xml llms.txt css/tailwind.css *.html)" ]; then
             echo "No content changes — nothing to deploy."
             echo "pushed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add blog product sitemap.xml css/tailwind.css *.html
+          git add blog product sitemap.xml llms.txt css/tailwind.css *.html
           git commit -m "chore: refresh prerendered content + sitemap"
           git push
           echo "pushed=true" >> "$GITHUB_OUTPUT"

@@ -22,6 +22,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { landingPages } from './landing-pages.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_FILE = path.join(ROOT, 'sitemap.xml');
@@ -97,8 +98,20 @@ async function build() {
 
   const categoryNames = [...new Set(products.map((row) => row.category?.trim()).filter(Boolean))].sort();
 
+  // Each product's own landing page (tools/landing/), while that product is on sale.
+  const onSale = new Map(products.map((row) => [row.slug, row]));
+  const landings = (await landingPages()).filter((page) => onSale.has(page.product));
+
   const entries = [
     ...STATIC_PATHS.map((p) => ({ ...p, loc: `${SITE}${p.loc}` })),
+    ...landings.map((page) => ({
+      loc: `${SITE}/${page.address}`,
+      lastmod: new Date(Math.max(new Date(page.updated || page.published), new Date(onSale.get(page.product).updated_at))).toISOString(),
+      changefreq: 'weekly',
+      priority: '0.9',
+      image: `${SITE}${page.share_image}`,
+      imageTitle: onSale.get(page.product).title,
+    })),
     ...categoryNames.map((name) => ({
       loc: `${SITE}/store?category=${encodeURIComponent(name)}`,
       changefreq: 'weekly',

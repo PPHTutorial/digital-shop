@@ -40,6 +40,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { landingPages, problems } from './landing-pages.mjs';
 
 const run = promisify(execFile);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -1165,6 +1166,12 @@ async function publishOne(spec, { draft, update = false }) {
   const existing = await sb(`/rest/v1/products?select=id,vendor_id,is_published,published_at&slug=eq.${encodeURIComponent(spec.slug)}`);
   const updating = existing.length > 0;
   if (updating && !update) throw new Error('a product with this slug already exists (use --update to refresh it)');
+  if (!updating && !draft) { // since 27 Dec 2026 every new product has its own landing page before it goes on sale
+    const page = (await landingPages()).find((p) => p.product === spec.slug);
+    if (!page) throw new Error(`no landing page: write tools/landing/<address>.json and .tpl (see tools/landing-pages.mjs)`);
+    const bad = await problems(page);
+    if (bad.length) throw new Error(`landing page /${page.address} is not ready: ${bad.join('; ')}`);
+  }
   if (updating && existing[0].vendor_id) {
     const house = await sb(`/rest/v1/house_stores?select=vendor_id&vendor_id=eq.${existing[0].vendor_id}`).catch((err) => {
       if (/PGRST205/.test(err.message)) throw new Error('product sits in a vendor store and the house_stores migration is not applied, so it cannot be verified as a house store');
