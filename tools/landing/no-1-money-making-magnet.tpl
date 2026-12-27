@@ -215,11 +215,12 @@
     <section class="sec">
       <div class="in">
         <h2>Some of the 52 pages</h2>
+        <p>The bars stand in for the words. Your copy has every word.</p>
         <div class="pages">
           <img src="/img/no-1-money-making-magnet/page-days.webp" width="720" height="1016" loading="lazy" alt="A page from the book: for each soul day, the days to abstain, pluck, cover, wash and set the bowl, and the first soul day of every month in 2027">
           <img src="/img/no-1-money-making-magnet/page-elements.webp" width="720" height="1016" loading="lazy" alt="A page from the book: photographs of the bowl, rice, cinnamon, toffees, coins, candle and perfume with what each stands for">
-          <img src="/img/no-1-money-making-magnet/page-bowl.webp" width="720" height="1016" loading="lazy" alt="A page from the book: how to set the bowl in seven steps, with a labelled picture from above">
-          <img src="/img/no-1-money-making-magnet/page-thirty.webp" width="720" height="1016" loading="lazy" alt="A page from the book: the first fifteen of thirty working days, one job on each line with a box to tick">
+          <img src="/img/no-1-money-making-magnet/page-bowl.webp" width="720" height="1016" loading="lazy" alt="A page from the book: how to set the bowl, with a labelled picture from above and the seven steps hidden">
+          <img src="/img/no-1-money-making-magnet/page-thirty.webp" width="720" height="1016" loading="lazy" alt="A page from the book: the first fifteen of thirty working days, one job on each line with a box to tick, most of them hidden">
         </div>
       </div>
     </section>

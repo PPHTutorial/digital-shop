@@ -34,6 +34,7 @@
  * (comma list, preferred order), CHROME_PATH.
  */
 
+import { createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir, stat, access, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { execFile } from 'node:child_process';
@@ -1178,6 +1179,15 @@ async function publishOne(spec, { draft, update = false }) {
       throw err;
     });
     if (!house.length) throw new Error('refusing to update: that slug belongs to an independent seller, not a first-party or house-store product');
+  }
+
+  // Shop pictures must not give the product away: .factory/studio/leak.py reads them all and signs the ones it checked.
+  if (pack && (meta.sample || (!updating && !draft))) {
+    if (!meta.sample) throw new Error(`the pictures are not checked: python .factory/studio/leak.py ${spec.slug}`);
+    for (const name of ['cover.png', ...Array.from({ length: meta.previews || 0 }, (_, k) => `preview-${k + 1}.png`)]) {
+      const hash = createHash('sha256').update(await readFile(path.join(dir, name))).digest('hex');
+      if (meta.sample.pictures?.[name] !== hash) throw new Error(`${name} changed after the check: run python .factory/studio/leak.py ${spec.slug} again`);
+    }
   }
 
   const settings = await sb('/rest/v1/site_settings?select=max_product_file_bytes&id=eq.1');
