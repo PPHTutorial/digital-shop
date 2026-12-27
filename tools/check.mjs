@@ -191,14 +191,18 @@ async function checkHtml() {
     .filter((entry) => entry.isFile() && entry.name.endsWith('.html'))
     .map((entry) => path.join(ROOT, entry.name));
 
+  const own = new Set(['2027.html', ...(await readdir(path.join(ROOT, 'tools', 'landing')).catch(() => []))
+    .filter((name) => name.endsWith('.json')).map((name) => name.replace(/json$/, 'html'))]);
+  const standalone = (file, source) => own.has(path.basename(file)) && !source.includes('/css/app.css');
+
   for (const file of files) {
     const source = await readFile(file, 'utf8');
 
     if (!/<html[^>]+lang=/.test(source)) fail(file, 'missing lang attribute on <html>');
     if (!/<meta[^>]+name="viewport"/.test(source)) fail(file, 'missing viewport meta');
     if (!/<title>[^<]+<\/title>/.test(source)) fail(file, 'missing or empty <title>');
-    // 2027.html is an ads page with its own look: its styles are inline and it never loads app.css.
-    if (path.basename(file) !== '2027.html' && !/href="\.\/css\/app\.css\?v=[a-f0-9]{8}"/.test(source)) {
+    // 2027.html and the product landing pages (tools/landing/) have their own look: styles inline, no app.css.
+    if (!standalone(file, source) && !/href="\.\/css\/app\.css\?v=[a-f0-9]{8}"/.test(source)) {
       fail(file, 'stylesheet link is missing its cache stamp — run npm run build');
     }
     if (/<img(?![^>]*\balt=)/.test(source)) fail(file, '<img> without an alt attribute');
