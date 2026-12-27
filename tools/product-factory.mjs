@@ -7,6 +7,7 @@
  *   node tools/product-factory.mjs status              where every queued product is in the pipeline
  *   node tools/product-factory.mjs generate [--limit=N] [--slug=x] [--concurrency=N]
  *   node tools/product-factory.mjs render   [--slug=x]
+ *   node tools/product-factory.mjs pictures --slug=x           new cover and gallery only, for a live product
  *   node tools/product-factory.mjs publish  [--slug=x] [--draft] [--update] [--vendor=<house-store-slug>]
  *   node tools/product-factory.mjs assign   --vendor=<house-store-slug|first-party> [--slug=x]
  *   node tools/product-factory.mjs blog     [--limit=N]
@@ -1154,6 +1155,43 @@ async function resolveHouseStore(slug) {
   return v;
 }
 
+/** Shop pictures must not give the product away: .factory/studio/leak.py reads them all and signs the ones it checked. */
+async function picturesChecked(slug, dir, meta) {
+  if (!meta.sample) throw new Error(`the pictures are not checked: python .factory/studio/leak.py ${slug}`);
+  for (const name of ['cover.png', ...Array.from({ length: meta.previews || 0 }, (_, k) => `preview-${k + 1}.png`)]) {
+    const hash = createHash('sha256').update(await readFile(path.join(dir, name))).digest('hex');
+    if (meta.sample.pictures?.[name] !== hash) throw new Error(`${name} changed after the check: run python .factory/studio/leak.py ${slug} again`);
+  }
+}
+
+/**
+ * pictures --slug=x: new cover and gallery for a product that is already live. Nothing else changes: not the
+ * file, price, title, text or dates. Articles that show the old cover get the new one. Prints the addresses of the old pictures so that they can be removed.
+ */
+async function cmdPictures() {
+  serviceKey();
+  if (typeof flag('slug') !== 'string') throw new Error('pictures needs --slug=x');
+  for (const spec of await readQueue()) {
+    const dir = dirOf(spec.slug);
+    const meta = await readJson(path.join(dir, 'meta.json'), {});
+    await picturesChecked(spec.slug, dir, meta);
+    const [row] = await sb(`/rest/v1/products?select=id,vendor_id,cover_url,gallery_urls&slug=eq.${encodeURIComponent(spec.slug)}`);
+    if (!row) throw new Error(`${spec.slug} is not in the shop`);
+    if (row.vendor_id && !(await sb(`/rest/v1/house_stores?select=vendor_id&vendor_id=eq.${row.vendor_id}`)).length) throw new Error('refusing: that product belongs to an independent seller');
+    const stamp = Date.now();
+    const cover_url = await upload('product-images', `covers/${stamp}-${spec.slug}.png`, path.join(dir, 'cover.png'), 'image/png');
+    const gallery_urls = [];
+    for (let k = 1; k <= (meta.previews || 0); k += 1) gallery_urls.push(await upload('product-images', `gallery/${stamp}-${spec.slug}-${k}.png`, path.join(dir, `preview-${k}.png`), 'image/png'));
+    await sb(`/rest/v1/products?id=eq.${row.id}`, { method: 'PATCH', body: { cover_url, gallery_urls } });
+    // An article that shows this cover shows the new one, or it would lose its picture when the old file goes.
+    const posts = row.cover_url ? await sb(`/rest/v1/blog_posts?cover_url=eq.${encodeURIComponent(row.cover_url)}`, { method: 'PATCH', headers: { prefer: 'return=representation' }, body: { cover_url } }) : [];
+    const pub = path.join(dir, 'published.json');
+    const old = [row.cover_url, ...(row.gallery_urls || [])].filter((u) => u && u !== cover_url);
+    await writeJson(pub, { ...(await readJson(pub, {})), coverUrl: cover_url, oldPictures: old });
+    console.log(`  ✓ ${spec.slug}: cover and ${gallery_urls.length} pictures replaced, ${old.length} old ones to remove${posts.length ? `; cover updated in ${posts.map((q) => q.slug).join(', ')}` : ''}`);
+  }
+}
+
 async function publishOne(spec, { draft, update = false }) {
   const dir = dirOf(spec.slug);
   const meta = await readJson(path.join(dir, 'meta.json'), {});
@@ -1181,14 +1219,7 @@ async function publishOne(spec, { draft, update = false }) {
     if (!house.length) throw new Error('refusing to update: that slug belongs to an independent seller, not a first-party or house-store product');
   }
 
-  // Shop pictures must not give the product away: .factory/studio/leak.py reads them all and signs the ones it checked.
-  if (pack && (meta.sample || (!updating && !draft))) {
-    if (!meta.sample) throw new Error(`the pictures are not checked: python .factory/studio/leak.py ${spec.slug}`);
-    for (const name of ['cover.png', ...Array.from({ length: meta.previews || 0 }, (_, k) => `preview-${k + 1}.png`)]) {
-      const hash = createHash('sha256').update(await readFile(path.join(dir, name))).digest('hex');
-      if (meta.sample.pictures?.[name] !== hash) throw new Error(`${name} changed after the check: run python .factory/studio/leak.py ${spec.slug} again`);
-    }
-  }
+  if (pack && (meta.sample || (!updating && !draft))) await picturesChecked(spec.slug, dir, meta);
 
   const settings = await sb('/rest/v1/site_settings?select=max_product_file_bytes&id=eq.1');
   const cap = Number(settings[0]?.max_product_file_bytes || 5242880);
@@ -1510,6 +1541,7 @@ await loadEnv();
 await mkdir(OUT_DIR, { recursive: true });
 const commands = {
   research: cmdResearch,
+  pictures: cmdPictures,
   status: cmdStatus,
   generate: cmdGenerate,
   render: cmdRender,
