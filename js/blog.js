@@ -193,23 +193,35 @@ async function renderRelatedProducts() {
 }
 
 /* ==========================================================================
-   Comments — one level of replies, rendered as a flat list grouped under
-   their parent (matches the common "reply nests once" pattern).
+   Comments — recursive threaded replies so replies to replies render and
+   can be replied to and liked as well.
    ========================================================================== */
-function commentRowHtml(comment, { isReply = false } = {}) {
+const BLOG_MAX_INDENT = 3;
+
+function commentRowHtml(comment, byParent, depth = 0, parentAuthor = null) {
   const canManage = comment.is_own;
+  const children = byParent.get(comment.id) || [];
+  const nextIndent = depth < BLOG_MAX_INDENT;
+  const likeCount = Number(comment.like_count || 0);
+  const childrenHtml = children.length
+    ? `<div class="blog-comment__replies${nextIndent ? ' is-nested' : ''}">${children.map((child) => commentRowHtml(child, byParent, depth + 1, comment.author_name)).join('')}</div>`
+    : '';
   return `
-    <div class="blog-comment${isReply ? ' is-reply' : ''}" data-comment-id="${comment.id}">
+    <div class="blog-comment" data-comment-id="${comment.id}">
       <div class="blog-comment__head">
         <strong>${escapeHtml(comment.author_name)}</strong>
+        ${depth >= BLOG_MAX_INDENT && parentAuthor ? `<span class="blog-comment__to">replying to ${escapeHtml(parentAuthor)}</span>` : ''}
+        <span class="blog-comment__dot" aria-hidden="true">·</span>
         <span>${timeAgo(comment.created_at)}</span>
       </div>
       <p class="blog-comment__body">${escapeHtml(comment.body)}</p>
       <div class="blog-comment__actions">
-        ${!isReply ? `<button type="button" class="blog-comment__reply-btn" data-reply-to="${comment.id}">Reply</button>` : ''}
+        ${likeCount || comment.viewer_liked !== undefined ? `<button type="button" class="blog-comment__action-btn${comment.viewer_liked ? ' is-active' : ''}" data-like-comment="${comment.id}" aria-pressed="${Boolean(comment.viewer_liked)}">${comment.viewer_liked ? 'Liked' : 'Like'}${likeCount ? ` · ${likeCount}` : ''}</button>` : ''}
+        <button type="button" class="blog-comment__reply-btn" data-reply-to="${comment.id}">Reply</button>
         ${canManage ? `<button type="button" class="blog-comment__delete-btn" data-delete-comment="${comment.id}">Delete</button>` : ''}
       </div>
-      ${!isReply ? `<div class="blog-comment__reply-form-slot" data-reply-slot="${comment.id}"></div>` : ''}
+      <div class="blog-comment__reply-form-slot" data-reply-slot="${comment.id}"></div>
+      ${childrenHtml}
     </div>`;
 }
 
@@ -231,16 +243,11 @@ function renderComments() {
   }
 
   if (!roots.length) {
-    host.innerHTML = '<p class="text-sm py-6 text-center" style="color:var(--text-muted)">No comments yet. Be the first to share your thoughts.</p>';
+    host.innerHTML = '<p class="text-sm py-6" style="color:var(--text-muted)">No comments yet. Be the first to share your thoughts.</p>';
     return;
   }
 
-  host.innerHTML = roots.map((root) => {
-    const replies = (byParent.get(root.id) || [])
-      .map((reply) => commentRowHtml(reply, { isReply: true })).join('');
-    return commentRowHtml(root) + replies;
-  }).join('');
-
+  host.innerHTML = roots.map((root) => commentRowHtml(root, byParent, 0, null)).join('');
   renderIcons();
 }
 
@@ -384,9 +391,33 @@ function wireComments() {
   });
 
   document.querySelector('#blog-comments-list')?.addEventListener('click', async (event) => {
+    const likeBtn = event.target.closest('[data-like-comment]');
     const replyBtn = event.target.closest('[data-reply-to]');
     const cancelBtn = event.target.closest('[data-cancel-reply]');
     const deleteBtn = event.target.closest('[data-delete-comment]');
+
+    if (likeBtn) {
+      if (!currentUser) { window.location.href = signInRedirectUrl(); return; }
+      const commentId = likeBtn.dataset.likeComment;
+      const comment = engagement.comments.find((c) => c.id === commentId);
+      if (!comment) return;
+      const wasLiked = Boolean(comment.viewer_liked);
+      comment.viewer_liked = !wasLiked;
+      comment.like_count = Math.max(0, Number(comment.like_count || 0) + (wasLiked ? -1 : 1));
+      renderComments();
+      try {
+        const res = wasLiked
+          ? await supabase.from('blog_comment_likes').delete().eq('comment_id', commentId).eq('user_id', currentUser.id)
+          : await supabase.from('blog_comment_likes').insert({ comment_id: commentId, user_id: currentUser.id });
+        if (res.error) throw res.error;
+      } catch (err) {
+        comment.viewer_liked = wasLiked;
+        comment.like_count = Math.max(0, Number(comment.like_count || 0) + (wasLiked ? 1 : -1));
+        renderComments();
+        toast(err.message || 'Could not update like.', 'error');
+      }
+      return;
+    }
 
     if (replyBtn) {
       if (!currentUser) { window.location.href = signInRedirectUrl(); return; }
