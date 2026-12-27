@@ -1,6 +1,6 @@
 {
  "_doc": "Deduplicated search-demand topics for the Digistorify product factory. Managed by tools/topic-backlog.mjs — statuses: new | planned | used | rejected. Do not hand-edit statuses.",
- "updated": "2026-12-27T04:28:35.206Z",
+ "updated": "2026-12-27T09:29:11.817Z",
  "topics": [
   {
    "id": "nclex-study",
@@ -8029,8 +8029,9 @@
     "ng"
    ],
    "score": 13.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "planned",
+   "added": "2026-12-18",
+   "planned": "2026-12-27"
   },
   {
    "id": "busines-dti-regist",
@@ -10272,8 +10273,9 @@
     "ng"
    ],
    "score": 12.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:biweekly-paycheck-budget-system"
   },
   {
    "id": "jamb-pas",
@@ -11261,8 +11263,10 @@
     "gh"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-27",
+   "slug": "improve-your-singing-voice-practice-book"
   },
   {
    "id": "bit-from-kitten-stop",
@@ -11289,8 +11293,9 @@
     "gh"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "Pet product needs real cat artwork on the pages and none is approved in studio/assets yet; also sits close to the live cat care tracker. Revisit once cat drawings are approved"
   },
   {
    "id": "busines-ghana-now",
@@ -12780,8 +12785,10 @@
     "ng"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-27",
+   "slug": "junior-cycle-study-planner"
   },
   {
    "id": "roman-study",
@@ -13502,8 +13509,10 @@
     "ng"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-27",
+   "slug": "end-of-life-planner-family-file"
   },
   {
    "id": "addres-label",
@@ -13531,8 +13540,9 @@
     "ng"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "Searchers want a free label grid for Word/Sheets; label makers already give these away, and a paid PDF of label sizes is thin and leans on brand sheet codes"
   },
   {
    "id": "script-writ",
@@ -13589,8 +13599,9 @@
     "de"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "Trademarked video game, news-like and spoiler content that can't be verified; not a paid PDF"
   },
   {
    "id": "client-get-linkedin",
@@ -13618,8 +13629,9 @@
     "ng"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "planned",
+   "added": "2026-12-18",
+   "planned": "2026-12-27"
   },
   {
    "id": "book-study",

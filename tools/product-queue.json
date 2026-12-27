@@ -6246,6 +6246,51 @@
       "short": "18 printable A4 pages that test you: study the left half, fold it back, recall on the right. Starting score, memory palace, the major system for numbers, names, the story method, spaced review and weekly tests.",
       "vendor": "xumwell-mczenith",
       "topic_id": "improve-memory"
+    },
+    {
+      "slug": "end-of-life-planner-family-file",
+      "title": "End-of-Life Planner: The Family Information File",
+      "subtitle": "Who to call, where the papers are, accounts, bills, digital life and your wishes, in one fillable folder",
+      "category": "Printables & Planners",
+      "price": 8,
+      "format": "pack",
+      "audience": "US adults who want their family to find everything if they die or become seriously ill: parents, people living alone, executors helping a relative",
+      "demand": ["planner for end of life", "template for end of life planning", "excel template for end of life planning"],
+      "tags": ["end of life planner", "estate planning", "family information", "legacy planner", "when I die file"],
+      "seo_title": "End-of-Life Planner: Printable Family Information File (Fillable)",
+      "short": "20 fillable US Letter pages that tell your family where everything is: first calls, facts for the death certificate, papers, accounts, bills to stop, digital life, health care and funeral wishes, a letter and folder labels. Not a will.",
+      "vendor": "xumwell-mczenith",
+      "topic_id": "end-life-plann"
+    },
+    {
+      "slug": "improve-your-singing-voice-practice-book",
+      "title": "Improve Your Singing Voice: An 8-Week Practice Book",
+      "subtitle": "Range, breath, warm-ups, scales, pitch, vowels and a whole song, each exercise shown on the piano keys",
+      "category": "Ebooks & Guides",
+      "price": 6,
+      "format": "pack",
+      "audience": "Adult and teen beginners in the US and elsewhere who want to sing better at home, without lessons yet",
+      "demand": ["how to improve your singing voice", "how to improve singing voice", "how to improve my voice for singing", "how to improve your voice for singing"],
+      "tags": ["singing", "voice training", "vocal exercises", "practice journal", "music"],
+      "seo_title": "Improve Your Singing Voice: 8-Week Vocal Practice Book (Printable)",
+      "short": "15 printable, fillable US Letter pages for 20 minutes a day: find your range on a piano keyboard, breath and posture, an 8-step warm-up, scales and leaps shown on the keys, intervals, vowels, a song map, recording reviews and voice care.",
+      "vendor": "xumwell-mczenith",
+      "topic_id": "improve-sing-voice"
+    },
+    {
+      "slug": "junior-cycle-study-planner",
+      "title": "Junior Cycle Study Planner (Junior Cert): Third Year to the June Exams",
+      "subtitle": "Subjects and levels, grade bands, the year on one page, weekly plans, topic checklists, past papers, mocks and exam week",
+      "category": "Printables & Planners",
+      "price": 5,
+      "format": "pack",
+      "audience": "Third-year students in Ireland preparing for the Junior Cycle exams (still often called the Junior Cert), and their parents",
+      "demand": ["study tips for junior cert", "how to study for junior cert", "study guide for junior cert"],
+      "tags": ["junior cycle", "junior cert", "study planner", "revision", "Ireland"],
+      "seo_title": "Junior Cycle Study Planner (Junior Cert) for Third Year, A4",
+      "short": "15 printable, fillable A4 pages in an Irish copybook style: subjects and levels, final grade bands and CBA descriptors, the year on one page, a study week, topic checklists, past paper log, timing a paper, mocks review, last six weeks and exam week.",
+      "vendor": "xumwell-mczenith",
+      "topic_id": "cert-junior-study"
     }
   ]
 }
