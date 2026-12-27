@@ -22,8 +22,8 @@ const args = Object.fromEntries(
   }),
 );
 
-if (!['seed', 'purge', 'status', 'engage'].includes(command)) {
-  console.log('Usage: node tools/seed-test-data.mjs <seed|engage|status|purge> [--users=1000] [--new-only] [--slug=a,b] [--post-ids=id1,id2] [--count=N] [--allow-remote=<ref>] [--allow-prod]');
+if (!['seed', 'engage', 'engage-reviews', 'status', 'purge'].includes(command)) {
+  console.log('Usage: node tools/seed-test-data.mjs <seed|engage|engage-reviews|status|purge> [--users=1000] [--new-only] [--slug=a,b] [--post-ids=id1,id2] [--count=N] [--allow-remote=<ref>] [--allow-prod]');
   process.exit(command === 'help' ? 0 : 1);
 }
 
@@ -90,14 +90,30 @@ const MANIFEST = path.join(ROOT, 'tools', '.seed', `${host.replace(/[^a-z0-9.-]/
 const authHeaders = { apikey: KEY, ...(KEY.startsWith('eyJ') ? { Authorization: `Bearer ${KEY}` } : {}) };
 
 async function api(method, url, body, extra = {}) {
-  const res = await fetch(`${BASE}${url}`, {
-    method,
-    headers: { ...authHeaders, 'Content-Type': 'application/json', ...extra },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
-  const text = await res.text();
-  if (!res.ok) throw new Error(`${method} ${url.slice(0, 120)} → ${res.status} ${text.slice(0, 400)}`);
-  return text ? JSON.parse(text) : null;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      const res = await fetch(`${BASE}${url}`, {
+        method,
+        headers: { ...authHeaders, 'Content-Type': 'application/json', ...extra },
+        body: body === undefined ? undefined : JSON.stringify(body),
+      });
+      const text = await res.text();
+      if (!res.ok) {
+        if ([502, 503, 504, 520].includes(res.status) && attempt < 3) {
+          await new Promise((r) => setTimeout(r, 500 * (attempt + 1)));
+          continue;
+        }
+        throw new Error(`${method} ${url.slice(0, 120)} → ${res.status} ${text.slice(0, 400)}`);
+      }
+      return text ? JSON.parse(text) : null;
+    } catch (err) {
+      if (attempt < 3 && /fetch failed|GOAWAY|ECONNRESET|ETIMEDOUT|UND_ERR/i.test(String(err?.message || err) + ' ' + String(err?.cause?.code || ''))) {
+        await new Promise((r) => setTimeout(r, 500 * (attempt + 1)));
+        continue;
+      }
+      throw err;
+    }
+  }
 }
 const rest = (method, table, query = '', body, prefer = 'return=minimal') =>
   api(method, `/rest/v1/${table}${query ? `?${query}` : ''}`, body, { Prefer: prefer });
@@ -149,6 +165,22 @@ const rand = (n) => Math.floor(Math.random() * n);
 const pick = (arr) => arr[rand(arr.length)];
 const sample = (arr, n) => [...arr].sort(() => Math.random() - 0.5).slice(0, Math.min(n, arr.length));
 const daysAgo = (max) => new Date(Date.now() - Math.random() * max * 86400000).toISOString();
+const productStartMs = (p) => {
+  const raw = Date.parse(p?.published_at || p?.created_at || 0);
+  const now = Date.now();
+  return Number.isFinite(raw) && raw > 0 ? Math.min(raw, now - 60000) : now - 180 * 86400000;
+};
+const betweenMs = (startMs, endMs = Date.now()) => {
+  const lo = Math.min(startMs, endMs);
+  return lo + Math.random() * Math.max(0, endMs - lo);
+};
+const afterMs = (baseMs, minDelayMs, maxDelayMs, nowMs = Date.now()) => {
+  const span = Math.max(0, nowMs - baseMs);
+  if (span <= 1000) return nowMs;
+  const lo = Math.min(minDelayMs, span * 0.25);
+  const hi = Math.min(maxDelayMs, span);
+  return Math.min(nowMs, baseMs + lo + Math.random() * Math.max(0, hi - lo));
+};
 const emailSafe = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const seedEmail = (first, last) => {
   const f = emailSafe(first);
@@ -226,11 +258,121 @@ const REVIEW_TEXT = {
     ['Too general for my specific use case', 'Covered mostly broad principles I already knew, so I did not end up using the worksheets.'],
   ],
 };
+const COMMENT_OPENERS = [
+  'Thanks for the detailed review — how long did it take you to work through the main worksheets?',
+  'Did you use this on Excel or Google Sheets? Thinking of picking it up for my workflow.',
+  'Appreciate the honest breakdown. Especially helpful to hear how the checklists hold up in practice.',
+  'Matches my experience too — the quick-reference summary tables are what I come back to most.',
+  'Good to know it prints cleanly on A4 without margin issues. Did you need to resize anything?',
+  'Thanks for sharing this! Saved me from guessing whether it covers intermediate scenarios.',
+  'Helpful review. Are the worked examples easy to adapt for a small team?',
+  'I bought this last week as well and had the exact same takeaway on the step-by-step templates.',
+];
+const COMMENT_REPLIES = [
+  'Took about 20 minutes on the first pass, and after that it only needs quick weekly updates.',
+  'I used it mainly in Google Sheets, though the formulas and layout work cleanly in Excel too.',
+  'No resizing needed — I printed straight from Chrome at 100% scale and everything lined up.',
+  'Yes, the examples are super easy to tweak. Just duplicate the template tab before editing.',
+  'Glad it helped! If you start with the checklist in section 2, the rest flows naturally.',
+  'Same here — that part alone made the whole download worth it for me.',
+  'Good point, I also added a couple of custom rows for my own tracking and it still works great.',
+];
+const COMMENT_FOLLOWUPS = [
+  'Makes sense, thanks for confirming — just grabbed my copy now.',
+  'Awesome, appreciate the quick reply!',
+  'Got it, going to try duplicating the template tab first like you suggested.',
+  'Super helpful, thank you!',
+];
 const RATING_WEIGHTS = [[5, 50], [4, 28], [3, 12], [2, 6], [1, 4]];
 function pickRating() {
   let r = rand(100);
   for (const [stars, w] of RATING_WEIGHTS) if ((r -= w) < 0) return stars;
   return 5;
+}
+
+/**
+ * Populate review_likes, review_saves, threaded review_comments, and
+ * review_comment_likes for approved reviews, keeping every timestamp
+ * strictly chronological: review -> comment -> reply -> followup -> likes/saves.
+ */
+async function populateReviewEngagement(approvedReviews, users) {
+  if (!approvedReviews.length || !users.length) return { likes: 0, saves: 0, comments: 0, commentLikes: 0 };
+  const nowMs = Date.now();
+  const rLikes = [], rSaves = [], roots = [], replies = [], followups = [], cLikes = [];
+
+  for (const r of approvedReviews) {
+    const revMs = Math.min(nowMs, Date.parse(r.created_at || '') || nowMs - 86400000);
+    if (rand(100) < 60) {
+      for (const u of sample(users, 1 + rand(6))) {
+        rLikes.push({ review_id: r.id, user_id: u.id, created_at: new Date(afterMs(revMs, 120000, 10 * 86400000, nowMs)).toISOString() });
+      }
+    }
+    if (rand(100) < 35) {
+      for (const u of sample(users, 1 + rand(3))) {
+        rSaves.push({ review_id: r.id, user_id: u.id, created_at: new Date(afterMs(revMs, 180000, 14 * 86400000, nowMs)).toISOString() });
+      }
+    }
+    if (rand(100) < 38) {
+      const nRoots = 1 + (rand(100) < 30 ? 1 : 0);
+      for (let i = 0; i < nRoots; i++) {
+        const commenter = pick(users);
+        const rootId = randomUUID();
+        const rootMs = afterMs(revMs, 15 * 60000, 7 * 86400000, nowMs);
+        roots.push({
+          id: rootId,
+          review_id: r.id,
+          parent_id: null,
+          user_id: commenter.id,
+          body: pick(COMMENT_OPENERS),
+          created_at: new Date(rootMs).toISOString(),
+        });
+        if (rand(100) < 40) {
+          for (const u of sample(users, 1 + rand(3))) {
+            cLikes.push({ comment_id: rootId, user_id: u.id, created_at: new Date(afterMs(rootMs, 60000, 5 * 86400000, nowMs)).toISOString() });
+          }
+        }
+        if (rand(100) < 55) {
+          const replierId = rand(100) < 65 && r.user_id ? r.user_id : pick(users).id;
+          const replyId = randomUUID();
+          const replyMs = afterMs(rootMs, 5 * 60000, 3 * 86400000, nowMs);
+          replies.push({
+            id: replyId,
+            review_id: r.id,
+            parent_id: rootId,
+            user_id: replierId,
+            body: pick(COMMENT_REPLIES),
+            created_at: new Date(replyMs).toISOString(),
+          });
+          if (rand(100) < 35) {
+            for (const u of sample(users, 1 + rand(2))) {
+              cLikes.push({ comment_id: replyId, user_id: u.id, created_at: new Date(afterMs(replyMs, 60000, 3 * 86400000, nowMs)).toISOString() });
+            }
+          }
+          if (rand(100) < 35) {
+            const fuId = randomUUID();
+            const fuMs = afterMs(replyMs, 3 * 60000, 2 * 86400000, nowMs);
+            followups.push({
+              id: fuId,
+              review_id: r.id,
+              parent_id: replyId,
+              user_id: commenter.id,
+              body: pick(COMMENT_FOLLOWUPS),
+              created_at: new Date(fuMs).toISOString(),
+            });
+          }
+        }
+      }
+    }
+  }
+
+  for (const part of chunk(rLikes, 500)) await rest('POST', 'review_likes', '', part, 'resolution=ignore-duplicates,return=minimal');
+  for (const part of chunk(rSaves, 500)) await rest('POST', 'review_saves', '', part, 'resolution=ignore-duplicates,return=minimal');
+  for (const part of chunk(roots, 200)) await rest('POST', 'review_comments', '', part);
+  for (const part of chunk(replies, 200)) await rest('POST', 'review_comments', '', part);
+  for (const part of chunk(followups, 200)) await rest('POST', 'review_comments', '', part);
+  for (const part of chunk(cLikes, 500)) await rest('POST', 'review_comment_likes', '', part, 'resolution=ignore-duplicates,return=minimal');
+
+  return { likes: rLikes.length, saves: rSaves.length, comments: roots.length + replies.length + followups.length, commentLikes: cLikes.length };
 }
 
 // ---------------------------------------------------------------------------
@@ -246,7 +388,7 @@ async function filterHouseProducts(products) {
 
 async function ensureProducts() {
   let products = await filterHouseProducts(
-    await selectAll('products', 'select=id,title,price,currency,vendor_id&is_published=eq.true&is_ad=not.is.true'),
+    await selectAll('products', 'select=id,title,price,currency,vendor_id,published_at,created_at&is_published=eq.true&is_ad=not.is.true'),
   );
   if (products.length) return products;
 
@@ -369,13 +511,16 @@ async function seedActivity(users, products, posts) {
   //    sync_product_sales / earnings / recognition triggers run as in real life.
   const orders = [];
   const items = [];
+  const nowMs = Date.now();
   for (const u of users) {
     for (let k = rand(10) < 3 ? 0 : 1 + rand(3); k > 0; k--) {
       const chosen = sample(products, 1 + (rand(5) === 0 ? 1 : 0));
       const id = randomUUID();
       const subtotal = chosen.reduce((s, p) => s + Number(p.price), 0);
-      const signup = u.created ? Date.parse(u.created) : Date.now() - 180 * 86400000;
-      const created = new Date(signup + Math.random() * (Date.now() - signup)).toISOString();
+      const signup = u.created ? Date.parse(u.created) : nowMs - 180 * 86400000;
+      const prodMin = Math.max(...chosen.map(productStartMs));
+      const orderMs = betweenMs(Math.max(signup, prodMin), nowMs);
+      const created = new Date(orderMs).toISOString();
       const roll = rand(100);
       orders.push({
         id,
@@ -395,21 +540,21 @@ async function seedActivity(users, products, posts) {
         _final: roll < 88 ? 'paid' : roll < 93 ? 'refunded' : 'failed',
       });
       for (const p of chosen) {
-        items.push({ order_id: id, product_id: p.id, title_snapshot: p.title, unit_price: p.price, quantity: 1, currency: p.currency || 'USD', _user: u.id });
+        items.push({ order_id: id, product_id: p.id, title_snapshot: p.title, unit_price: p.price, quantity: 1, currency: p.currency || 'USD', _user: u.id, _orderMs: orderMs });
       }
     }
   }
   console.log(`Inserting ${orders.length} orders / ${items.length} items…`);
   const strip = (o) => Object.fromEntries(Object.entries(o).filter(([k]) => !k.startsWith('_')));
-  for (const part of chunk(orders, 500)) await rest('POST', 'orders', '', part.map(strip));
-  for (const part of chunk(items, 500)) await rest('POST', 'order_items', '', part.map(strip));
+  for (const part of chunk(orders, 200)) await rest('POST', 'orders', '', part.map(strip));
+  for (const part of chunk(items, 200)) await rest('POST', 'order_items', '', part.map(strip));
 
   const paidIds = orders.filter((o) => o._final !== 'failed').map((o) => o.id);
-  for (const part of chunk(paidIds, 200)) await rest('PATCH', 'orders', `id=${inList(part)}`, { status: 'paid' });
+  for (const part of chunk(paidIds, 20)) await rest('PATCH', 'orders', `id=${inList(part)}`, { status: 'paid' });
   const refundIds = orders.filter((o) => o._final === 'refunded').map((o) => o.id);
-  for (const part of chunk(refundIds, 200)) await rest('PATCH', 'orders', `id=${inList(part)}`, { status: 'refunded', refunded_at: new Date().toISOString() });
+  for (const part of chunk(refundIds, 20)) await rest('PATCH', 'orders', `id=${inList(part)}`, { status: 'refunded', refunded_at: new Date().toISOString() });
   const failIds = orders.filter((o) => o._final === 'failed').map((o) => o.id);
-  for (const part of chunk(failIds, 200)) await rest('PATCH', 'orders', `id=${inList(part)}`, { status: 'failed' });
+  for (const part of chunk(failIds, 20)) await rest('PATCH', 'orders', `id=${inList(part)}`, { status: 'failed' });
 
   // 3. Reviews from ~55% of paid line items, mostly approved, some left pending
   //    so the moderation queue has volume too.
@@ -423,16 +568,19 @@ async function seedActivity(users, products, posts) {
     seen.add(key);
     const rating = pickRating();
     const [title, body] = pick(REVIEW_TEXT[rating]);
-    reviews.push({ product_id: it.product_id, user_id: it._user, order_id: it.order_id, rating, title, body, status: rand(100) < 85 ? 'approved' : 'pending', created_at: daysAgo(150) });
+    const revMs = afterMs(it._orderMs, 30 * 60000, 14 * 86400000, nowMs);
+    reviews.push({ id: randomUUID(), product_id: it.product_id, user_id: it._user, order_id: it.order_id, rating, title, body, status: rand(100) < 85 ? 'approved' : 'pending', created_at: new Date(revMs).toISOString() });
   }
   console.log(`Inserting ${reviews.length} reviews…`);
-  for (const part of chunk(reviews, 500)) await rest('POST', 'reviews', '', part);
+  for (const part of chunk(reviews, 200)) await rest('POST', 'reviews', '', part);
+  const revEng = await populateReviewEngagement(reviews.filter((r) => r.status === 'approved'), users);
+  console.log(`  review engagement: +${revEng.likes} likes, +${revEng.saves} saves, +${revEng.comments} comments/replies, +${revEng.commentLikes} comment likes`);
 
   // 4. Wishlist saves, carts, blog likes/saves
   const wish = [], cart = [], likes = [], saves = [];
   for (const u of users) {
-    for (const p of sample(products, rand(6))) wish.push({ user_id: u.id, product_id: p.id, added_at: daysAgo(120) });
-    if (rand(10) < 2) for (const p of sample(products, 1 + rand(2))) cart.push({ user_id: u.id, product_id: p.id, quantity: 1, added_at: daysAgo(10) });
+    for (const p of sample(products, rand(6))) wish.push({ user_id: u.id, product_id: p.id, added_at: new Date(betweenMs(productStartMs(p), nowMs)).toISOString() });
+    if (rand(10) < 2) for (const p of sample(products, 1 + rand(2))) cart.push({ user_id: u.id, product_id: p.id, quantity: 1, added_at: new Date(betweenMs(Math.max(productStartMs(p), nowMs - 10 * 86400000), nowMs)).toISOString() });
     for (const b of sample(posts, rand(4))) likes.push({ post_id: b.id, user_id: u.id });
     for (const b of sample(posts, rand(2))) saves.push({ post_id: b.id, user_id: u.id });
   }
@@ -472,7 +620,7 @@ async function engage() {
   const newOnly = args['new-only'] === 'true';
 
   const allProducts = await filterHouseProducts(
-    await selectAll('products', 'select=id,slug,title,price,currency,view_count,vendor_id&is_published=eq.true&is_ad=not.is.true'),
+    await selectAll('products', 'select=id,slug,title,price,currency,view_count,vendor_id,published_at,created_at&is_published=eq.true&is_ad=not.is.true'),
   );
   const allPosts = await selectAll('blog_posts', 'select=id').catch(() => []);
 
@@ -515,12 +663,15 @@ async function engage() {
       const seenReviews = new Set(existingReviews.map((r) => `${r.product_id}:${r.user_id}`));
 
       const orders = [], items = [], reviews = [], wish = [], cart = [];
+      const nowMs = Date.now();
       for (const p of batch) {
         if (reviewedIds.has(p.id)) continue; // only its views are missing
+        const pStart = productStartMs(p);
         const buyers = sample(users, 18 + rand(28));
         for (const u of buyers) {
           const id = randomUUID();
-          const created = daysAgo(45);
+          const orderMs = betweenMs(pStart, nowMs);
+          const created = new Date(orderMs).toISOString();
           const roll = rand(100);
           const final = roll < 88 ? 'paid' : roll < 93 ? 'refunded' : 'failed';
           orders.push({
@@ -547,12 +698,13 @@ async function engage() {
               seenReviews.add(rk);
               const rating = pickRating();
               const [title, body] = pick(REVIEW_TEXT[rating]);
-              reviews.push({ product_id: p.id, user_id: u.id, order_id: id, rating, title, body, status: rand(100) < 85 ? 'approved' : 'pending', created_at: daysAgo(40) });
+              const revMs = afterMs(orderMs, 30 * 60000, 14 * 86400000, nowMs);
+              reviews.push({ id: randomUUID(), product_id: p.id, user_id: u.id, order_id: id, rating, title, body, status: rand(100) < 85 ? 'approved' : 'pending', created_at: new Date(revMs).toISOString() });
             }
           }
         }
-        for (const u of sample(users, 25 + rand(36))) wish.push({ user_id: u.id, product_id: p.id, added_at: daysAgo(45) });
-        for (const u of sample(users, 4 + rand(9))) cart.push({ user_id: u.id, product_id: p.id, quantity: 1, added_at: daysAgo(10) });
+        for (const u of sample(users, 25 + rand(36))) wish.push({ user_id: u.id, product_id: p.id, added_at: new Date(betweenMs(pStart, nowMs)).toISOString() });
+        for (const u of sample(users, 4 + rand(9))) cart.push({ user_id: u.id, product_id: p.id, quantity: 1, added_at: new Date(betweenMs(Math.max(pStart, nowMs - 10 * 86400000), nowMs)).toISOString() });
       }
 
       if (orders.length) {
@@ -567,6 +719,7 @@ async function engage() {
         for (const part of chunk(failIds, 20)) await rest('PATCH', 'orders', `id=${inList(part)}`, { status: 'failed' });
 
         for (const part of chunk(reviews, 200)) await rest('POST', 'reviews', '', part);
+        await populateReviewEngagement(reviews.filter((r) => r.status === 'approved'), users);
         for (const part of chunk(wish, 500)) await rest('POST', 'wishlist_items', '', part, 'resolution=ignore-duplicates,return=minimal');
         for (const part of chunk(cart, 500)) await rest('POST', 'cart_items', '', part, 'resolution=ignore-duplicates,return=minimal');
       }
@@ -597,6 +750,89 @@ async function engage() {
     for (const part of chunk(saves, 1000)) await rest('POST', 'blog_post_saves', '', part, 'resolution=ignore-duplicates,return=minimal');
     console.log(`  blog posts: +${likes.length} likes, +${saves.length} saves`);
   }
+}
+
+/**
+ * Backfill realistic review dates (never before the product's publish date)
+ * and populate review_likes, review_saves, threaded review_comments, and
+ * review_comment_likes on existing approved reviews that have none yet.
+ */
+async function engageReviewsCmd() {
+  const rawUsers = await listSeedUsers();
+  if (!rawUsers.length) {
+    console.log('No seed users found — run `seed` first.');
+    return;
+  }
+  const users = rawUsers.map((u) => ({ id: u.id }));
+  const products = await filterHouseProducts(
+    await selectAll('products', 'select=id,published_at,created_at&is_published=eq.true&is_ad=not.is.true'),
+  );
+  const prodStart = new Map(products.map((p) => [p.id, productStartMs(p)]));
+
+  const approved = await selectAll('reviews', 'select=id,product_id,user_id,created_at&status=eq.approved&order=id');
+  const seedUserIds = new Set(users.map((u) => u.id));
+  const nowMs = Date.now();
+
+  // Fix any existing seed review whose created_at predates its product.
+  const toFix = [];
+  for (const r of approved) {
+    if (!seedUserIds.has(r.user_id)) continue;
+    const minMs = prodStart.get(r.product_id);
+    if (!minMs) continue;
+    const revMs = Date.parse(r.created_at || '');
+    if (!Number.isFinite(revMs) || revMs < minMs) {
+      const fixedIso = new Date(betweenMs(minMs, nowMs)).toISOString();
+      r.created_at = fixedIso;
+      toFix.push({ id: r.id, created_at: fixedIso });
+    }
+  }
+  if (toFix.length) {
+    console.log(`Adjusting ${toFix.length} review timestamp(s) to fall after their product's publish date…`);
+    // Group by product_id and bucket into batches of 40 IDs per PATCH so it finishes in seconds.
+    const byProd = new Map();
+    for (const r of toFix) {
+      const rev = approved.find((a) => a.id === r.id);
+      const pid = rev?.product_id;
+      if (!byProd.has(pid)) byProd.set(pid, []);
+      byProd.get(pid).push(r);
+    }
+    const batches = [];
+    for (const [pid, list] of byProd.entries()) {
+      const minMs = prodStart.get(pid);
+      for (const part of chunk(list, 40)) {
+        const ts = new Date(betweenMs(minMs, nowMs)).toISOString();
+        for (const item of part) {
+          const orig = approved.find((a) => a.id === item.id);
+          if (orig) orig.created_at = ts;
+        }
+        batches.push({ ids: part.map((x) => x.id), created_at: ts });
+      }
+    }
+    await pool(batches, 10, (b) => rest('PATCH', 'reviews', `id=${inList(b.ids)}`, { created_at: b.created_at }));
+  }
+
+  // Find approved reviews that don't yet have any likes, saves, or comments.
+  const engagedIds = new Set();
+  for (const row of await selectAll('review_likes', 'select=review_id')) engagedIds.add(row.review_id);
+  for (const row of await selectAll('review_saves', 'select=review_id')) engagedIds.add(row.review_id);
+  for (const row of await selectAll('review_comments', 'select=review_id')) engagedIds.add(row.review_id);
+
+  const houseApproved = approved.filter((r) => prodStart.has(r.product_id) && !engagedIds.has(r.id));
+  if (!houseApproved.length) {
+    console.log('All approved house-product reviews already have engagement.');
+    return;
+  }
+
+  console.log(`Populating review likes, saves, and threaded replies on ${houseApproved.length} approved review(s)…`);
+  let totals = { likes: 0, saves: 0, comments: 0, commentLikes: 0 };
+  for (const batch of chunk(houseApproved, 250)) {
+    const res = await populateReviewEngagement(batch, users);
+    totals.likes += res.likes;
+    totals.saves += res.saves;
+    totals.comments += res.comments;
+    totals.commentLikes += res.commentLikes;
+  }
+  console.log(`Done: +${totals.likes} review likes, +${totals.saves} review saves, +${totals.comments} comments/replies, +${totals.commentLikes} comment likes.`);
 }
 
 async function status() {
@@ -673,7 +909,7 @@ async function writeManifest(m) {
 }
 
 try {
-  await { seed, engage, status, purge }[command]();
+  await { seed, engage, 'engage-reviews': engageReviewsCmd, status, purge }[command]();
 } finally {
   await db?.end();
 }
