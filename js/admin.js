@@ -13,7 +13,7 @@ import { supabase } from './client.js';
 import { compactMoney, compactNumber, escapeHtml, finishPageLoader, getAccount, icon, mountFooter, mountHeader, renderIcons, SOCIAL_LINKS, toast, redirectToAuth } from './ui.js';
 import {
   attachPopover, confirmDialog, emptyState, initTabs, openModal, renderDataTable,
-  rowMenu, setButtonBusy, statusBadge, wireRowMenus,
+  rowMenu, setButtonBusy, statusBadge, tabInHash, wireRowMenus,
 } from './uikit.js';
 import { enhanceSelects, refreshSelect } from './select.js';
 import { periodRange, inPeriod, renderPeriodFilter } from './filters.js';
@@ -24,6 +24,7 @@ import { buildDropzone, extOf, wireDropzone } from './filedrop.js';
 import { fileGlyph, openFileViewer } from './preview.js';
 import { openImageEditor } from './imgedit.js';
 import { openAdTopupModal } from './ad-wallet.js';
+import { canHaveUpdates, confirmUpdate, publishUpdate, readUpdate, updateFieldsHtml } from './product-updates.js';
 
 /** Run a picked image through the crop/compress editor; resolves to a File. */
 const editImage = (file, maxBytes = 5 * 1024 * 1024) => new Promise((resolve) => openImageEditor(file, { maxBytes, onApply: resolve }));
@@ -107,7 +108,7 @@ const SCREEN_TITLES = {
 const SCREEN_LOADERS = {};
 
 function activateScreen() {
-  const key = location.hash.replace('#', '') || 'overview';
+  const key = location.hash.slice(1).split('/')[0] || 'overview'; // #moderation/reviews → moderation
   const valid = SCREEN_TITLES[key] ? key : 'overview';
   document.querySelectorAll('.adm-tab-panel').forEach((panel) => {
     panel.classList.toggle('is-active', panel.dataset.admPanel === valid);
@@ -219,6 +220,7 @@ function clientPeriodMetrics(range) {
 
 async function wireOverviewScopeFilters(categories) {
   const vendorSel = document.querySelector('#overview-vendor');
+  const catSel = document.querySelector('#overview-category');
   const seedSel = document.querySelector('#overview-seed-mode');
 
   if (seedSel) {
@@ -964,6 +966,7 @@ function paintProducts() {
     rowActions: (p) => rowMenu([
       { label: 'View product page', icon: 'external-link', act: 'view', id: p.slug || p.id },
       { label: 'Edit product', icon: 'pencil', act: 'edit', id: p.id },
+      ...(canHaveUpdates(p) ? [{ label: 'Publish an update…', icon: 'megaphone', act: 'release', id: p.id }] : []),
       { label: 'Copy checkout link', icon: 'link', act: 'copy', id: p.slug || p.id },
       ...(!p.is_ad && hasPerm('manage_admins') && (!p.vendor_id || storesState.house.has(p.vendor_id))
         ? [{ label: 'Assign to store…', icon: 'store', act: 'assign', id: p.id }]
@@ -984,6 +987,7 @@ function paintProducts() {
       toast('Checkout link copied.');
     },
     edit: (id) => openProductModal(productsState.products.find((p) => p.id === id)),
+    release: (id) => { openProductModal(productsState.products.find((p) => p.id === id)); document.querySelector('[name="update_title"]')?.focus(); },
     assign: (id) => openAssignStoreModal(productsState.products.find((p) => p.id === id)),
     removead: (id) => openAdTakedownModal(productsState.products.find((p) => p.id === id)),
     del: async (id) => {
@@ -1179,6 +1183,7 @@ function openProductModal(product = null) {
 
         <label class="adm-check-line"><input type="checkbox" name="is_published" ${!product || product.is_published ? 'checked' : ''}> Publish to catalog</label>
         <label class="adm-check-line"><input type="checkbox" name="is_featured" ${product?.is_featured ? 'checked' : ''}> Mark as featured</label>
+        ${updateFieldsHtml(product)}
         <p id="product-feedback" class="status-line text-xs my-0"></p>
       </form>`,
     footer: `<button type="button" class="button" data-uk-cancel>Cancel</button><button type="submit" form="product-form" class="button button-primary">Save product</button>`,
@@ -1410,12 +1415,18 @@ function openProductModal(product = null) {
       is_featured: form.elements.is_featured.checked,
       currency: 'USD',
     };
+    const update = readUpdate(form);
+    if (update?.problem) { fail(update.problem); return; }
+    if (update && !(await confirmUpdate(id))) return;
+
     setBusy(button, true, 'Saving…');
     const { error } = id ? await supabase.from('products').update(payload).eq('id', id) : await supabase.from('products').insert(payload);
+    const published = !error && update ? await publishUpdate(id, update) : null;
     setBusy(button, false);
     if (error) { fail(error.message); return; }
+    if (published?.error) { fail(`The product is saved, but buyers were not told: ${published.error}`); return; }
     dialog.close();
-    toast(id ? 'Product updated.' : 'Product created.');
+    toast(published ? `Update published. ${published.buyers} ${published.buyers === 1 ? 'buyer' : 'buyers'} notified.` : id ? 'Product updated.' : 'Product created.');
     supabase.functions.invoke('sitemap').catch(() => { });
     await loadOverview(true);
   });
@@ -2186,7 +2197,74 @@ function openTicketModal(ticket) {
 
 const modEmpty = (message) => emptyState({ icon: 'inbox', title: 'Nothing to review', body: message });
 
+/** The queue the badge counts, from its two sources: everything but reviews, and reviews. */
+const modPending = { queue: 0, reviews: 0 };
+function paintModBadge() {
+  const total = modPending.queue + modPending.reviews;
+  const badge = document.querySelector('#mod-badge');
+  if (badge) { badge.textContent = total; badge.classList.toggle('hidden', total === 0); }
+  document.querySelector('#mod-count-reviews').textContent = modPending.reviews || '';
+}
+
+const REVIEW_LIST_EMPTY = {
+  pending: 'No reviews waiting. New ones from buyers appear here before anyone else sees them.',
+  approved: 'No approved reviews yet.',
+  rejected: 'No rejected reviews.',
+};
+
+async function loadReviewQueue({ more = false } = {}) {
+  const host = document.querySelector('#mod-reviews');
+  const status = document.querySelector('#mod-review-status').value;
+  const shown = more ? host.querySelectorAll('[data-review-row]').length : 0;
+  const { data, error } = await supabase.rpc('review_moderation_queue', { p_status: status, p_offset: shown, p_limit: 20 });
+  if (error) {
+    host.innerHTML = emptyState({ icon: 'triangle-alert', title: 'Could not load reviews', body: error.message });
+    return;
+  }
+  modPending.reviews = data.pending;
+  paintModBadge();
+
+  const rows = data.reviews.map((r) => `
+    <div class="adm-mod-row" data-review-row>
+      <div class="adm-mod-row__meta">
+        <strong>${escapeHtml(r.title || `${r.rating}-star review`)}</strong>
+        <span>${r.rating} of 5 stars · ${escapeHtml(r.reviewer_name)} · ${shortDate(r.created_at)} · <a href="./product/${encodeURIComponent(r.product_slug)}" target="_blank" rel="noopener">${escapeHtml(r.product_title)}</a></span>
+        ${r.body ? `<p class="adm-mod-row__note adm-review-body">${escapeHtml(r.body)}</p>` : ''}
+      </div>
+      <div class="adm-mod-row__actions">
+        ${r.status !== 'approved' ? `<button class="button button-primary !min-h-8 !px-3 text-xs" data-approve-review="${r.id}">Approve</button>` : ''}
+        ${r.status !== 'rejected' ? `<button class="button button-danger !min-h-8 !px-3 text-xs" data-reject-review="${r.id}">${r.status === 'approved' ? 'Take down' : 'Reject'}</button>` : ''}
+      </div>
+    </div>`).join('');
+
+  if (more) {
+    host.querySelector('[data-more-reviews]')?.remove();
+    host.insertAdjacentHTML('beforeend', rows);
+  } else {
+    host.innerHTML = rows || modEmpty(REVIEW_LIST_EMPTY[status]);
+  }
+  const left = data.total - shown - data.reviews.length;
+  if (left > 0) host.insertAdjacentHTML('beforeend', `<button type="button" class="button mt-4" data-more-reviews>Show more (${left})</button>`);
+  renderIcons();
+}
+
+document.querySelector('#mod-review-status').addEventListener('change', () => loadReviewQueue());
+document.querySelector('#mod-reviews').addEventListener('click', async (event) => {
+  if (event.target.closest('[data-more-reviews]')) { event.target.disabled = true; loadReviewQueue({ more: true }); return; }
+  const button = event.target.closest('[data-approve-review],[data-reject-review]');
+  if (!button) return;
+  const approve = Boolean(button.dataset.approveReview);
+  button.disabled = true;
+  const { error } = await supabase.rpc('moderate_review', {
+    p_review_id: button.dataset.approveReview || button.dataset.rejectReview, p_approve: approve,
+  });
+  if (error) { toast(error.message, 'error'); button.disabled = false; return; }
+  toast(approve ? 'Review approved. It is live on the product page.' : 'Review rejected. It is not shown to anyone.');
+  await loadReviewQueue();
+});
+
 async function loadModeration() {
+  loadReviewQueue();
   const { data, error } = await supabase.rpc('moderation_queue');
   if (error) {
     ['mod-vendors', 'mod-affiliates', 'mod-campaigns', 'mod-ad-listings', 'mod-payout-accounts', 'mod-topups', 'mod-payouts'].forEach((id) => {
@@ -2204,8 +2282,8 @@ async function loadModeration() {
   };
   const pendingTotal = counts.vendors + counts.affiliates + counts.campaigns + counts.ad_listings
     + counts.payout_accounts + counts.topups + counts.payouts;
-  const badge = document.querySelector('#mod-badge');
-  if (badge) { badge.textContent = pendingTotal; badge.classList.toggle('hidden', pendingTotal === 0); }
+  modPending.queue = pendingTotal;
+  paintModBadge();
   Object.entries(counts).forEach(([key, n]) => {
     const el = document.querySelector(`#mod-count-${key}`);
     if (el) el.textContent = n || '';
@@ -2393,7 +2471,7 @@ document.addEventListener('click', async (event) => {
 });
 
 document.querySelector('#refresh-moderation')?.addEventListener('click', loadModeration);
-initTabs(document.querySelector('#mod-tabs-root'));
+initTabs(document.querySelector('#mod-tabs-root'), { url: tabInHash('moderation') });
 
 /* ==========================================================================
    Affiliates
@@ -2520,7 +2598,7 @@ async function loadAffiliates() {
 }
 
 document.querySelector('#refresh-affiliates')?.addEventListener('click', loadAffiliates);
-initTabs(document.querySelector('#aff-tabs-root'));
+initTabs(document.querySelector('#aff-tabs-root'), { url: tabInHash('affiliates') });
 
 document.querySelector('[data-adm-panel="affiliates"]')?.addEventListener('click', async (event) => {
   const t = event.target.closest('button[data-aff-approve], button[data-aff-reject], button[data-aff-suspend], button[data-aff-rate], button[data-aff-reverse], button[data-aff-payout-paid], button[data-aff-payout-fail]');

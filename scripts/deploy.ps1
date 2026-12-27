@@ -101,9 +101,9 @@ if ($answer -ne 'DEPLOY') { throw 'Deployment cancelled before database changes.
 supabase db push --remote
 
 # Gateways and cron call these without a Supabase JWT; each verifies its own signature / secret.
-$publicNoJwtFunctions = @('flutterwave-callback', 'ad-funding-callback', 'nowpayments-ipn', 'ad-funding-ipn', 'sitemap', 'search-index', 'daily-content', 'download-book', 'reconcile-settlements', 'run-payouts', 'flutterwave-transfer-webhook', 'cart-reminders', 'email-unsubscribe')
+$publicNoJwtFunctions = @('flutterwave-callback', 'ad-funding-callback', 'nowpayments-ipn', 'ad-funding-ipn', 'sitemap', 'search-index', 'daily-content', 'download-book', 'reconcile-settlements', 'run-payouts', 'flutterwave-transfer-webhook', 'cart-reminders', 'email-unsubscribe', 'product-update-emails')
 
-@('pay','create-flutterwave-payment','create-nowpayments-payment','create-ad-funding-payment','flutterwave-callback','ad-funding-callback','nowpayments-ipn','ad-funding-ipn','download-book','sitemap','search-index','daily-content','admin-dashboard','inspect-product-archive','reconcile-settlements','run-payouts','flutterwave-transfer-webhook','cart-reminders','email-unsubscribe') | ForEach-Object {
+@('pay','create-flutterwave-payment','create-nowpayments-payment','create-ad-funding-payment','flutterwave-callback','ad-funding-callback','nowpayments-ipn','ad-funding-ipn','download-book','sitemap','search-index','daily-content','admin-dashboard','inspect-product-archive','reconcile-settlements','run-payouts','flutterwave-transfer-webhook','cart-reminders','email-unsubscribe','product-update-emails') | ForEach-Object {
   Write-Host "Deploying Edge Function: $_" -ForegroundColor Cyan
   if ($publicNoJwtFunctions -contains $_) {
     supabase functions deploy $_ --no-verify-jwt --project-ref $ProjectRef

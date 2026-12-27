@@ -33,7 +33,7 @@
   <meta name="twitter:description" content="Premium digital ebooks, software, tools, templates, and courses with instant secure downloads.">
   <meta name="twitter:image" content="https://digistorify.com/img/brand/og-image.jpg">
   <script>try{var t=localStorage.getItem("digistore-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-  <link rel="stylesheet" href="./css/app.css?v=bfca51ac">
+  <link rel="stylesheet" href="./css/app.css?v=76393fc5">
   <link rel="stylesheet" href="./css/tailwind.css?v=07dedc18">
 </head>
 <body class="dash-wide selection:bg-[color:var(--accent)] selection:text-[color:var(--accent-ink)] flex flex-col min-h-screen" style="background:var(--bg);color:var(--text)">
@@ -349,12 +349,13 @@
         <!-- A08 Moderation queue -->
         <section class="adm-tab-panel" data-adm-panel="moderation">
           <div class="adm-panel-head">
-            <div><span class="eyebrow">MARKETPLACE</span><h2>Sellers &amp; advertising</h2><p>Approve who may sell, which ads run, and settle wallet top-ups and payouts.</p></div>
+            <div><span class="eyebrow">MARKETPLACE</span><h2>Reviews, sellers &amp; advertising</h2><p>Approve buyers' reviews, who may sell and which ads run, and settle wallet top-ups and payouts.</p></div>
             <button id="refresh-moderation" class="button" type="button">Refresh</button>
           </div>
           <div class="adm-panel" id="mod-tabs-root">
             <div class="uk-tabs__list" role="tablist">
-              <button type="button" class="uk-tabs__btn is-active" data-uk-tab="vendors">Seller applications <span id="mod-count-vendors" class="uk-badge uk-badge--neutral"></span></button>
+              <button type="button" class="uk-tabs__btn is-active" data-uk-tab="reviews">Reviews <span id="mod-count-reviews" class="uk-badge uk-badge--neutral"></span></button>
+              <button type="button" class="uk-tabs__btn" data-uk-tab="vendors">Seller applications <span id="mod-count-vendors" class="uk-badge uk-badge--neutral"></span></button>
               <button type="button" class="uk-tabs__btn" data-uk-tab="affiliates">Affiliate applications <span id="mod-count-affiliates" class="uk-badge uk-badge--neutral"></span></button>
               <button type="button" class="uk-tabs__btn" data-uk-tab="campaigns">Ad campaigns <span id="mod-count-campaigns" class="uk-badge uk-badge--neutral"></span></button>
               <button type="button" class="uk-tabs__btn" data-uk-tab="ad-listings">External-link listings <span id="mod-count-ad_listings" class="uk-badge uk-badge--neutral"></span></button>
@@ -362,7 +363,17 @@
               <button type="button" class="uk-tabs__btn" data-uk-tab="topups">Wallet top-ups <span id="mod-count-topups" class="uk-badge uk-badge--neutral"></span></button>
               <button type="button" class="uk-tabs__btn" data-uk-tab="payouts">Payout requests <span id="mod-count-payouts" class="uk-badge uk-badge--neutral"></span></button>
             </div>
-            <div class="uk-tabs__panel is-active mt-4" data-uk-tab-panel="vendors" id="mod-vendors"></div>
+            <div class="uk-tabs__panel is-active mt-4" data-uk-tab-panel="reviews">
+              <label class="adm-field adm-review-filter"><span class="label">Show</span>
+                <select id="mod-review-status" class="field">
+                  <option value="pending">Waiting for approval</option>
+                  <option value="approved">Approved</option>
+                  <option value="rejected">Rejected</option>
+                </select>
+              </label>
+              <div id="mod-reviews"></div>
+            </div>
+            <div class="uk-tabs__panel mt-4" data-uk-tab-panel="vendors" id="mod-vendors"></div>
             <div class="uk-tabs__panel mt-4" data-uk-tab-panel="affiliates" id="mod-affiliates"></div>
             <div class="uk-tabs__panel mt-4" data-uk-tab-panel="campaigns" id="mod-campaigns"></div>
             <div class="uk-tabs__panel mt-4" data-uk-tab-panel="ad-listings" id="mod-ad-listings"></div>

@@ -67,6 +67,16 @@ jobs:
           curl -fsS -X POST "$url/functions/v1/cart-reminders" -H "x-cron-secret: $CRON_SECRET" -H "Content-Type: application/json" -d '{}'
           echo
 
+      - name: Product update emails still in the queue
+        continue-on-error: true
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          [ -n "$CRON_SECRET" ] || { echo "CRON_SECRET not set — skipping."; exit 0; }
+          url=$(grep -oE "SUPABASE_URL:\s*'[^']+'" js/config.js | grep -oE "https://[^']+")
+          curl -fsS -X POST "$url/functions/v1/product-update-emails" -H "x-cron-secret: $CRON_SECRET" -H "Content-Type: application/json" -d '{}'
+          echo
+
       - name: Prerender blog/ and product/ from live data
         run: node tools/prerender.mjs
 

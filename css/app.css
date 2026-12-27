@@ -3084,6 +3084,17 @@ body.xselect-locked {
     place-items: center;
   }
 
+  /* Cart, bell, account and menu all fit beside the logo at 360px. */
+  .header-actions,
+  .nav-actions {
+    gap: 8px;
+  }
+
+  .header-actions > .nav-divider,
+  .account-chip > svg {
+    display: none;
+  }
+
   /* The account menu stays a click popover at every width — the old account
      side-drawer (#account-menu-button / #account-drawer) is not used here. */
   .account-menu-button {
@@ -5699,6 +5710,10 @@ dialog[open].admin-modal-container {
   cursor: pointer;
 }
 
+.uk-tabs__btn[hidden] {
+  display: none;
+}
+
 .uk-tabs__btn:hover {
   color: var(--text);
   opacity: 1;
@@ -6784,14 +6799,14 @@ dialog[open].admin-modal-container {
 
 .pd-reviews-layout {
   display: grid;
-  grid-template-columns: 300px 1fr;
+  grid-template-columns: 300px minmax(0, 1fr);
   gap: 40px;
   align-items: start;
 }
 
 @media (max-width: 800px) {
   .pd-reviews-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -6925,6 +6940,46 @@ dialog[open].admin-modal-container {
   color: var(--text-muted);
   font-size: .86rem;
   line-height: 1.65;
+}
+
+/* The tab strip stays under the site header (--header-h is its live height)
+   until the open tab has scrolled past, and beside the reviews so does the
+   rating card. One line that scrolls sideways, so its height is always known. */
+#pd-tabs {
+  --pd-tabs-h: 46px;
+}
+
+#pd-tabs > .uk-tabs__list {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 5;
+  flex-wrap: nowrap;
+  width: 0; /* with min-width, fills the row without its tabs widening the page */
+  min-width: 100%;
+  height: var(--pd-tabs-h);
+  align-items: flex-end;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--bg);
+}
+
+#pd-tabs > .uk-tabs__list > .uk-tabs__btn {
+  flex: none;
+}
+
+/* Only where the whole card fits below the strip, or its button would be cut off. */
+@media (min-width: 801px) and (min-height: 600px) {
+  .pd-rating-panel {
+    position: sticky;
+    top: calc(var(--header-h) + var(--pd-tabs-h) + 18px);
+  }
+}
+
+/* Jumping to a review or a new page of them clears the strip as well as the header. */
+#pd-reviews-list,
+.pd-review-card,
+.pd-comment {
+  scroll-margin-top: var(--pd-tabs-h);
 }
 
 /* Reviews: sort row, pager, and the actions and comments under each review. */
@@ -7120,6 +7175,66 @@ dialog[open].admin-modal-container {
     overflow: hidden;
     clip-path: inset(50%);
   }
+}
+
+/* The Updates tab, and the fields in the product editor that fill it. */
+.pd-updates__intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 8px;
+  color: var(--text-muted);
+  font-size: .88rem;
+}
+
+.pd-update {
+  padding: 22px 0;
+  border-top: 1px solid var(--border);
+}
+
+.pd-update__meta {
+  color: var(--text-muted);
+  font-size: .78rem;
+}
+
+.pd-update h3 {
+  margin: 2px 0 8px;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.pd-update__link {
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+.pd-update-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.pd-update-fields legend {
+  float: left;
+  width: 100%;
+  color: var(--text);
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.adm-review-filter {
+  max-width: 260px;
+  margin-bottom: 14px;
+}
+
+.adm-review-body {
+  white-space: pre-line;
 }
 
 .pd-related h2 {
@@ -7852,6 +7967,64 @@ dialog[open].admin-modal-container {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 20px;
+}
+
+.acct-notes__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.acct-note {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 14px 0 14px 18px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: .86rem;
+  text-align: left;
+  position: relative;
+}
+
+.acct-note:last-child {
+  border-bottom: 0;
+}
+
+.acct-note strong,
+.acct-note:hover {
+  color: var(--text);
+  opacity: 1;
+}
+
+.acct-note strong {
+  font-weight: 600;
+}
+
+.acct-note__body {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.acct-note time {
+  font-size: .76rem;
+}
+
+.acct-note.is-unread strong {
+  font-weight: 700;
+}
+
+.acct-note.is-unread::before {
+  content: '';
+  position: absolute;
+  top: 21px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 .acct-saved-review {
@@ -9640,6 +9813,11 @@ body.dash-wide #site-footer > .shell {
 .adm-nav a.is-active i,
 .adm-nav a.is-active svg {
   color: var(--accent);
+}
+
+.adm-nav a span.adm-nav-badge.hidden,
+.uk-badge:empty {
+  display: none;
 }
 
 .adm-nav a span.adm-nav-badge {

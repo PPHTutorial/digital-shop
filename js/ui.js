@@ -386,6 +386,14 @@ export function initControlsAutoEnhance() {
   _controlsObserver.observe(document.body, { childList: true, subtree: true });
 }
 
+/** Every unread-notification count on the page: the header bell and the account menus. */
+export function paintNotificationBadge(count) {
+  document.querySelectorAll('[data-notification-badge]').forEach((el) => {
+    el.textContent = count > 99 ? '99+' : String(count || 0);
+    el.classList.toggle('hidden', !count);
+  });
+}
+
 // Fetched once per page load and cached — every page's header shows the
 // same "top categories" quick-nav, and mountHeader's render() re-runs on
 // every auth-state change, so this must not re-query each time.
@@ -532,6 +540,10 @@ export async function mountHeader() {
               ${icon('shopping-bag', 20)}
               <span class="cart-link__badge hidden" data-cart-badge>0</span>
             </a>
+            ${user ? `<a class="cart-link header-bell" href="./account?tab=notifications" aria-label="Notifications">
+              ${icon('bell', 20)}
+              <span class="cart-link__badge hidden" data-notification-badge>0</span>
+            </a>` : ''}
             ${
               user
                 ? `<details class="account-popover">
@@ -543,7 +555,7 @@ export async function mountHeader() {
                     <div class="account-popover-panel">
                       <strong>${escapeHtml(name)}</strong>
                       <a href="./account">${icon('layout-dashboard', 16)} Overview</a>
-                      <a href="./account#orders-list">${icon('package', 16)} Orders</a>
+                      <a href="./account?tab=orders">${icon('package', 16)} Orders</a>
                       <a href="./checkout">${icon('shopping-cart', 16)} Cart / checkout</a>
                       <a href="${sellHref}" class="popover-sell">${icon('store', 16)} ${sellLabel}</a>
                       ${profile?.role === 'admin' ? `<a href="./admin">${icon('shield-check', 16)} Admin centre</a>` : ''}
@@ -624,7 +636,8 @@ export async function mountHeader() {
         ${
           user
             ? `<a href="./account">${icon('layout-dashboard')}<span>Overview</span></a>
-               <a href="./account#orders-list">${icon('package')}<span>Orders</span></a>
+               <a href="./account?tab=orders">${icon('package')}<span>Orders</span></a>
+               <a href="./account?tab=notifications">${icon('bell')}<span>Notifications</span><span class="cart-link__badge drawer-badge hidden" data-notification-badge>0</span></a>
                <a href="./checkout">${icon('shopping-cart')}<span>Cart / checkout</span></a>
                <a href="${sellHref}">${icon('store')}<span>${sellLabel}</span></a>
                <a href="./affiliate">${icon('link')}<span>Affiliate programme</span></a>
@@ -767,6 +780,7 @@ export async function mountHeader() {
             el.classList.toggle('hidden', !count);
           });
         });
+      supabase.rpc('my_unread_notifications').then(({ data }) => paintNotificationBadge(data || 0));
     }
 
     const logout = async () => {
@@ -866,7 +880,7 @@ export function mountFooter() {
           <h3 class="text-xs uppercase tracking-wider" style="color:var(--text);font-family:var(--font-display);font-weight:700">Customer Hub</h3>
           <ul class="space-y-2 text-xs" style="color:var(--text-muted)">
             <li><a href="./account">My Account &amp; Vault</a></li>
-            <li><a href="./account#orders-list">Order History</a></li>
+            <li><a href="./account?tab=orders">Order History</a></li>
             <li><a href="./support">Customer Helpdesk</a></li>
             <li><a href="./support">Submit Support Ticket</a></li>
             <li><a href="./leaderboard">Leaderboards &amp; Badges</a></li>

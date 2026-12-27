@@ -347,8 +347,11 @@ export function statusBadge(status, label) {
  * dropdown trigger is injected: below the `--bp-lg` breakpoint the strip
  * collapses into a popover so the tabs never wrap into an unreadable block.
  * Purely additive — the trigger is `display:none` on wide screens.
+ *
+ * Pass `url` (tabInQuery() or tabInHash()) to give every tab its own address.
+ * Tabs whose button is `hidden` cannot be opened from the address.
  */
-export function initTabs(root, { onChange } = {}) {
+export function initTabs(root, { onChange, url } = {}) {
   if (!root) return;
   const buttons = [...root.querySelectorAll('[data-uk-tab]')];
   const list = root.querySelector('.uk-tabs__list');
@@ -384,9 +387,11 @@ export function initTabs(root, { onChange } = {}) {
     document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setOpen(false); });
   }
 
+  let current = null;
   const activate = (key) => {
+    current = key;
     buttons.forEach((b) => b.classList.toggle('is-active', b.dataset.ukTab === key));
-    document.querySelectorAll('[data-uk-tab-panel]').forEach((p) => {
+    root.querySelectorAll('[data-uk-tab-panel]').forEach((p) => {
       p.classList.toggle('is-active', p.dataset.ukTabPanel === key);
     });
     if (toggle) {
@@ -395,10 +400,48 @@ export function initTabs(root, { onChange } = {}) {
     }
     onChange?.(key);
   };
-  buttons.forEach((b) => b.addEventListener('click', () => activate(b.dataset.ukTab)));
-  const initial = root.querySelector('[data-uk-tab].is-active')?.dataset.ukTab || buttons[0]?.dataset.ukTab;
-  if (initial) activate(initial);
+  const first = root.querySelector('[data-uk-tab].is-active')?.dataset.ukTab || buttons[0]?.dataset.ukTab;
+  const fromUrl = () => {
+    const key = url?.read();
+    return buttons.some((b) => b.dataset.ukTab === key && !b.hidden) ? key : first;
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const key = b.dataset.ukTab;
+    if (url && key !== current) history.pushState(null, '', url.href(key === first ? '' : key));
+    activate(key);
+  }));
+  // Back and forward move between tabs.
+  if (url) window.addEventListener('popstate', () => { if (fromUrl() !== current) activate(fromUrl()); });
+  if (first) activate(fromUrl());
   return { activate };
+}
+
+/**
+ * Where a tab strip keeps its open tab: read() gives the tab named by the
+ * address, href(key) the address for a tab ('' for the first one, which keeps
+ * the page's plain address).
+ */
+
+/** /account?tab=orders. `drop` lists other parameters that only make sense on the tab being left. */
+export function tabInQuery({ drop = [] } = {}) {
+  return {
+    read: () => new URLSearchParams(window.location.search).get('tab'),
+    href(key) {
+      const address = new URL(window.location.href);
+      drop.forEach((name) => address.searchParams.delete(name));
+      if (key) address.searchParams.set('tab', key); else address.searchParams.delete('tab');
+      return address.href;
+    },
+  };
+}
+
+/** /admin#moderation/reviews, for tabs inside a screen that is itself in the hash. */
+export function tabInHash(screen) {
+  const prefix = `#${screen}/`;
+  return {
+    read: () => (window.location.hash.startsWith(prefix) ? window.location.hash.slice(prefix.length) : null),
+    href: (key) => (key ? prefix + key : `#${screen}`),
+  };
 }
 
 /* ==========================================================================

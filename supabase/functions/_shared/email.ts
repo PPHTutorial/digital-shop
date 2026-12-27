@@ -12,38 +12,55 @@
 import { safeEqual } from './cors.ts';
 import { functionsBase } from './site.ts';
 
-export type SendResult = { ok: boolean; id?: string; error?: string; skipped?: boolean };
+/** busy: the mail service is down or over its limit, so the same email can be tried again later. */
+export type SendResult = { ok: boolean; id?: string; error?: string; skipped?: boolean; busy?: boolean };
+export type OutgoingEmail = {
+  to: string; subject: string; html: string; text: string; headers?: Record<string, string>; tags?: Record<string, string>;
+};
 
 export function emailConfigured(): boolean {
   return Boolean((Deno.env.get('RESEND_API_KEY') || '').trim());
 }
 
-export async function sendEmail(o: {
-  to: string; subject: string; html: string; text: string; headers?: Record<string, string>; tags?: Record<string, string>;
-}): Promise<SendResult> {
+const payload = (o: OutgoingEmail) => ({
+  from: (Deno.env.get('EMAIL_FROM') || 'Digistorify <no-reply@digistorify.com>').trim(),
+  to: [o.to],
+  reply_to: (Deno.env.get('EMAIL_REPLY_TO') || 'support@digistorify.com').trim(),
+  subject: o.subject,
+  html: o.html,
+  text: o.text,
+  headers: o.headers,
+  tags: o.tags ? Object.entries(o.tags).map(([name, value]) => ({ name, value })) : undefined,
+});
+
+async function post(path: string, body: unknown, headers: Record<string, string> = {}) {
   const key = (Deno.env.get('RESEND_API_KEY') || '').trim();
-  if (!key) return { ok: false, skipped: true, error: 'RESEND_API_KEY is not set' };
-  const from = (Deno.env.get('EMAIL_FROM') || 'Digistorify <no-reply@digistorify.com>').trim();
+  if (!key) return { ok: false, skipped: true, error: 'RESEND_API_KEY is not set', data: null };
   try {
-    const res = await fetch('https://api.resend.com/emails', {
+    const res = await fetch(`https://api.resend.com${path}`, {
       method: 'POST',
-      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        from,
-        to: [o.to],
-        reply_to: (Deno.env.get('EMAIL_REPLY_TO') || 'support@digistorify.com').trim(),
-        subject: o.subject,
-        html: o.html,
-        text: o.text,
-        headers: o.headers,
-        tags: o.tags ? Object.entries(o.tags).map(([name, value]) => ({ name, value })) : undefined,
-      }),
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', ...headers },
+      body: JSON.stringify(body),
     });
     const j = await res.json().catch(() => ({}));
-    return res.ok ? { ok: true, id: j.id } : { ok: false, error: j.message || j.error || `Resend ${res.status}` };
+    if (res.ok) return { ok: true, data: j };
+    // 401/403: a bad key or an unverified domain. Not the email's fault either.
+    const busy = [401, 403, 409, 429].includes(res.status) || res.status >= 500;
+    return { ok: false, busy, error: j.message || j.error || `Resend ${res.status}`, data: null };
   } catch (e) {
-    return { ok: false, error: String((e as Error)?.message || e) };
+    return { ok: false, busy: true, error: String((e as Error)?.message || e), data: null };
   }
+}
+
+export async function sendEmail(o: OutgoingEmail): Promise<SendResult> {
+  const { data, ...result } = await post('/emails', payload(o));
+  return { ...result, id: data?.id };
+}
+
+/** Up to 100 emails in one request. All are accepted or none are; ids follow the order given. */
+export async function sendBatch(emails: OutgoingEmail[], idempotencyKey: string) {
+  const { data, ...result } = await post('/emails/batch', emails.map(payload), { 'Idempotency-Key': idempotencyKey });
+  return { ...result, ids: ((data?.data || []) as { id: string }[]).map((d) => d.id) };
 }
 
 /* --- Unsubscribe links ---------------------------------------------------- */
@@ -52,21 +69,25 @@ function linkSecret(): string {
   return (Deno.env.get('EMAIL_LINK_SECRET') || Deno.env.get('CRON_SECRET') || '').trim();
 }
 
-async function sign(userId: string): Promise<string> {
+/** Which emails a link turns off. Signed separately, so one link cannot be edited into the other. */
+export type UnsubscribeKind = 'marketing' | 'updates';
+const SIGNED_PREFIX = { marketing: 'unsub', updates: 'unsub-updates' };
+
+async function sign(userId: string, kind: UnsubscribeKind): Promise<string> {
   const secret = linkSecret();
   if (!secret) throw new Error('EMAIL_LINK_SECRET (or CRON_SECRET) is required for unsubscribe links');
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  const mac = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(`unsub:${userId}`)));
+  const mac = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(`${SIGNED_PREFIX[kind]}:${userId}`)));
   return btoa(String.fromCharCode(...mac)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 
-export async function unsubscribeUrl(userId: string): Promise<string> {
-  return `${functionsBase()}/email-unsubscribe?u=${encodeURIComponent(userId)}&t=${await sign(userId)}`;
+export async function unsubscribeUrl(userId: string, kind: UnsubscribeKind = 'marketing'): Promise<string> {
+  return `${functionsBase()}/email-unsubscribe?u=${encodeURIComponent(userId)}&t=${await sign(userId, kind)}${kind === 'updates' ? '&k=updates' : ''}`;
 }
 
-export async function verifyUnsubscribe(userId: string, token: string): Promise<boolean> {
+export async function verifyUnsubscribe(userId: string, token: string, kind: UnsubscribeKind = 'marketing'): Promise<boolean> {
   if (!/^[0-9a-f-]{36}$/i.test(userId) || !token) return false;
-  try { return safeEqual(await sign(userId), token); } catch { return false; }
+  try { return safeEqual(await sign(userId, kind), token); } catch { return false; }
 }
 
 /* --- Layout --------------------------------------------------------------- */

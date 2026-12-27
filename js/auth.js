@@ -62,8 +62,17 @@ async function redirectIfSignedIn() {
   if (session) goToDestination(true);
 }
 
-tabSignin.addEventListener('click', () => setMode('signin'));
-tabSignup.addEventListener('click', () => setMode('signup'));
+function openTab(nextMode) {
+  if (nextMode !== mode) {
+    const address = new URL(location.href);
+    address.searchParams.set('mode', nextMode);
+    history.pushState(null, '', address);
+  }
+  setMode(nextMode);
+}
+tabSignin.addEventListener('click', () => openTab('signin'));
+tabSignup.addEventListener('click', () => openTab('signup'));
+window.addEventListener('popstate', () => setMode(new URLSearchParams(location.search).get('mode') === 'signup' ? 'signup' : 'signin'));
 
 document.querySelector('#forgot-password-link').addEventListener('click', async (event) => {
   event.preventDefault();

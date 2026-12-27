@@ -1,9 +1,10 @@
 import { supabase } from './client.js';
 import { escapeHtml, finishPageLoader, getAccount, icon, mountFooter, mountHeader, renderIcons, renderMarkdown, setCanonical, setJsonLd, SITE_ORIGIN, toast, redirectToAuth } from './ui.js';
-import { initTabs, openModal } from './uikit.js';
+import { initTabs, openModal, tabInQuery } from './uikit.js';
 import { wishlistButton, loadWishlist, paintWishlist, wireWishlist } from './wishlist.js';
 import { openFileViewer } from './preview.js';
 import { openReviews, starsHtml } from './reviews.js';
+import { addUpdatesTab, loadUpdatesTab } from './product-updates.js';
 import { addToCart } from './cart-actions.js';
 import { mountOfferNotice } from './offers.js';
 import { isAdListing, openLeavingInterstitial, stripAdListings } from './ad-listing.js';
@@ -390,7 +391,8 @@ async function init() {
 
   // Clean a legacy ?product=/?id= URL up to /product/<slug> now that we know it.
   if (legacySlug && !pathSlug && product.slug) {
-    window.history.replaceState(null, '', `/product/${encodeURIComponent(product.slug)}`);
+    ['product', 'slug', 'id'].forEach((name) => params.delete(name)); // keeps ?tab= and ?review=
+    window.history.replaceState(null, '', `/product/${encodeURIComponent(product.slug)}${params.size ? `?${params}` : ''}`);
   }
 
   document.querySelector('#pd-content').classList.remove('hidden');
@@ -403,15 +405,31 @@ async function init() {
 
   // A shared review link (?review=<id>) opens the tab on that review.
   const sharedReview = params.get('review')?.toLowerCase().match(/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/)?.[0] || null;
+  const tabUrl = tabInQuery({ drop: ['review'] });
+  const requestedTab = () => (new URLSearchParams(window.location.search).has('review') ? 'reviews' : tabUrl.read());
+  const tabsRoot = document.querySelector('#pd-tabs');
+  addUpdatesTab(tabsRoot);
   let reviewsOpened = false;
-  const tabs = initTabs(document.querySelector('#pd-tabs'), {
+  const tabs = initTabs(tabsRoot, {
+    url: { ...tabUrl, read: requestedTab },
     onChange: (key) => {
+      // The strip is pinned while a long tab scrolls; the next tab starts at its top.
+      const strip = tabsRoot.querySelector('.uk-tabs__list');
+      if (tabsRoot.getBoundingClientRect().top < strip.getBoundingClientRect().top) tabsRoot.scrollIntoView();
+      strip.scrollLeft = strip.querySelector(`[data-uk-tab="${key}"]`).offsetLeft - strip.offsetLeft - 24;
       if (key !== 'reviews' || reviewsOpened) return;
       reviewsOpened = true;
       openReviews(product, sharedReview);
     },
   });
-  if (sharedReview) tabs.activate('reviews');
+
+  // Whether this visitor may see the Updates tab is only known once asked.
+  loadUpdatesTab(tabsRoot, product, requestedTab() === 'updates').then((result) => {
+    if (requestedTab() !== 'updates') return;
+    if (result === 'shown' || result === 'signed-out') { tabs.activate('updates'); return; }
+    window.history.replaceState(null, '', tabUrl.href(''));
+    toast(result === 'failed' ? 'Updates could not be loaded. Please try again.' : 'Updates are only for people who bought this product.', result === 'failed' ? 'error' : 'info');
+  });
 
   await loadWishlist();
   wireWishlist(document.querySelector('#pd-content'));

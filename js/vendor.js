@@ -21,6 +21,7 @@ import { buildDropzone, extOf, wireDropzone } from './filedrop.js';
 import { openImageEditor } from './imgedit.js';
 import { openFileViewer } from './preview.js';
 import { openAdTopupModal } from './ad-wallet.js';
+import { canHaveUpdates, confirmUpdate, publishUpdate, readUpdate, updateFieldsHtml } from './product-updates.js';
 
 const editImage = (file, maxBytes = 5 * 1024 * 1024) => new Promise((resolve) => openImageEditor(file, { maxBytes, onApply: resolve }));
 
@@ -92,7 +93,7 @@ const SCREEN_TITLES = {
 };
 
 function activateScreen() {
-  const key = location.hash.replace('#', '') || 'overview';
+  const key = location.hash.slice(1).split('/')[0] || 'overview';
   const valid = SCREEN_TITLES[key] ? key : 'overview';
   document.querySelectorAll('.vnd-tab-panel').forEach((panel) => {
     panel.classList.toggle('is-active', panel.dataset.vndPanel === valid);
@@ -325,6 +326,7 @@ function paintProductsTable() {
     onPage: (p) => { productsPage = p; paintProductsTable(); },
     rowActions: (p) => `
       <button class="button !min-h-8 !px-3 text-xs" type="button" data-edit="${p.id}">Edit</button>
+      ${canHaveUpdates(p) ? `<button class="button !min-h-8 !px-3 text-xs" type="button" data-edit="${p.id}" data-release>Publish update</button>` : ''}
       ${p.is_ad && p.ad_status === 'active'
         ? `<button class="button !min-h-8 !px-3 text-xs" type="button" data-remove-ad="${p.id}">Remove listing</button>`
         : ''}
@@ -1022,6 +1024,7 @@ function openProductModal(product = null) {
         </div>
 
         <label class="adm-check-line"><input type="checkbox" name="is_published" ${!product || product.is_published ? 'checked' : ''}> Publish to the storefront</label>
+        ${updateFieldsHtml(product)}
         <p id="product-feedback" class="status-line text-xs my-0"></p>
       </form>`,
     footer: `
@@ -1231,14 +1234,20 @@ function openProductModal(product = null) {
       currency: cur,
     };
 
+    const update = readUpdate(form);
+    if (update?.problem) { fail(update.problem); return; }
+    if (update && !(await confirmUpdate(id))) return;
+
     setBusy(button, true, 'Saving…');
     const { error } = id
       ? await supabase.from('products').update(payload).eq('id', id)
       : await supabase.from('products').insert(payload);
+    const published = !error && update ? await publishUpdate(id, update) : null;
     setBusy(button, false);
     if (error) { fail(error.message); return; }
+    if (published?.error) { fail(`The product is saved, but buyers were not told: ${published.error}`); return; }
     dialog.close();
-    toast(id ? 'Product updated.' : (isAd ? 'External-link listing submitted for review.' : 'Product published.'));
+    toast(published ? `Update published. ${published.buyers} ${published.buyers === 1 ? 'buyer' : 'buyers'} notified.` : id ? 'Product updated.' : (isAd ? 'External-link listing submitted for review.' : 'Product published.'));
     await loadProducts();
     await refreshDashboard();
   });
@@ -1733,6 +1742,7 @@ function wireDelegates() {
     if (target.dataset.edit) {
       const { data } = await supabase.from('products').select('*').eq('id', target.dataset.edit).single();
       if (data) openProductModal(data);
+      if (data && 'release' in target.dataset) document.querySelector('[name="update_title"]')?.focus();
       return;
     }
 

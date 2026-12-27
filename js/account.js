@@ -1,7 +1,8 @@
 import { supabase } from './client.js';
-import { escapeHtml, finishPageLoader, getAccount, icon, mountFooter, mountHeader, renderIcons, setButtonLoading, toast, redirectToAuth } from './ui.js';
+import { escapeHtml, finishPageLoader, getAccount, icon, mountFooter, mountHeader, paintNotificationBadge, renderIcons, setButtonLoading, toast, redirectToAuth } from './ui.js';
 import { wishlistButton, paintWishlist, wireWishlist } from './wishlist.js';
 import { starsHtml } from './reviews.js';
+import { tabInQuery } from './uikit.js';
 
 let account;
 
@@ -312,15 +313,96 @@ document.querySelector('#avatar-file')?.addEventListener('change', async (event)
 // Sidebar tab switching — plain click handlers rather than uikit's initTabs
 // (that helper expects [data-uk-tab] wiring; this dashboard's own markup
 // predates it and reuses the simpler pattern already used elsewhere).
+// Each tab has its own address: /account?tab=orders.
+const acctTabUrl = tabInQuery();
+let acctTab = 'overview';
+
+function showAcctTab(key) {
+  acctTab = key;
+  document.querySelectorAll('[data-acct-tab]').forEach((b) => b.classList.toggle('is-active', b.dataset.acctTab === key));
+  document.querySelectorAll('[data-acct-panel]').forEach((p) => p.classList.toggle('is-active', p.dataset.acctPanel === key));
+  setDashSidebarOpen(false);
+  if (key === 'rewards') loadRewardsTab();
+  if (key === 'profile') loadSavedCards();
+  if (key === 'notifications') loadNotifications();
+}
+
+function acctTabFromUrl() {
+  const key = acctTabUrl.read();
+  return [...document.querySelectorAll('[data-acct-tab]')].some((b) => b.dataset.acctTab === key) ? key : 'overview';
+}
+
 document.querySelectorAll('[data-acct-tab]').forEach((btn) => {
   btn.addEventListener('click', () => {
     const key = btn.dataset.acctTab;
-    document.querySelectorAll('[data-acct-tab]').forEach((b) => b.classList.toggle('is-active', b === btn));
-    document.querySelectorAll('[data-acct-panel]').forEach((p) => p.classList.toggle('is-active', p.dataset.acctPanel === key));
-    setDashSidebarOpen(false);
-    if (key === 'rewards') loadRewardsTab();
-    if (key === 'profile') loadSavedCards();
+    if (key !== acctTab) history.pushState(null, '', acctTabUrl.href(key === 'overview' ? '' : key));
+    showAcctTab(key);
   });
+});
+window.addEventListener('popstate', () => { if (acctTabFromUrl() !== acctTab) showAcctTab(acctTabFromUrl()); });
+
+/* ==========================================================================
+   Notifications tab — my_notifications() returns what was sent to this person
+   or to a group they are in. Opening one marks it read.
+   ========================================================================== */
+async function loadNotifications({ more = false } = {}) {
+  const host = document.querySelector('#acct-notes');
+  const shown = more ? host.querySelectorAll('[data-note]').length : 0;
+  const { data, error } = await supabase.rpc('my_notifications', { p_offset: shown, p_limit: 15 });
+  if (error || !data) {
+    if (more) toast('More notifications could not be loaded.', 'error');
+    else host.innerHTML = '<p class="py-6 text-sm text-center" style="color:var(--text-muted)">Notifications are unavailable right now.</p>';
+    return;
+  }
+  const rows = data.items.map((n) => {
+    const inner = `
+      <strong>${escapeHtml(n.title)}</strong>
+      <span class="acct-note__body">${escapeHtml(n.body)}</span>
+      <time datetime="${escapeHtml(n.created_at)}">${new Date(n.created_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}</time>`;
+    const attrs = `class="acct-note${n.is_read ? '' : ' is-unread'}" data-note="${n.id}"`;
+    return n.link ? `<a ${attrs} href="${escapeHtml(n.link)}">${inner}</a>` : `<button type="button" ${attrs}>${inner}</button>`;
+  }).join('');
+
+  if (more) {
+    host.querySelector('[data-more-notes]')?.remove();
+    host.insertAdjacentHTML('beforeend', rows);
+  } else {
+    host.innerHTML = rows || '<p class="py-6 text-sm text-center" style="color:var(--text-muted)">Nothing yet. Updates to products you bought appear here.</p>';
+  }
+  if (shown + data.items.length < data.total) {
+    host.insertAdjacentHTML('beforeend', '<button type="button" class="button mt-4" data-more-notes>Show more</button>');
+  }
+  document.querySelector('#acct-notes-read-all').classList.toggle('hidden', data.unread === 0);
+  paintNotificationBadge(data.unread);
+}
+
+document.querySelector('#acct-notes').addEventListener('click', async (event) => {
+  const more = event.target.closest('[data-more-notes]');
+  if (more) { more.disabled = true; await loadNotifications({ more: true }); more.disabled = false; return; }
+
+  const note = event.target.closest('[data-note].is-unread');
+  if (!note) return;
+  const marking = supabase.rpc('notification_mark_read', { p_notification_id: note.dataset.note });
+  note.classList.remove('is-unread');
+  // Leaving the page would cancel the request, so a plain click waits for it.
+  if (note.href && !event.metaKey && !event.ctrlKey && !event.shiftKey) {
+    event.preventDefault();
+    await marking;
+    window.location.assign(note.href);
+    return;
+  }
+  await marking;
+  const unread = await supabase.rpc('my_unread_notifications');
+  if (!unread.error) {
+    paintNotificationBadge(unread.data);
+    document.querySelector('#acct-notes-read-all').classList.toggle('hidden', !unread.data);
+  }
+});
+
+document.querySelector('#acct-notes-read-all').addEventListener('click', async () => {
+  const { error } = await supabase.rpc('notifications_mark_all_read');
+  if (error) { toast('That did not save. Please try again.', 'error'); return; }
+  await loadNotifications();
 });
 
 /* ==========================================================================
@@ -500,6 +582,7 @@ document.querySelector('#profile-form').onsubmit = async (e) => {
 };
 
 load();
+showAcctTab(acctTabFromUrl());
 
 // Landing from an email's unsubscribe link (supabase/functions/email-unsubscribe).
 {
@@ -507,10 +590,12 @@ load();
   const state = params.get('unsubscribed');
   if (state) {
     if (state === '1') toast('You’re unsubscribed from marketing emails. You can turn them back on in Profile Settings.');
+    else if (state === 'updates') toast('You won’t get emails about product updates any more. You can turn them back on in Profile Settings.');
     else toast(state === 'invalid' ? 'That unsubscribe link is not valid. Use the switch in Profile Settings instead.' : 'We couldn’t update your email preferences. Please try again.', 'error');
-    document.querySelector('[data-acct-tab="profile"]')?.click();
     params.delete('unsubscribed');
-    history.replaceState(null, '', `${location.pathname}${params.size ? `?${params}` : ''}`);
+    params.set('tab', 'profile');
+    history.replaceState(null, '', `${location.pathname}?${params}`);
+    showAcctTab('profile');
   }
 }
 
