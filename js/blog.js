@@ -10,6 +10,20 @@ let currentPage = 1;
 let currentPostId = null;
 let currentUser = null;
 let engagement = { like_count: 0, viewer_liked: false, viewer_saved: false, comment_count: 0, comments: [] };
+let listingCounts = new Map();
+
+function cardStatsHtml(postId) {
+  const c = listingCounts.get(postId);
+  if (!c) return '';
+  const items = [
+    `<span class="blog-card__stat" title="Likes">${icon('heart', 13)}<span>${Number(c.like_count || 0)}</span></span>`,
+    `<span class="blog-card__stat" title="Comments">${icon('message-circle', 13)}<span>${Number(c.comment_count || 0)}</span></span>`,
+  ];
+  if (c.save_count !== undefined && c.save_count !== null) {
+    items.push(`<span class="blog-card__stat" title="Saves">${icon('bookmark', 13)}<span>${Number(c.save_count || 0)}</span></span>`);
+  }
+  return `<span class="blog-card__stats">${items.join('')}</span>`;
+}
 
 function formatDate(iso) {
   return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
@@ -45,6 +59,7 @@ function blogCardHtml(post) {
         ${post.excerpt ? `<p>${escapeHtml(post.excerpt)}</p>` : ''}
         <span class="blog-card__foot">
           <span>${formatDate(post.published_at)}</span>
+          ${cardStatsHtml(post.id)}
         </span>
       </span>
       <a class="blog-card__link" href="${href}"><span class="sr-only">${escapeHtml(post.title)}</span></a>
@@ -68,6 +83,7 @@ function renderFeatured(post) {
         ${post.excerpt ? `<p>${escapeHtml(post.excerpt)}</p>` : ''}
         <div class="blog-featured__foot">
           <span class="blog-featured__date">${formatDate(post.published_at)}</span>
+          ${cardStatsHtml(post.id)}
         </div>
       </div>
       <a class="blog-card__link" href="${href}"><span class="sr-only">${escapeHtml(post.title)}</span></a>
@@ -520,11 +536,38 @@ async function loadArticle(slug) {
   finishPageLoader();
 }
 
+async function loadListingCounts(posts) {
+  const ids = (posts || []).map((p) => p.id).filter(Boolean);
+  if (!ids.length) return;
+  const { data, error } = await supabase.rpc('blog_post_counts', { p_post_ids: ids });
+  if (!error && Array.isArray(data)) {
+    listingCounts = new Map(data.map((r) => [r.post_id, r]));
+    return;
+  }
+  // Fallback if the blog_post_counts migration has not been applied yet:
+  // likes and visible comments are publicly readable.
+  const [likesRes, commentsRes] = await Promise.all([
+    supabase.from('blog_post_likes').select('post_id').in('post_id', ids).limit(50000),
+    supabase.from('blog_comments').select('post_id').eq('status', 'visible').in('post_id', ids).limit(50000),
+  ]);
+  const map = new Map();
+  for (const id of ids) map.set(id, { post_id: id, like_count: 0, comment_count: 0 });
+  for (const row of likesRes.data || []) {
+    const cur = map.get(row.post_id);
+    if (cur) cur.like_count += 1;
+  }
+  for (const row of commentsRes.data || []) {
+    const cur = map.get(row.post_id);
+    if (cur) cur.comment_count += 1;
+  }
+  listingCounts = map;
+}
+
 async function loadListing() {
   setCanonical('/blog');
   const { data, error } = await supabase
     .from('blog_posts')
-    .select('title,slug,excerpt,cover_url,published_at')
+    .select('id,title,slug,excerpt,cover_url,published_at')
     .eq('status', 'published')
     .order('published_at', { ascending: false });
 
@@ -535,6 +578,7 @@ async function loadListing() {
   }
 
   allPosts = data || [];
+  await loadListingCounts(allPosts);
   renderFeatured(allPosts[0]);
   renderGrid();
   finishPageLoader();

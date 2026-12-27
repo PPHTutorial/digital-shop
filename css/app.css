@@ -5053,6 +5053,11 @@ dialog[open].admin-modal-container {
 
 .blog-featured__foot {
   margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .blog-featured__date {
@@ -5149,9 +5154,34 @@ dialog[open].admin-modal-container {
 
 .blog-card__foot {
   margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
   font-size: .76rem;
   font-weight: 600;
   color: var(--text-soft);
+}
+
+.blog-card__stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.blog-card__stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: .74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.blog-card__stat svg {
+  flex-shrink: 0;
+  opacity: 0.8;
 }
 
 /* Newsletter — full-bleed dark band (Figma: 1440 wide, no radius, 48/80

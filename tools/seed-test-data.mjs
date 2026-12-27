@@ -22,8 +22,8 @@ const args = Object.fromEntries(
   }),
 );
 
-if (!['seed', 'engage', 'engage-reviews', 'status', 'purge'].includes(command)) {
-  console.log('Usage: node tools/seed-test-data.mjs <seed|engage|engage-reviews|status|purge> [--users=1000] [--new-only] [--slug=a,b] [--post-ids=id1,id2] [--count=N] [--allow-remote=<ref>] [--allow-prod]');
+if (!['seed', 'engage', 'engage-reviews', 'engage-blogs', 'status', 'purge'].includes(command)) {
+  console.log('Usage: node tools/seed-test-data.mjs <seed|engage|engage-reviews|engage-blogs|status|purge> [--users=1000] [--new-only] [--slug=a,b] [--post-ids=id1,id2] [--count=N] [--allow-remote=<ref>] [--allow-prod]');
   process.exit(command === 'help' ? 0 : 1);
 }
 
@@ -375,6 +375,112 @@ async function populateReviewEngagement(approvedReviews, users) {
   return { likes: rLikes.length, saves: rSaves.length, comments: roots.length + replies.length + followups.length, commentLikes: cLikes.length };
 }
 
+const BLOG_COMMENT_OPENERS = [
+  'This was really well broken down — the checklist saved me from missing a few key steps before I started.',
+  'Appreciate how practical this guide is. Most articles on this topic stay vague, so seeing concrete steps helped a lot.',
+  'Bookmarking this to revisit next week. Have you noticed any difference in results when applying step two first?',
+  'Great read! I shared this with a friend who has been stuck on this exact problem all month.',
+  'Clear, honest, and easy to follow. The quick wins in the middle section alone were worth the read.',
+  'I tried a similar approach earlier this year and wish I had read this before making the rookie mistakes listed here.',
+  'Solid advice — especially the reminder to keep things simple before scaling up.',
+  'One of the more grounded articles I have read on this topic. Thanks for putting it together.',
+  'Quick question: how long did it take before you started seeing consistent momentum from this routine?',
+  'Love the pacing here. Easy to skim when you are busy, yet thorough enough to actually act on.',
+];
+const BLOG_COMMENT_REPLIES = [
+  'Starting with step two first actually made the biggest difference for me — cleared up the bottleneck immediately.',
+  'For me it took about two to three weeks of steady small sessions before the momentum clicked.',
+  'Glad it helped! Keeping it simple early on definitely saves a lot of wasted effort.',
+  'Same experience here — coming back to the checklist once a week kept everything on track.',
+  'Appreciate you reading! Feel free to tweak the timeline to fit your own schedule.',
+  'Agreed, consistency beats trying to do everything perfectly on day one.',
+];
+const BLOG_COMMENT_FOLLOWUPS = [
+  'That makes a lot of sense — going to try it that way this week. Thanks!',
+  'Good to know, appreciate the honest timeline.',
+  'Helpful reply, thank you!',
+  'Thanks for confirming — bookmarked!',
+];
+
+const postStartMs = (b) => {
+  const raw = Date.parse(b?.published_at || b?.created_at || 0);
+  const now = Date.now();
+  return Number.isFinite(raw) && raw > 0 ? Math.min(raw, now - 60000) : now - 120 * 86400000;
+};
+
+/**
+ * Populate blog_post_likes, blog_post_saves, and threaded blog_comments
+ * with strictly chronological timestamps after each post's published_at.
+ */
+async function populateBlogEngagement(posts, users, { includeLikesSaves = true } = {}) {
+  if (!posts.length || !users.length) return { likes: 0, saves: 0, comments: 0 };
+  const nowMs = Date.now();
+  const likes = [], saves = [], roots = [], replies = [], followups = [];
+
+  for (const b of posts) {
+    const startMs = postStartMs(b);
+    if (includeLikesSaves) {
+      for (const u of sample(users, 18 + rand(33))) {
+        likes.push({ post_id: b.id, user_id: u.id, created_at: new Date(betweenMs(startMs, nowMs)).toISOString() });
+      }
+      for (const u of sample(users, 6 + rand(17))) {
+        saves.push({ post_id: b.id, user_id: u.id, created_at: new Date(betweenMs(startMs, nowMs)).toISOString() });
+      }
+    }
+
+    // Threaded comments: 3–8 top-level comments per post, ~60% with replies, ~35% with follow-ups.
+    const nRoots = 3 + rand(6);
+    for (let i = 0; i < nRoots; i++) {
+      const commenter = pick(users);
+      const rootId = randomUUID();
+      const rootMs = afterMs(startMs, 10 * 60000, 14 * 86400000, nowMs);
+      roots.push({
+        id: rootId,
+        post_id: b.id,
+        user_id: commenter.id,
+        parent_id: null,
+        body: pick(BLOG_COMMENT_OPENERS),
+        status: 'visible',
+        created_at: new Date(rootMs).toISOString(),
+      });
+      if (rand(100) < 60) {
+        const replier = pick(users);
+        const replyId = randomUUID();
+        const replyMs = afterMs(rootMs, 5 * 60000, 4 * 86400000, nowMs);
+        replies.push({
+          id: replyId,
+          post_id: b.id,
+          user_id: replier.id,
+          parent_id: rootId,
+          body: pick(BLOG_COMMENT_REPLIES),
+          status: 'visible',
+          created_at: new Date(replyMs).toISOString(),
+        });
+        if (rand(100) < 35) {
+          const fuMs = afterMs(replyMs, 3 * 60000, 2 * 86400000, nowMs);
+          followups.push({
+            id: randomUUID(),
+            post_id: b.id,
+            user_id: commenter.id,
+            parent_id: replyId,
+            body: pick(BLOG_COMMENT_FOLLOWUPS),
+            status: 'visible',
+            created_at: new Date(fuMs).toISOString(),
+          });
+        }
+      }
+    }
+  }
+
+  for (const part of chunk(likes, 1000)) await rest('POST', 'blog_post_likes', '', part, 'resolution=ignore-duplicates,return=minimal');
+  for (const part of chunk(saves, 1000)) await rest('POST', 'blog_post_saves', '', part, 'resolution=ignore-duplicates,return=minimal');
+  for (const part of chunk(roots, 200)) await rest('POST', 'blog_comments', '', part);
+  for (const part of chunk(replies, 200)) await rest('POST', 'blog_comments', '', part);
+  for (const part of chunk(followups, 200)) await rest('POST', 'blog_comments', '', part);
+
+  return { likes: likes.length, saves: saves.length, comments: roots.length + replies.length + followups.length };
+}
+
 // ---------------------------------------------------------------------------
 // Commands
 // ---------------------------------------------------------------------------
@@ -534,6 +640,7 @@ async function seedActivity(users, products, posts) {
         currency: chosen[0].currency || 'USD',
         provider: SEED_PROVIDER,
         provider_reference: `SEED-${id}`,
+        order_no: `SEED-${id.replace(/-/g, '').slice(0, 12).toUpperCase()}`,
         status: 'pending',
         created_at: created,
         paid_at: roll < 93 ? created : null,
@@ -622,7 +729,7 @@ async function engage() {
   const allProducts = await filterHouseProducts(
     await selectAll('products', 'select=id,slug,title,price,currency,view_count,vendor_id,published_at,created_at&is_published=eq.true&is_ad=not.is.true'),
   );
-  const allPosts = await selectAll('blog_posts', 'select=id').catch(() => []);
+  const allPosts = await selectAll('blog_posts', 'select=id,published_at,created_at&status=eq.published').catch(() => []);
 
   let targetProducts = allProducts;
   const reviewedIds = new Set();
@@ -686,6 +793,7 @@ async function engage() {
             currency: p.currency || 'USD',
             provider: SEED_PROVIDER,
             provider_reference: `SEED-${id}`,
+            order_no: `SEED-${id.replace(/-/g, '').slice(0, 12).toUpperCase()}`,
             status: 'pending',
             created_at: created,
             paid_at: roll < 93 ? created : null,
@@ -741,15 +849,50 @@ async function engage() {
   }
 
   if (targetPosts.length) {
-    const likes = [], saves = [];
-    for (const b of targetPosts) {
-      for (const u of sample(users, 18 + rand(33))) likes.push({ post_id: b.id, user_id: u.id });
-      for (const u of sample(users, 6 + rand(17))) saves.push({ post_id: b.id, user_id: u.id });
-    }
-    for (const part of chunk(likes, 1000)) await rest('POST', 'blog_post_likes', '', part, 'resolution=ignore-duplicates,return=minimal');
-    for (const part of chunk(saves, 1000)) await rest('POST', 'blog_post_saves', '', part, 'resolution=ignore-duplicates,return=minimal');
-    console.log(`  blog posts: +${likes.length} likes, +${saves.length} saves`);
+    const res = await populateBlogEngagement(targetPosts, users, { includeLikesSaves: true });
+    console.log(`  blog posts: +${res.likes} likes, +${res.saves} saves, +${res.comments} comments/replies`);
   }
+}
+
+/**
+ * Backfill threaded blog_comments (with realistic chronological dates after
+ * each post's published_at) on published blog posts that have none yet.
+ */
+async function engageBlogsCmd() {
+  const rawUsers = await listSeedUsers();
+  if (!rawUsers.length) {
+    console.log('No seed users found — run `seed` first.');
+    return;
+  }
+  const users = rawUsers.map((u) => ({ id: u.id }));
+  const allPosts = await selectAll('blog_posts', 'select=id,published_at,created_at&status=eq.published').catch(() => []);
+  const commentedIds = new Set((await selectAll('blog_comments', 'select=post_id').catch(() => [])).map((c) => c.post_id));
+  const likedIds = new Set((await selectAll('blog_post_likes', 'select=post_id').catch(() => [])).map((l) => l.post_id));
+
+  const needAll = allPosts.filter((b) => !likedIds.has(b.id));
+  const needComments = allPosts.filter((b) => likedIds.has(b.id) && !commentedIds.has(b.id));
+
+  if (!needAll.length && !needComments.length) {
+    console.log('All published blog posts already have likes, saves, and comments.');
+    return;
+  }
+
+  let totals = { likes: 0, saves: 0, comments: 0 };
+  if (needAll.length) {
+    console.log(`Engaging ${needAll.length} blog post(s) with likes, saves, and threaded comments…`);
+    for (const batch of chunk(needAll, 40)) {
+      const res = await populateBlogEngagement(batch, users, { includeLikesSaves: true });
+      totals.likes += res.likes; totals.saves += res.saves; totals.comments += res.comments;
+    }
+  }
+  if (needComments.length) {
+    console.log(`Adding threaded comments/replies to ${needComments.length} existing blog post(s)…`);
+    for (const batch of chunk(needComments, 40)) {
+      const res = await populateBlogEngagement(batch, users, { includeLikesSaves: false });
+      totals.comments += res.comments;
+    }
+  }
+  console.log(`Done: +${totals.likes} likes, +${totals.saves} saves, +${totals.comments} blog comments/replies.`);
 }
 
 /**
@@ -909,7 +1052,7 @@ async function writeManifest(m) {
 }
 
 try {
-  await { seed, engage, 'engage-reviews': engageReviewsCmd, status, purge }[command]();
+  await { seed, engage, 'engage-reviews': engageReviewsCmd, 'engage-blogs': engageBlogsCmd, status, purge }[command]();
 } finally {
   await db?.end();
 }
