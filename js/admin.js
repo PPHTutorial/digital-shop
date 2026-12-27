@@ -1,8 +1,7 @@
 /**
  * Admin back-office.
  *
- * Sidebar-nav + hash-routed content panels, same shape as the vendor
- * console (js/vendor.js). Every screen reads/writes the real Supabase
+ * Sidebar-nav + content panels, each with its own address (/admin?tab=…). Every screen reads/writes the real Supabase
  * schema — no placeholder data. The CMS panel (A07) is the deepest: it
  * drives `cms_documents` through the `cms_*` RPC surface (save / publish /
  * unpublish / restore / duplicate / delete / claim-lock), renders
@@ -10,10 +9,10 @@
  * library.
  */
 import { supabase } from './client.js';
-import { compactMoney, compactNumber, escapeHtml, finishPageLoader, getAccount, icon, mountFooter, mountHeader, renderIcons, SOCIAL_LINKS, toast, redirectToAuth } from './ui.js';
+import { compactMoney, compactNumber, escapeHtml, finishPageLoader, getAccount, icon, mountFooter, mountHeader, renderIcons, renderMarkdown, SOCIAL_LINKS, toast, redirectToAuth } from './ui.js';
 import {
   attachPopover, confirmDialog, emptyState, initTabs, openModal, renderDataTable,
-  rowMenu, setButtonBusy, statusBadge, tabInHash, wireRowMenus,
+  rowMenu, setButtonBusy, statusBadge, tabInQuery, viewInQuery, wireRowMenus,
 } from './uikit.js';
 import { enhanceSelects, refreshSelect } from './select.js';
 import { periodRange, inPeriod, renderPeriodFilter } from './filters.js';
@@ -106,21 +105,60 @@ const SCREEN_TITLES = {
 };
 
 const SCREEN_LOADERS = {};
+const PAGE_TITLE = document.title;
+
+// Every screen is a page of its own: /admin?tab=products. Moving between them
+// goes through the browser history, so Back and Forward work.
+const screenUrl = tabInQuery({ drop: ['view'] });
+let currentScreen = null;
+
+// Older links and bookmarks: /admin#moderation/payouts → /admin?tab=moderation&view=payouts
+function adoptOldHash() {
+  const [screen, view] = window.location.hash.slice(1).split('/');
+  if (!SCREEN_TITLES[screen]) return false;
+  const address = new URL(window.location.pathname, window.location.origin);
+  if (screen !== 'overview') address.searchParams.set('tab', screen);
+  if (view) address.searchParams.set('view', view);
+  history.replaceState(null, '', address);
+  return true;
+}
+adoptOldHash();
 
 function activateScreen() {
-  const key = location.hash.slice(1).split('/')[0] || 'overview'; // #moderation/reviews → moderation
-  const valid = SCREEN_TITLES[key] ? key : 'overview';
+  const key = screenUrl.read();
+  const valid = Object.hasOwn(SCREEN_TITLES, key || '') ? key : 'overview';
+  if (valid === currentScreen) return; // only the view inside the screen changed
+  currentScreen = valid;
+  document.title = valid === 'overview' ? PAGE_TITLE : `${SCREEN_TITLES[valid]} | ${PAGE_TITLE}`;
   document.querySelectorAll('.adm-tab-panel').forEach((panel) => {
     panel.classList.toggle('is-active', panel.dataset.admPanel === valid);
   });
   document.querySelectorAll('[data-adm-link]').forEach((link) => {
-    link.classList.toggle('is-active', link.dataset.admLink === valid);
+    const open = link.dataset.admLink === valid;
+    link.classList.toggle('is-active', open);
+    if (open) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
   });
   window.scrollTo(0, 0);
   SCREEN_LOADERS[valid]?.();
 }
 
-window.addEventListener('hashchange', activateScreen);
+/** Go to another address on this page; everything that reads the address then follows it. */
+function goTo(href) {
+  if (href === window.location.href) return;
+  history.pushState(null, '', href);
+  window.dispatchEvent(new PopStateEvent('popstate'));
+}
+
+window.addEventListener('popstate', activateScreen);
+window.addEventListener('hashchange', () => { if (adoptOldHash()) window.dispatchEvent(new PopStateEvent('popstate')); });
+document.querySelector('#adm-nav').addEventListener('click', (event) => {
+  const link = event.target.closest('[data-adm-link]');
+  // Leave "open in a new tab" clicks to the browser.
+  if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const key = link.dataset.admLink;
+  goTo(screenUrl.href(key === 'overview' ? '' : key));
+});
 
 /* ==========================================================================
    Overview (A01)
@@ -941,10 +979,10 @@ function paintProducts() {
     columns: [
       {
         key: 'title', label: 'Product', render: (p) => `
-          <div style="display:flex;align-items:center;gap:10px">
+          <button type="button" class="adm-product-cell" data-view-product="${escapeHtml(p.id)}" title="View product">
             ${p.cover_url ? `<img src="${escapeHtml(p.cover_url)}" alt="" style="width:44px;height:34px;border-radius:6px;object-fit:cover">` : `<span style="display:grid;place-items:center;width:44px;height:34px;border-radius:6px;background:var(--surface-sunken);font-size:8px;color:var(--text-soft)">No image</span>`}
             <span style="min-width:0"><strong style="display:block;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px">${escapeHtml(p.title)}</strong><span style="font-size:.7rem;color:var(--text-muted)">${escapeHtml(p.category || 'General')}</span></span>
-          </div>`,
+          </button>`,
       },
       { key: 'price', label: 'Price', render: (p) => p.original_price ? `<span style="text-decoration:line-through;color:var(--text-soft);font-size:.72rem">${money(p.original_price, p.currency)}</span> <strong>${money(p.price, p.currency)}</strong>` : `<strong>${money(p.price, p.currency)}</strong>` },
       { key: 'slug', label: 'Slug', render: (p) => `<span style="font-family:var(--font-mono);font-size:.72rem;color:var(--text-muted)">${escapeHtml(p.slug || '—')}</span>` },
@@ -964,8 +1002,9 @@ function paintProducts() {
     total: list.length,
     onPage: (p) => { productsState.page = p; paintProducts(); },
     rowActions: (p) => rowMenu([
-      { label: 'View product page', icon: 'external-link', act: 'view', id: p.slug || p.id },
+      { label: 'View product', icon: 'eye', act: 'view', id: p.id },
       { label: 'Edit product', icon: 'pencil', act: 'edit', id: p.id },
+      ...(p.is_published ? [{ label: 'Open in shop', icon: 'external-link', act: 'open', id: p.slug || p.id }] : []),
       ...(canHaveUpdates(p) ? [{ label: 'Publish an update…', icon: 'megaphone', act: 'release', id: p.id }] : []),
       { label: 'Copy checkout link', icon: 'link', act: 'copy', id: p.slug || p.id },
       ...(!p.is_ad && hasPerm('manage_admins') && (!p.vendor_id || storesState.house.has(p.vendor_id))
@@ -980,16 +1019,19 @@ function paintProducts() {
     emptyMessage: 'No products in the catalog yet.',
   });
 
+  const findProduct = (id) => productsState.products.find((p) => p.id === id);
+  host.querySelectorAll('[data-view-product]').forEach((cell) => cell.addEventListener('click', () => openProductView(findProduct(cell.dataset.viewProduct))));
   wireRowMenus(host, {
-    view: (id) => window.open(`${window.location.origin}/product?product=${encodeURIComponent(id)}`, '_blank', 'noopener'),
+    view: (id) => openProductView(findProduct(id)),
+    open: (id) => window.open(`${window.location.origin}/product?product=${encodeURIComponent(id)}`, '_blank', 'noopener'),
     copy: (id) => {
       navigator.clipboard.writeText(`${window.location.origin}/checkout?product=${encodeURIComponent(id)}`);
       toast('Checkout link copied.');
     },
-    edit: (id) => openProductModal(productsState.products.find((p) => p.id === id)),
-    release: (id) => { openProductModal(productsState.products.find((p) => p.id === id)); document.querySelector('[name="update_title"]')?.focus(); },
-    assign: (id) => openAssignStoreModal(productsState.products.find((p) => p.id === id)),
-    removead: (id) => openAdTakedownModal(productsState.products.find((p) => p.id === id)),
+    edit: (id) => openProductModal(findProduct(id)),
+    release: (id) => { openProductModal(findProduct(id)); document.querySelector('[name="update_title"]')?.focus(); },
+    assign: (id) => openAssignStoreModal(findProduct(id)),
+    removead: (id) => openAdTakedownModal(findProduct(id)),
     del: async (id) => {
       const ok = await confirmDialog({ title: 'Delete this product?', body: 'This removes it from the catalog permanently. Past orders are unaffected.', confirmLabel: 'Delete product' });
       if (!ok) return;
@@ -1000,6 +1042,63 @@ function paintProducts() {
       await loadOverview(true);
     },
   });
+}
+
+/** Everything about one product in a window, with the way on to editing it. */
+function openProductView(p) {
+  if (!p) return;
+  const pictures = [...new Set([p.cover_url, ...(Array.isArray(p.gallery_urls) ? p.gallery_urls : [])].filter(Boolean))];
+  const store = p.vendor_id ? storesState.vendors.find((s) => s.id === p.vendor_id)?.display_name || 'Seller' : 'First-party';
+  const size = Number(p.file_size_bytes || 0);
+  const licences = { 'single-seat': 'Single seat', personal: 'Personal use', commercial: 'Commercial use', extended: 'Extended licence' };
+  const facts = [
+    ['Category', p.category || 'General'],
+    ['Store', store],
+    ['Licence', licences[p.license_type] || p.license_type],
+    ['File', p.is_ad ? 'External link' : [(p.file_type || extOf(p.file_path || '')).toUpperCase(), size ? (size >= 1048576 ? `${(size / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(size / 1024))} KB`) : ''].filter(Boolean).join(', ') || 'No file yet'],
+    ['Views', p.view_count == null ? null : Number(p.view_count).toLocaleString()],
+    ['Address', p.slug ? `/product/${p.slug}` : null],
+    ['Added', shortDate(p.created_at)],
+    ['Last changed', p.updated_at ? shortDate(p.updated_at) : null],
+  ].filter(([, value]) => value);
+
+  const { dialog, close } = openModal({
+    id: 'product-view',
+    title: 'Product details',
+    body: `
+      <div class="adm-pv">
+        <div class="adm-pv__pictures">
+          ${pictures.length ? `
+            <button type="button" class="adm-pv__main" data-pv-zoom aria-label="See the picture full size"><img src="${escapeHtml(pictures[0])}" alt="${escapeHtml(p.title)}"></button>
+            ${pictures.length > 1 ? `<div class="adm-pv__thumbs">${pictures.map((url, i) => `
+              <button type="button" class="adm-gallery-thumb" data-pv-picture="${i}" aria-label="Picture ${i + 1} of ${pictures.length}" aria-pressed="${i === 0}"><img src="${escapeHtml(url)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}`
+    : '<div class="adm-pv__main adm-pv__main--none">No picture yet</div>'}
+        </div>
+        <div class="adm-pv__about">
+          <h4>${escapeHtml(p.title)}</h4>
+          <p class="adm-pv__price"><strong>${money(p.price, p.currency)}</strong>${p.original_price ? ` <s>${money(p.original_price, p.currency)}</s>` : ''}</p>
+          <p class="adm-pv__badges">${statusBadge(p.is_published ? 'published' : 'draft')}${p.is_featured ? '<span class="uk-badge uk-badge--neutral">Featured</span>' : ''}</p>
+          ${p.short_description ? `<p class="adm-pv__short">${escapeHtml(p.short_description)}</p>` : ''}
+          <dl class="adm-pv__facts">${facts.map(([label, value]) => `<div><dt>${label}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl>
+        </div>
+      </div>
+      <h4 class="adm-pv__heading">Description</h4>
+      <div class="pd-markdown adm-pv__description">${renderMarkdown(p.description) || '<p>No description yet.</p>'}</div>`,
+    footer: `
+      ${p.is_published ? `<a class="button" href="./product?product=${encodeURIComponent(p.slug || p.id)}" target="_blank" rel="noopener">${icon('external-link', 14)} Open in shop</a>` : ''}
+      <button type="button" class="button button-primary" data-pv-edit>${icon('pencil', 14)} Edit product</button>`,
+  });
+  dialog.classList.add('uk-modal--product');
+  renderIcons();
+
+  let shown = 0;
+  dialog.querySelectorAll('[data-pv-picture]').forEach((thumb) => thumb.addEventListener('click', () => {
+    shown = Number(thumb.dataset.pvPicture);
+    dialog.querySelector('.adm-pv__main img').src = pictures[shown];
+    dialog.querySelectorAll('[data-pv-picture]').forEach((t) => t.setAttribute('aria-pressed', String(t === thumb)));
+  }));
+  dialog.querySelector('[data-pv-zoom]')?.addEventListener('click', () => openFileViewer({ src: pictures[shown], name: p.title, category: 'image' }));
+  dialog.querySelector('[data-pv-edit]').addEventListener('click', () => { close(); openProductModal(p); });
 }
 
 /**
@@ -2471,7 +2570,7 @@ document.addEventListener('click', async (event) => {
 });
 
 document.querySelector('#refresh-moderation')?.addEventListener('click', loadModeration);
-initTabs(document.querySelector('#mod-tabs-root'), { url: tabInHash('moderation') });
+initTabs(document.querySelector('#mod-tabs-root'), { url: viewInQuery('moderation') });
 
 /* ==========================================================================
    Affiliates
@@ -2598,7 +2697,7 @@ async function loadAffiliates() {
 }
 
 document.querySelector('#refresh-affiliates')?.addEventListener('click', loadAffiliates);
-initTabs(document.querySelector('#aff-tabs-root'), { url: tabInHash('affiliates') });
+initTabs(document.querySelector('#aff-tabs-root'), { url: viewInQuery('affiliates') });
 
 document.querySelector('[data-adm-panel="affiliates"]')?.addEventListener('click', async (event) => {
   const t = event.target.closest('button[data-aff-approve], button[data-aff-reject], button[data-aff-suspend], button[data-aff-rate], button[data-aff-reverse], button[data-aff-payout-paid], button[data-aff-payout-fail]');
@@ -2763,6 +2862,7 @@ function paintCmsList() {
   host.querySelectorAll('[data-cms-select]').forEach((btn) => btn.addEventListener('click', () => {
     cmsPickerClose?.();
     cmsPickerClose = null;
+    if (btn.dataset.cmsSelect !== cmsSelectedId) backToCmsEdit();
     selectCmsDoc(btn.dataset.cmsSelect);
   }));
 }
@@ -2812,6 +2912,7 @@ function openCmsNewDoc() {
     await releaseCmsLock();
     cmsSelectedId = null;
     cmsHeldLock = false;
+    backToCmsEdit();
     renderCmsEditor({ id: null, type, title: '', slug: '', draft: {}, published: null, version: 0, status: 'draft', updated_at: new Date().toISOString() }, { held_by_me: true });
   });
 }
@@ -2853,6 +2954,25 @@ function cmsExtraFields(doc) {
   const extra = {};
   Object.entries(doc.draft || {}).forEach(([k, v]) => { if (!schemaKeys.has(k)) extra[k] = v; });
   return extra;
+}
+
+// Edit, Version history and Media library: /admin?tab=content&view=history
+const cmsView = viewInQuery('content');
+
+function showCmsView() {
+  const editor = document.querySelector('#cms-editor');
+  const key = ['history', 'media'].includes(cmsView.read()) ? cmsView.read() : 'edit';
+  editor.querySelectorAll('.adm-cms-tab-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.cmsTab === key));
+  editor.querySelectorAll('.adm-cms-tabpanel').forEach((p) => p.classList.toggle('is-active', p.dataset.cmsTabpanel === key));
+  if (!cmsEditorDoc) return;
+  if (key === 'history') loadCmsHistory(cmsEditorDoc.id);
+  if (key === 'media') loadCmsMedia();
+}
+window.addEventListener('popstate', () => { if (currentScreen === 'content') showCmsView(); });
+
+/** Another document, or an older version of this one, opens on its text. */
+function backToCmsEdit() {
+  if (cmsView.read()) history.replaceState(null, '', cmsView.href(''));
 }
 
 function renderCmsEditor(doc, lock) {
@@ -2930,10 +3050,7 @@ function renderCmsEditor(doc, lock) {
   });
 
   editor.querySelectorAll('.adm-cms-tab-btn').forEach((btn) => btn.addEventListener('click', () => {
-    editor.querySelectorAll('.adm-cms-tab-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
-    editor.querySelectorAll('.adm-cms-tabpanel').forEach((p) => p.classList.toggle('is-active', p.dataset.cmsTabpanel === btn.dataset.cmsTab));
-    if (btn.dataset.cmsTab === 'history') loadCmsHistory(doc.id);
-    if (btn.dataset.cmsTab === 'media') loadCmsMedia();
+    goTo(cmsView.href(btn.dataset.cmsTab === 'edit' ? '' : btn.dataset.cmsTab));
   }));
 
   // The five document actions live in a popover so the title gets the full row.
@@ -2980,6 +3097,7 @@ function renderCmsEditor(doc, lock) {
     });
   }
 
+  showCmsView();
   renderIcons();
 }
 
@@ -3057,6 +3175,7 @@ async function duplicateCms(doc) {
   const { data, error } = await supabase.rpc('cms_duplicate', { p_id: doc.id });
   if (error) { toast(error.message, 'error'); return; }
   toast('Document duplicated.');
+  backToCmsEdit();
   cmsLoaded = false;
   cmsSelectedId = null;
   await loadCms(true);
@@ -3069,6 +3188,7 @@ async function deleteCms(doc) {
   const { error } = await supabase.rpc('cms_delete', { p_id: doc.id });
   if (error) { toast(error.message, 'error'); return; }
   toast('Document deleted.');
+  backToCmsEdit();
   await releaseCmsLock();
   cmsSelectedId = null;
   cmsLoaded = false;
@@ -3099,6 +3219,7 @@ async function loadCmsHistory(documentId) {
     const { error } = await supabase.rpc('cms_restore', { p_id: documentId, p_revision_id: btn.dataset.restoreRevision });
     if (error) { toast(error.message, 'error'); return; }
     toast('Revision restored to draft.');
+    backToCmsEdit();
     cmsLoaded = false;
     await loadCms(true);
     const { data: fresh } = await supabase.from('cms_documents').select('*').eq('id', documentId).maybeSingle();
@@ -3198,6 +3319,7 @@ function openCmsAiDraft() {
     }
     close();
     toast(`Draft ready: ${data.post.title}`);
+    backToCmsEdit();
     await loadCms(true);
     selectCmsDoc(data.post.id);
   });

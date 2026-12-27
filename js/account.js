@@ -429,7 +429,7 @@ async function loadRewardsTab() {
   const rankLabel = { top_buyers: 'Top Buyers', top_engagers: 'Top Engagers' };
   ranksHost.innerHTML = Object.entries(data.ranks || {}).map(([board, r]) => `
     <span class="rank-pill">${escapeHtml(rankLabel[board] || board)}
-      ${r?.rank ? `#<b>${r.rank}</b>` : '<b>—</b>'}</span>`).join('')
+      <b>${r?.rank ? `#${r.rank}` : '—'}</b></span>`).join('')
     || '<p class="text-xs" style="color:var(--text-muted)">No ranking activity yet this month.</p>';
 
   const rewards = data.rewards || [];
@@ -447,13 +447,14 @@ async function loadRewardsTab() {
 
   const next = data.next_badges || [];
   nextHost.innerHTML = next.length ? next.map((b) => {
-    const pct = Math.round(Number(b.progress || 0) * 100);
+    const pct = Math.min(100, Math.max(0, Math.round(Number(b.progress || 0) * 100)));
+    const count = (n) => Math.floor(Number(n || 0)).toLocaleString();
     return `
       <div class="badge-tile is-locked">
         <span class="badge-tile__icon">${icon(b.icon || 'award', 20)}</span>
         <span class="badge-tile__title">${escapeHtml(b.title)}</span>
-        <span class="badge-tile__desc">${escapeHtml(String(Math.floor(Number(b.current_value || 0))))} / ${escapeHtml(String(b.threshold))}</span>
-        <span class="badge-tile__bar"><span style="width:${pct}%"></span></span>
+        <span class="badge-tile__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${escapeHtml(b.title)}"><span style="width:${pct}%"></span></span>
+        <span class="badge-tile__desc badge-tile__desc--count"><span>${count(b.current_value)} of ${count(b.threshold)}</span><span>${pct}%</span></span>
       </div>`;
   }).join('') : '<p class="text-xs" style="color:var(--text-muted)">Every milestone badge earned.</p>';
 

@@ -34,8 +34,8 @@
   <meta name="twitter:description" content="Premium digital ebooks, software, tools, templates, and courses with instant secure downloads.">
   <meta name="twitter:image" content="https://digistorify.com/img/brand/og-image.jpg">
   <script>try{var t=localStorage.getItem("digistore-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-  <link rel="stylesheet" href="./css/app.css?v=4c259340">
-  <link rel="stylesheet" href="./css/tailwind.css?v=b3aa9da4">
+  <link rel="stylesheet" href="./css/app.css?v=f29d48b1">
+  <link rel="stylesheet" href="./css/tailwind.css?v=2e38088e">
 </head>
 
 <body class="dash-wide selection:bg-[color:var(--accent)] selection:text-[color:var(--accent-ink)] flex flex-col min-h-screen" style="background:var(--bg);color:var(--text)">
@@ -164,6 +164,17 @@
 
         <!-- Profile -->
         <div class="acct-tab-panel" data-acct-panel="profile">
+          <div class="acct-panel acct-appearance">
+            <div>
+              <h2 id="acct-appearance-title">Appearance</h2>
+              <p class="acct-muted" id="acct-appearance-note">System follows your device. Your choice is applied at once and kept on this device.</p>
+            </div>
+            <div class="theme-toggle" role="radiogroup" aria-labelledby="acct-appearance-title" aria-describedby="acct-appearance-note" data-theme-toggle>
+              <button type="button" class="theme-toggle__opt" data-theme-set="system" role="radio" aria-checked="false"><i data-lucide="monitor" width="16" height="16"></i>System</button>
+              <button type="button" class="theme-toggle__opt" data-theme-set="light" role="radio" aria-checked="false"><i data-lucide="sun" width="16" height="16"></i>Light</button>
+              <button type="button" class="theme-toggle__opt" data-theme-set="dark" role="radio" aria-checked="false"><i data-lucide="moon" width="16" height="16"></i>Dark</button>
+            </div>
+          </div>
           <div class="acct-panel">
             <h2>Edit Your Details</h2>
             <form id="profile-form" class="acct-profile-form">
@@ -220,15 +231,6 @@
               <label class="acct-check-line span-2"><input type="checkbox" name="notify_product_news" value="1"> Updates to products I've purchased</label>
               <label class="acct-check-line span-2"><input type="checkbox" name="notify_order_updates" value="1"> Order and receipt emails</label>
               <label class="acct-check-line span-2"><input type="checkbox" name="show_on_leaderboards" value="1"> Show my full name on public leaderboards (otherwise shown as “First L.”)</label>
-
-              <div class="form-field span-2">
-                <label>Appearance</label>
-                <div class="theme-toggle theme-toggle--inline" role="radiogroup" aria-label="Colour theme" data-theme-toggle style="margin-top:6px">
-                  <button type="button" class="theme-toggle__opt" data-theme-set="system" role="radio" aria-checked="false" aria-label="System theme"><i data-lucide="monitor" width="15" height="15"></i><span class="theme-toggle__label">System</span></button>
-                  <button type="button" class="theme-toggle__opt" data-theme-set="light" role="radio" aria-checked="false" aria-label="Light theme"><i data-lucide="sun" width="15" height="15"></i><span class="theme-toggle__label">Light</span></button>
-                  <button type="button" class="theme-toggle__opt" data-theme-set="dark" role="radio" aria-checked="false" aria-label="Dark theme"><i data-lucide="moon" width="15" height="15"></i><span class="theme-toggle__label">Dark</span></button>
-                </div>
-              </div>
 
               <button type="submit" class="button button-primary form-submit">Save profile</button>
               <p id="profile-feedback" class="status-line span-2"></p>

@@ -348,7 +348,7 @@ export function statusBadge(status, label) {
  * collapses into a popover so the tabs never wrap into an unreadable block.
  * Purely additive — the trigger is `display:none` on wide screens.
  *
- * Pass `url` (tabInQuery() or tabInHash()) to give every tab its own address.
+ * Pass `url` (tabInQuery() or viewInQuery()) to give every tab its own address.
  * Tabs whose button is `hidden` cannot be opened from the address.
  */
 export function initTabs(root, { onChange, url } = {}) {
@@ -435,12 +435,16 @@ export function tabInQuery({ drop = [] } = {}) {
   };
 }
 
-/** /admin#moderation/reviews, for tabs inside a screen that is itself in the hash. */
-export function tabInHash(screen) {
-  const prefix = `#${screen}/`;
+/** /admin?tab=moderation&view=payouts, for tabs inside a screen that is itself a tab. */
+export function viewInQuery(screen) {
+  const params = () => new URLSearchParams(window.location.search);
   return {
-    read: () => (window.location.hash.startsWith(prefix) ? window.location.hash.slice(prefix.length) : null),
-    href: (key) => (key ? prefix + key : `#${screen}`),
+    read: () => (params().get('tab') === screen ? params().get('view') : null),
+    href(key) {
+      const address = new URL(window.location.href);
+      if (key) address.searchParams.set('view', key); else address.searchParams.delete('view');
+      return address.href;
+    },
   };
 }
 

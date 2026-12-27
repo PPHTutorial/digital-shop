@@ -33,8 +33,8 @@
   <meta name="twitter:description" content="Premium digital ebooks, software, tools, templates, and courses with instant secure downloads.">
   <meta name="twitter:image" content="https://digistorify.com/img/brand/og-image.jpg">
   <script>try{var t=localStorage.getItem("digistore-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
-  <link rel="stylesheet" href="./css/app.css?v=4c259340">
-  <link rel="stylesheet" href="./css/tailwind.css?v=b3aa9da4">
+  <link rel="stylesheet" href="./css/app.css?v=f29d48b1">
+  <link rel="stylesheet" href="./css/tailwind.css?v=2e38088e">
 </head>
 <body class="dash-wide selection:bg-[color:var(--accent)] selection:text-[color:var(--accent-ink)] flex flex-col min-h-screen" style="background:var(--bg);color:var(--text)">
   <div id="page-loader" class="page-loader">
@@ -75,34 +75,34 @@
 
         <nav class="adm-nav" id="adm-nav" aria-label="Admin sections">
           <span class="adm-nav-group">Operations</span>
-          <a href="#overview" data-adm-link="overview"><i data-lucide="layout-dashboard" width="16" height="16"></i><span>Overview</span></a>
-          <a href="#customers" data-adm-link="customers"><i data-lucide="users" width="16" height="16"></i><span>Customers</span></a>
-          <a href="#transactions" data-adm-link="transactions"><i data-lucide="credit-card" width="16" height="16"></i><span>Transactions</span></a>
+          <a href="./admin" data-adm-link="overview"><i data-lucide="layout-dashboard" width="16" height="16"></i><span>Overview</span></a>
+          <a href="./admin?tab=customers" data-adm-link="customers"><i data-lucide="users" width="16" height="16"></i><span>Customers</span></a>
+          <a href="./admin?tab=transactions" data-adm-link="transactions"><i data-lucide="credit-card" width="16" height="16"></i><span>Transactions</span></a>
 
           <span class="adm-nav-group">Catalog</span>
-          <a href="#products" data-adm-link="products"><i data-lucide="package" width="16" height="16"></i><span>Products</span></a>
-          <a href="#categories" data-adm-link="categories"><i data-lucide="tags" width="16" height="16"></i><span>Categories</span></a>
-          <a href="#promotions" data-adm-link="promotions"><i data-lucide="badge-percent" width="16" height="16"></i><span>Promotions</span></a>
+          <a href="./admin?tab=products" data-adm-link="products"><i data-lucide="package" width="16" height="16"></i><span>Products</span></a>
+          <a href="./admin?tab=categories" data-adm-link="categories"><i data-lucide="tags" width="16" height="16"></i><span>Categories</span></a>
+          <a href="./admin?tab=promotions" data-adm-link="promotions"><i data-lucide="badge-percent" width="16" height="16"></i><span>Promotions</span></a>
 
           <span class="adm-nav-group">Content</span>
-          <a href="#content" data-adm-link="content"><i data-lucide="file-text" width="16" height="16"></i><span>CMS &amp; Journal</span></a>
+          <a href="./admin?tab=content" data-adm-link="content"><i data-lucide="file-text" width="16" height="16"></i><span>CMS &amp; Journal</span></a>
 
           <span class="adm-nav-group">Marketplace</span>
-          <a href="#stores" data-adm-link="stores"><i data-lucide="store" width="16" height="16"></i><span>Stores</span></a>
-          <a href="#affiliates" data-adm-link="affiliates"><i data-lucide="link" width="16" height="16"></i><span class="flex-1">Affiliates</span><span id="aff-badge" class="adm-nav-badge hidden"></span></a>
-          <a href="#recognition" data-adm-link="recognition"><i data-lucide="award" width="16" height="16"></i><span>Recognition</span></a>
-          <a href="#moderation" data-adm-link="moderation"><i data-lucide="shield-check" width="16" height="16"></i><span class="flex-1">Moderation</span><span id="mod-badge" class="adm-nav-badge hidden"></span></a>
+          <a href="./admin?tab=stores" data-adm-link="stores"><i data-lucide="store" width="16" height="16"></i><span>Stores</span></a>
+          <a href="./admin?tab=affiliates" data-adm-link="affiliates"><i data-lucide="link" width="16" height="16"></i><span class="flex-1">Affiliates</span><span id="aff-badge" class="adm-nav-badge hidden"></span></a>
+          <a href="./admin?tab=recognition" data-adm-link="recognition"><i data-lucide="award" width="16" height="16"></i><span>Recognition</span></a>
+          <a href="./admin?tab=moderation" data-adm-link="moderation"><i data-lucide="shield-check" width="16" height="16"></i><span class="flex-1">Moderation</span><span id="mod-badge" class="adm-nav-badge hidden"></span></a>
 
           <span class="adm-nav-group">Support</span>
-          <a href="#tickets" data-adm-link="tickets"><i data-lucide="life-buoy" width="16" height="16"></i><span>Tickets</span></a>
-          <a href="#notifications" data-adm-link="notifications"><i data-lucide="bell" width="16" height="16"></i><span>Notifications</span></a>
+          <a href="./admin?tab=tickets" data-adm-link="tickets"><i data-lucide="life-buoy" width="16" height="16"></i><span>Tickets</span></a>
+          <a href="./admin?tab=notifications" data-adm-link="notifications"><i data-lucide="bell" width="16" height="16"></i><span>Notifications</span></a>
 
           <span class="adm-nav-group">Governance</span>
-          <a href="#admins" data-adm-link="admins"><i data-lucide="shield" width="16" height="16"></i><span>Admins</span></a>
+          <a href="./admin?tab=admins" data-adm-link="admins"><i data-lucide="shield" width="16" height="16"></i><span>Admins</span></a>
 
           <span class="adm-nav-group">System</span>
-          <a href="#settings" data-adm-link="settings"><i data-lucide="settings" width="16" height="16"></i><span>Site settings</span></a>
-          <a href="#audit" data-adm-link="audit"><i data-lucide="scroll-text" width="16" height="16"></i><span>Audit log</span></a>
+          <a href="./admin?tab=settings" data-adm-link="settings"><i data-lucide="settings" width="16" height="16"></i><span>Site settings</span></a>
+          <a href="./admin?tab=audit" data-adm-link="audit"><i data-lucide="scroll-text" width="16" height="16"></i><span>Audit log</span></a>
         </nav>
 
         <div class="adm-sidebar-foot">
@@ -290,7 +290,7 @@
         <section class="adm-tab-panel" data-adm-panel="content">
           <div class="adm-panel-head">
             <div><span class="eyebrow">CMS &amp; JOURNAL</span><h2>Content &amp; store experience</h2><p>Draft, review and publish every page, post, FAQ and legal document that appears on the storefront.</p></div>
-            <div class="flex gap-2">
+            <div class="flex flex-wrap gap-2">
               <button id="cms-open-picker" class="button" type="button"><i data-lucide="folder-open" width="15" height="15"></i> Documents</button>
               <button id="cms-ai-draft" class="button" type="button" title="Generate an SEO-ready blog draft with AI (OpenRouter)"><i data-lucide="sparkles" width="15" height="15"></i> Draft with AI</button>
               <button id="cms-new-doc" class="button button-primary" type="button">+ New document</button>
@@ -336,7 +336,7 @@
         <section class="adm-tab-panel" data-adm-panel="recognition">
           <div class="adm-panel-head">
             <div><span class="eyebrow">MARKETPLACE</span><h2>Recognition &amp; rewards</h2><p>Badge catalogue, monthly leaderboard close, and the physical-plaque fulfilment queue.</p></div>
-            <div class="flex gap-2">
+            <div class="flex flex-wrap gap-2">
               <button id="rec-refresh" class="button" type="button">Refresh</button>
               <button id="rec-close-month" class="button button-primary" type="button">Run month close…</button>
             </div>

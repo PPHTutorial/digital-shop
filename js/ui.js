@@ -232,15 +232,11 @@ export function renderIcons() {
    follows the OS when nothing explicit is set. These helpers are the only
    thing that writes `data-theme`; the tiny inline script in each page's
    <head> re-applies the stored choice before first paint (no flash).
+   The one switch lives in account.html, under Profile Settings.
    ========================================================================== */
 
 const THEME_KEY = 'digistore-theme';
 export const THEME_MODES = ['system', 'light', 'dark'];
-const THEME_META = {
-  system: { icon: 'monitor', label: 'System' },
-  light: { icon: 'sun', label: 'Light' },
-  dark: { icon: 'moon', label: 'Dark' },
-};
 
 export function getStoredTheme() {
   try { return localStorage.getItem(THEME_KEY) || 'system'; } catch { return 'system'; }
@@ -269,24 +265,6 @@ export function initTheme() {
   syncThemeToggles();
 }
 
-/**
- * Markup for a 3-way segmented control. `compact` drops the text labels
- * (utility bar); the drawers use the full version. Multiple instances can
- * live on one page — `syncThemeToggles()` keeps every copy in step.
- */
-export function renderThemeToggle({ compact = false } = {}) {
-  const current = getStoredTheme();
-  const opts = THEME_MODES.map((mode) => {
-    const meta = THEME_META[mode];
-    return `<button type="button" class="theme-toggle__opt" data-theme-set="${mode}"
-      role="radio" aria-checked="${mode === current ? 'true' : 'false'}"
-      aria-label="${meta.label} theme" title="${meta.label} theme">
-      ${icon(meta.icon, 15)}<span class="theme-toggle__label">${meta.label}</span>
-    </button>`;
-  }).join('');
-  return `<div class="theme-toggle${compact ? ' theme-toggle--compact' : ''}" role="radiogroup" aria-label="Colour theme" data-theme-toggle>${opts}</div>`;
-}
-
 /** Reflect the stored choice onto every rendered toggle on the page. */
 export function syncThemeToggles() {
   const current = getStoredTheme();
@@ -298,9 +276,9 @@ export function syncThemeToggles() {
 }
 
 /**
- * Delegate clicks for every theme toggle to the document, once per page.
- * Toggles are re-rendered by mountHeader on each auth change, so binding
- * per-element would stack listeners — delegation sidesteps that.
+ * Delegate clicks for every theme toggle to the document, once per page:
+ * mountHeader runs again on each auth change, so binding per element would
+ * stack listeners.
  */
 export function wireThemeToggles() {
   if (document.body.dataset.themeToggleWired) return;
@@ -517,7 +495,6 @@ export async function mountHeader() {
           </div>
           <div class="utility-right">
             <span>${icon('shield-check', 13)} Tax &amp; VAT Compliant</span>
-            ${renderThemeToggle({ compact: true })}
           </div>
         </div>
       </div>
@@ -612,7 +589,6 @@ export async function mountHeader() {
         <a href="./categories">${icon('layout-grid')} Browse Categories</a>
         <a href="./affiliate">${icon('link')} Affiliate programme</a>
         <a href="${sellHref}" class="drawer-sell">${icon('store')} ${sellLabel}</a>
-        <div class="drawer-theme"><span>Theme</span>${renderThemeToggle()}</div>
       </nav>`;
 
     // The account drawer carries only account/session actions — split out of
@@ -647,7 +623,6 @@ export async function mountHeader() {
                <a href="${escapeHtml(authUrl('signup'))}">${icon('user-plus')}<span>Create account</span></a>
                <a href="./affiliate">${icon('link')}<span>Affiliate programme</span></a>`
         }
-        <div class="drawer-theme"><span>Theme</span>${renderThemeToggle()}</div>
       </nav>`;
 
     document.body.append(scrim, drawer, acctScrim, acctDrawer);
