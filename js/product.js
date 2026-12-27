@@ -3,6 +3,7 @@ import { escapeHtml, finishPageLoader, getAccount, icon, mountFooter, mountHeade
 import { initTabs, openModal } from './uikit.js';
 import { wishlistButton, loadWishlist, paintWishlist, wireWishlist } from './wishlist.js';
 import { openFileViewer } from './preview.js';
+import { openReviews, starsHtml } from './reviews.js';
 import { addToCart } from './cart-actions.js';
 import { mountOfferNotice } from './offers.js';
 import { isAdListing, openLeavingInterstitial, stripAdListings } from './ad-listing.js';
@@ -16,7 +17,6 @@ const slug = pathSlug ? decodeURIComponent(pathSlug) : legacySlug;
 
 let product = null;
 let vendor = null;
-let reviews = [];
 let ratingBreakdown = {};
 let related = [];
 
@@ -25,28 +25,6 @@ function formatFileSize(bytes) {
   if (!size || size <= 0) return '';
   if (size < 1024 * 1024) return `${Math.round(size / 1024)} KB`;
   return `${(size / (1024 * 1024)).toFixed(size < 10 * 1024 * 1024 ? 1 : 0)} MB`;
-}
-
-function starsHtml(value, size = 13) {
-  const rounded = Math.round(value);
-  let out = '';
-  for (let i = 1; i <= 5; i++) {
-    out += `<i data-lucide="star" width="${size}" height="${size}" class="${i <= rounded ? '' : 'is-empty'}"></i>`;
-  }
-  return out;
-}
-
-function timeAgo(iso) {
-  const then = new Date(iso).getTime();
-  const days = Math.floor((Date.now() - then) / 86400000);
-  if (days <= 0) return 'Today';
-  if (days === 1) return '1 day ago';
-  if (days < 7) return `${days} days ago`;
-  const weeks = Math.floor(days / 7);
-  if (weeks < 5) return `${weeks} week${weeks === 1 ? '' : 's'} ago`;
-  const months = Math.floor(days / 30);
-  if (months < 12) return `${months} month${months === 1 ? '' : 's'} ago`;
-  return new Date(iso).toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
 }
 
 /* ==========================================================================
@@ -248,8 +226,9 @@ function renderInfo() {
   renderIcons();
 }
 
-function renderReviews() {
-  const count = reviews.length;
+/** The rating summary. The reviews themselves load when their tab opens. */
+function renderRatingSummary() {
+  const count = Object.values(ratingBreakdown).reduce((sum, n) => sum + Number(n), 0);
   document.querySelector('#pd-tab-review-count').textContent = String(count);
 
   const avg = product.rating_average;
@@ -268,25 +247,6 @@ function renderReviews() {
         <span class="pd-bar-pct">${pct}%</span>
       </div>`;
   }).join('');
-
-  const listHost = document.querySelector('#pd-reviews-list');
-  if (!count) {
-    listHost.innerHTML = `<div class="soft-panel p-8 text-center" style="color:var(--text-muted)">Be the first to review this product.</div>`;
-  } else {
-    listHost.innerHTML = reviews.map((r) => `
-      <div class="pd-review-card">
-        <div class="pd-review-head">
-          <div class="pd-review-who">
-            <span class="pd-review-name">${escapeHtml(r.reviewer_name)}</span>
-            <span class="pd-review-verified">Verified Buyer</span>
-          </div>
-          <span class="pd-review-date">${timeAgo(r.created_at)}</span>
-        </div>
-        <span class="pd-stars">${starsHtml(r.rating, 12)}</span>
-        ${r.title ? `<h4 class="pd-review-title">${escapeHtml(r.title)}</h4>` : ''}
-        ${r.body ? `<p class="pd-review-body">${escapeHtml(r.body)}</p>` : ''}
-      </div>`).join('');
-  }
   renderIcons();
 }
 
@@ -412,7 +372,7 @@ async function init() {
   // "not found"; otherwise this behaves as a normal client render.
   const prerendered = document.querySelector('#pd-content')?.dataset.prerendered === 'true';
 
-  const { data, error } = await supabase.rpc('product_detail', { p_slug: slug });
+  const { data, error } = await supabase.rpc('product_detail', { p_slug: slug, p_with_reviews: false });
 
   document.querySelector('#pd-loading').classList.add('hidden');
 
@@ -425,7 +385,6 @@ async function init() {
 
   product = data.product;
   vendor = data.vendor;
-  reviews = data.reviews || [];
   ratingBreakdown = data.rating_breakdown || {};
   related = stripAdListings(data.related || []);
 
@@ -439,9 +398,20 @@ async function init() {
 
   renderGallery();
   renderInfo();
-  renderReviews();
+  renderRatingSummary();
   renderRelated();
-  initTabs(document.querySelector('#pd-tabs'));
+
+  // A shared review link (?review=<id>) opens the tab on that review.
+  const sharedReview = params.get('review')?.toLowerCase().match(/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/)?.[0] || null;
+  let reviewsOpened = false;
+  const tabs = initTabs(document.querySelector('#pd-tabs'), {
+    onChange: (key) => {
+      if (key !== 'reviews' || reviewsOpened) return;
+      reviewsOpened = true;
+      openReviews(product, sharedReview);
+    },
+  });
+  if (sharedReview) tabs.activate('reviews');
 
   await loadWishlist();
   wireWishlist(document.querySelector('#pd-content'));

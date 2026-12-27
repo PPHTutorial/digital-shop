@@ -6844,6 +6844,7 @@ dialog[open].admin-modal-container {
 }
 
 .pd-bar-fill {
+  display: block;
   height: 100%;
   border-radius: var(--radius-full);
   background: var(--accent);
@@ -6924,6 +6925,201 @@ dialog[open].admin-modal-container {
   color: var(--text-muted);
   font-size: .86rem;
   line-height: 1.65;
+}
+
+/* Reviews: sort row, pager, and the actions and comments under each review. */
+.pd-review-cards[aria-busy="true"] {
+  opacity: .55;
+}
+
+.pd-review-skel {
+  height: 150px;
+  border-radius: var(--radius-lg);
+}
+
+.pd-review-card.is-linked {
+  border-color: var(--accent);
+}
+
+.pd-reviews-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.pd-reviews-range {
+  color: var(--text-muted);
+  font-size: .82rem;
+}
+
+.pd-reviews-range:focus {
+  outline: 0;
+}
+
+.pd-reviews-sort {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-muted);
+  font-size: .82rem;
+  white-space: nowrap;
+}
+
+.pd-reviews-pager {
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.pd-reviews-pager:empty {
+  display: none;
+}
+
+.pd-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+}
+
+.pd-act {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  color: var(--text-muted);
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+.pd-act:hover {
+  color: var(--text);
+  opacity: 1;
+}
+
+.pd-act:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.pd-act.is-active {
+  color: var(--accent-strong);
+}
+
+.pd-act.is-active svg {
+  fill: var(--accent-wash);
+}
+
+.pd-act--danger:hover {
+  color: var(--danger);
+}
+
+.pd-act__count:empty {
+  display: none;
+}
+
+.pd-thread {
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.pd-thread .blog-comment-form {
+  margin: 0 0 16px;
+}
+
+.pd-comment .blog-comment-form {
+  margin: 8px 0 4px;
+}
+
+.pd-comment-form__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.pd-thread__note {
+  margin-bottom: 12px;
+  color: var(--text-muted);
+  font-size: .82rem;
+}
+
+.pd-thread__note a {
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+.pd-comments {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pd-comments .pd-comments {
+  margin-top: 14px;
+}
+
+.pd-comments.is-nested {
+  padding-left: 18px;
+  border-left: 1px solid var(--border);
+}
+
+.pd-comment__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-bottom: 4px;
+  color: var(--text-muted);
+  font-size: .74rem;
+}
+
+.pd-comment__head strong {
+  color: var(--text);
+  font-size: .84rem;
+}
+
+.pd-comment__body {
+  color: var(--text);
+  font-size: .86rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.pd-comment__body.is-deleted,
+.pd-comment__to {
+  color: var(--text-muted);
+}
+
+@media (max-width: 560px) {
+  .pd-review-card {
+    padding: 18px;
+  }
+
+  .pd-acts {
+    column-gap: 12px;
+  }
+
+  .pd-act {
+    gap: 5px;
+  }
+
+  .pd-comments.is-nested {
+    padding-left: 12px;
+  }
+}
+
+/* Four actions with counts do not fit one row here; the icon and count stay. */
+@media (max-width: 420px) {
+  .pd-act__word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
 
 .pd-related h2 {
@@ -7656,6 +7852,40 @@ dialog[open].admin-modal-container {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 20px;
+}
+
+.acct-saved-review {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: .86rem;
+}
+
+.acct-saved-review:first-child {
+  padding-top: 0;
+}
+
+.acct-saved-review:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.acct-saved-review a {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.acct-saved-review p,
+.acct-saved-review__by {
+  color: var(--text-muted);
+}
+
+.acct-saved-review__by {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 4px 0;
+  font-size: .8rem;
 }
 
 .acct-profile-form {

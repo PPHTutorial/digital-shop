@@ -1,6 +1,7 @@
 import { supabase } from './client.js';
 import { escapeHtml, finishPageLoader, getAccount, icon, mountFooter, mountHeader, renderIcons, setButtonLoading, toast, redirectToAuth } from './ui.js';
 import { wishlistButton, paintWishlist, wireWishlist } from './wishlist.js';
+import { starsHtml } from './reviews.js';
 
 let account;
 
@@ -113,6 +114,57 @@ async function loadWishlistTab() {
   return items.length;
 }
 
+/** Reviews saved from product pages, newest first; "Show more" appends the next batch. */
+async function loadSavedReviews() {
+  const host = document.querySelector('#acct-saved-reviews');
+  if (!host) return;
+  const note = (text) => `<p class="py-6 text-sm text-center" style="color:var(--text-muted)">${text}</p>`;
+
+  const shown = host.querySelectorAll('[data-saved-review]').length;
+  const { data, error } = await supabase.rpc('my_saved_reviews', { p_offset: shown, p_limit: 10 });
+  if (error || !data) {
+    if (shown) toast('More saved reviews could not be loaded.', 'error');
+    else host.innerHTML = note('Saved reviews are unavailable right now.');
+    return;
+  }
+  if (!data.total) {
+    host.innerHTML = note('Nothing saved yet. Tap Save under any product review to keep it here.');
+    return;
+  }
+
+  host.querySelector('[data-more-saved]')?.remove();
+  host.insertAdjacentHTML('beforeend', data.reviews.map((r) => `
+    <div class="acct-saved-review" data-saved-review="${r.id}">
+      <a href="./product/${encodeURIComponent(r.product_slug)}?review=${r.id}">${escapeHtml(r.product_title)}</a>
+      <span class="acct-saved-review__by"><span class="pd-stars" role="img" aria-label="${r.rating} out of 5 stars">${starsHtml(r.rating, 12)}</span> ${escapeHtml(r.reviewer_name)}</span>
+      ${r.title || r.body ? `<p>${escapeHtml(r.title || r.body)}</p>` : ''}
+      <button type="button" class="pd-act" data-unsave-review="${r.id}">Remove</button>
+    </div>`).join(''));
+  if (shown + data.reviews.length < data.total) {
+    host.insertAdjacentHTML('beforeend', '<button type="button" class="button mt-4" data-more-saved>Show more</button>');
+  }
+  renderIcons();
+}
+
+function wireSavedReviews() {
+  const host = document.querySelector('#acct-saved-reviews');
+  host?.addEventListener('click', async (event) => {
+    const more = event.target.closest('[data-more-saved]');
+    const remove = event.target.closest('[data-unsave-review]');
+    const button = more || remove;
+    if (!button) return;
+    button.disabled = true;
+    if (remove) {
+      const { error } = await supabase.from('review_saves').delete()
+        .eq('review_id', remove.dataset.unsaveReview).eq('user_id', account.user.id);
+      if (error) { toast('That did not save. Please try again.', 'error'); button.disabled = false; return; }
+      host.replaceChildren(); // reload from the top
+    }
+    await loadSavedReviews();
+    button.disabled = false;
+  });
+}
+
 /** Pending store_members invites addressed to this (now-registered) user —
  *  see the 20260826130000 migration: an invite queues silently until the
  *  invitee explicitly accepts it, and this banner is the reachable place to
@@ -205,6 +257,8 @@ async function load() {
 
   const wishlistCount = await loadWishlistTab();
   document.querySelector('#acct-stat-wishlist').textContent = wishlistCount;
+  wireSavedReviews();
+  loadSavedReviews();
 
   // Profile form prefill
   const form = document.querySelector('#profile-form');
