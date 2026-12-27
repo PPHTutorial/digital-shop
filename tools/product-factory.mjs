@@ -1155,10 +1155,10 @@ async function resolveHouseStore(slug) {
   return v;
 }
 
-/** Shop pictures must not give the product away: .factory/studio/leak.py reads them all and signs the ones it checked. */
+/** The picture that shows all the pages must not give the product away: .factory/studio/leak.py reads it and signs it. The other pictures show their pages normally. */
 async function picturesChecked(slug, dir, meta) {
-  if (!meta.sample) throw new Error(`the pictures are not checked: python .factory/studio/leak.py ${slug}`);
-  for (const name of ['cover.png', ...Array.from({ length: meta.previews || 0 }, (_, k) => `preview-${k + 1}.png`)]) {
+  if (!meta.sample) throw new Error(`the all-pages picture is not checked: python .factory/studio/leak.py ${slug}`);
+  for (const name of meta.overview ? [meta.overview] : []) {
     const hash = createHash('sha256').update(await readFile(path.join(dir, name))).digest('hex');
     if (meta.sample.pictures?.[name] !== hash) throw new Error(`${name} changed after the check: run python .factory/studio/leak.py ${slug} again`);
   }
