@@ -1,6 +1,6 @@
 {
  "_doc": "Deduplicated search-demand topics for the Digistorify product factory. Managed by tools/topic-backlog.mjs — statuses: new | planned | used | rejected. Do not hand-edit statuses.",
- "updated": "2027-01-01T09:25:16.673Z",
+ "updated": "2027-01-01T10:14:42.458Z",
  "topics": [
   {
    "id": "nclex-study",
@@ -11789,9 +11789,10 @@
     "gh"
    ],
    "score": 12.3,
-   "status": "planned",
+   "status": "used",
    "added": "2026-12-18",
-   "planned": "2026-12-30"
+   "planned": "2026-12-30",
+   "slug": "improve-communication-skills-workbook"
   },
   {
    "id": "improve-sing-voice",
@@ -14185,9 +14186,10 @@
     "ng"
    ],
    "score": 12.3,
-   "status": "planned",
+   "status": "used",
    "added": "2026-12-18",
-   "planned": "2027-01-01"
+   "planned": "2027-01-01",
+   "slug": "client-ledger-get-clients-12-weeks"
   },
   {
    "id": "book-study",
@@ -17825,9 +17827,10 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "planned",
+   "status": "used",
    "added": "2026-12-18",
-   "planned": "2027-01-01"
+   "planned": "2027-01-01",
+   "slug": "vision-board-2027-cut-out-kit"
   },
   {
    "id": "christma-decorat-tree",
