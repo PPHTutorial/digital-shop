@@ -1,0 +1,28 @@
+{
+  "product": "client-ledger-get-clients-12-weeks",
+  "published": "2027-01-01",
+  "title": "How to Get Clients on LinkedIn: A 12-Week Client Ledger",
+  "description": "How to get clients on LinkedIn without pitching strangers: your offer, a better headline, useful comments, messages that start real talks, and a ledger.",
+  "og_title": "The client ledger: from stranger to client, one name at a time",
+  "og_description": "Six columns, twenty minutes a day. Build a headline and a first message free on this page, then move real people toward a yes.",
+  "share_image": "/img/client-ledger-get-clients/share.jpg",
+  "share_alt": "The words The client ledger on ledger green, above the people ledger filled in with names and dates",
+  "theme_color": "#2D5645",
+  "preload": ["/fonts/lustria.woff2"],
+  "pictures": "pages of the product only",
+  "tool": "Headline and first message builder",
+  "link": "The Client Ledger: get clients in 12 weeks",
+  "search": {
+    "main": "get clients on linkedin",
+    "also": ["how to get clients on linkedin", "how to get clients on linkedin as a freelancer", "how to get consulting clients on linkedin", "how to get more clients on linkedin", "how to get customers on linkedin", "how to get freelance clients on linkedin"]
+  },
+  "faq": [
+    ["How do I get clients on LinkedIn as a freelancer?", "Decide who pays you and for which problem, make your headline say that in their words, then spend twenty minutes a day on a short list of named people: a useful comment on their posts, a connection note about something real of theirs, and a question about their work. Ask for a call only when they describe a problem you solve."],
+    ["Should I send sales messages to new connections?", "No. A pitch from a stranger is ignored or reported. Each early message should have one job: to start or continue a real conversation. The workbook has example messages for five situations, from the first note to re-opening an old contact."],
+    ["How often should I post to get clients?", "One good post a week is enough for most freelancers and consultants. Posts mainly make people recognize your name when your message arrives. The workbook gives one kind of post for each of twelve weeks and walks through writing one in five parts."],
+    ["How long does it take to get a client this way?", "Nobody honest can promise a number. It depends on your offer, your market and how many people you move each week. The weekly ledger shows exactly where people stop moving, so you know what to fix: your notes, the ask for a call, your fit, or your follow-up."],
+    ["What should my headline say?", "Who you help, with what result, and one proof if it fits, rather than your job title alone. For example: websites for physiotherapists that book appointments while you work. The builder on this page turns your answers into a first draft."],
+    ["What is in the client ledger?", "Sixteen printable, fillable US Letter pages: how the ledger works, your offer, a profile rewrite, your first twenty-five names, comments, twelve weeks of posts, one post written, messages, the call, a one-page proposal, the people and weeks ledgers, follow-ups, what the numbers say and a twelve-week review."],
+    ["Is this made by LinkedIn?", "No. It is an independent workbook from Digistorify that works with LinkedIn or any professional network. Check each platform's current rules on invitations and messages, because they change."]
+  ]
+}

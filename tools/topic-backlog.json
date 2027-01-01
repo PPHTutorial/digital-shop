@@ -1,6 +1,6 @@
 {
  "_doc": "Deduplicated search-demand topics for the Digistorify product factory. Managed by tools/topic-backlog.mjs — statuses: new | planned | used | rejected. Do not hand-edit statuses.",
- "updated": "2026-12-27T11:50:57.997Z",
+ "updated": "2027-01-01T09:25:16.673Z",
  "topics": [
   {
    "id": "nclex-study",
@@ -559,8 +559,9 @@
     "ng"
    ],
    "score": 29.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:no-1-money-making-magnet"
   },
   {
    "id": "busines-plan",
@@ -2406,8 +2407,9 @@
     "ng"
    ],
    "score": 19.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:2027-yearly-planner-work-life"
   },
   {
    "id": "goodnot-plann",
@@ -3159,8 +3161,9 @@
     "ng"
    ],
    "score": 17.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "ambiguous query (money on X, a brand) and quick-money intent; the honest version is covered by the make-money-from-home pick today"
   },
   {
    "id": "get-gta-money",
@@ -3191,8 +3194,9 @@
     "ng"
    ],
    "score": 17.4,
-   "status": "new",
-   "added": "2026-12-27"
+   "status": "rejected",
+   "added": "2026-12-27",
+   "note": "duplicate of backlog:get-money"
   },
   {
    "id": "habit-track",
@@ -4382,8 +4386,9 @@
     "ng"
    ],
    "score": 16.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "too close to the live Business Ideas for Moms and Business Ideas for Beginners workbooks"
   },
   {
    "id": "plann-weekly",
@@ -4775,8 +4780,9 @@
     "ng"
    ],
    "score": 15.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:small-business-income-expense-tracker"
   },
   {
    "id": "plan-year",
@@ -6995,8 +7001,10 @@
     "ng"
    ],
    "score": 13.9,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-30",
+   "slug": "make-money-from-home-fast-cash-book"
   },
   {
    "id": "application-job",
@@ -8481,9 +8489,9 @@
     "ng"
    ],
    "score": 13.8,
-   "status": "planned",
+   "status": "rejected",
    "added": "2026-12-18",
-   "planned": "2026-12-27"
+   "note": "overlaps live video editing guide and mobile photography settings handbook"
   },
   {
    "id": "busines-dti-regist",
@@ -9865,8 +9873,9 @@
     "us"
    ],
    "score": 13.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "Pakistan is outside the served markets; local registration and tax rules cannot be checked without a browser"
   },
   {
    "id": "busines-village",
@@ -9895,8 +9904,10 @@
     "ng"
    ],
    "score": 13.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2026-12-30",
+   "slug": "village-business-ideas-2027"
   },
   {
    "id": "calendar-plann",
@@ -9925,8 +9936,9 @@
     "ng"
    ],
    "score": 13.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:2027-yearly-planner-work-life"
   },
   {
    "id": "efootball-play-sell",
@@ -10815,8 +10827,9 @@
     "ng"
    ],
    "score": 12.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:adhd-adult-planner"
   },
   {
    "id": "kid-plann",
@@ -10845,8 +10858,9 @@
     "ng"
    ],
    "score": 12.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:2027-yearly-planner-work-life"
   },
   {
    "id": "etsy-plann",
@@ -10875,8 +10889,9 @@
     "ng"
    ],
    "score": 12.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:2027-yearly-planner-work-life"
   },
   {
    "id": "jamb-pas",
@@ -11776,7 +11791,7 @@
    "score": 12.3,
    "status": "planned",
    "added": "2026-12-18",
-   "planned": "2026-12-26"
+   "planned": "2026-12-30"
   },
   {
    "id": "improve-sing-voice",
@@ -12507,7 +12522,7 @@
    "score": 12.3,
    "status": "planned",
    "added": "2026-12-18",
-   "planned": "2026-12-26"
+   "planned": "2026-12-30"
   },
   {
    "id": "android-digital-plann",
@@ -14172,7 +14187,7 @@
    "score": 12.3,
    "status": "planned",
    "added": "2026-12-18",
-   "planned": "2026-12-27"
+   "planned": "2027-01-01"
   },
   {
    "id": "book-study",
@@ -14200,8 +14215,9 @@
     "ng"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "planned",
+   "added": "2026-12-18",
+   "planned": "2027-01-01"
   },
   {
    "id": "ear-ring-stop",
@@ -14514,8 +14530,9 @@
     "ng"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:starting-a-small-business-from-home-uk-guide"
   },
   {
    "id": "busines-delivery-start-uk",
@@ -14542,8 +14559,9 @@
     "ng"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:start-a-business-in-ghana-guide"
   },
   {
    "id": "busines-ebay-start-uk",
@@ -14570,8 +14588,9 @@
     "ng"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:start-a-business-in-ghana-guide"
   },
   {
    "id": "busines-laundry-start-uk",
@@ -14598,8 +14617,9 @@
     "ng"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:start-a-business-in-ghana-guide"
   },
   {
    "id": "media-social-strategy",
@@ -14656,8 +14676,9 @@
     "ng"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:business-plan-and-proposal-template-pack"
   },
   {
    "id": "january-plann",
@@ -14685,8 +14706,9 @@
     "ng"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:2027-yearly-planner-work-life"
   },
   {
    "id": "plann-print",
@@ -14714,8 +14736,9 @@
     "us"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:2027-yearly-planner-work-life"
   },
   {
    "id": "japan-travel",
@@ -17802,8 +17825,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "planned",
+   "added": "2026-12-18",
+   "planned": "2027-01-01"
   },
   {
    "id": "christma-decorat-tree",
@@ -17860,8 +17884,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:small-business-income-expense-tracker"
   },
   {
    "id": "flashcard-gcse-revision",
@@ -18026,8 +18051,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "set-up-uk overlaps the live Start a Small Business from Home in the UK workbook; girls overlaps the live Business Ideas for Teens"
   },
   {
    "id": "calendar-media-social",
@@ -18083,8 +18109,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "yearly official dollar limits; would have to state 2027 figures that cannot be checked here, news-like"
   },
   {
    "id": "ai-make-money",
@@ -18112,8 +18139,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:make-money-with-ai-no-experience"
   },
   {
    "id": "ai-hustle-side",
@@ -18170,8 +18198,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "set-up-uk overlaps the live Start a Small Business from Home in the UK workbook; girls overlaps the live Business Ideas for Teens"
   },
   {
    "id": "busines-uk",
@@ -18479,8 +18508,9 @@
     "ng"
    ],
    "score": 11.4,
-   "status": "new",
-   "added": "2026-12-27"
+   "status": "rejected",
+   "added": "2026-12-27",
+   "note": "duplicate of queue:make-money-from-home-fast-cash-book"
   },
   {
    "id": "chart-gantt",
@@ -29279,8 +29309,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:make-money-with-ai-no-experience"
   },
   {
    "id": "gold-invest",
@@ -30371,8 +30402,9 @@
     "us"
    ],
    "score": 10.7,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:make-money-with-ai-no-experience"
   },
   {
    "id": "apply-bank-loan-zenith",
@@ -30699,8 +30731,9 @@
     "us"
    ],
    "score": 10.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "overlaps several live budget and finance tracker products"
   },
   {
    "id": "envelope-lett-window",
@@ -32373,8 +32406,9 @@
     "ng"
    ],
    "score": 10.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:make-money-with-ai-no-experience"
   },
   {
    "id": "jack-lantern",
@@ -33133,8 +33167,9 @@
     "ng"
    ],
    "score": 10.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:make-money-with-ai-no-experience"
   },
   {
    "id": "cash-envelope-track",
@@ -38151,8 +38186,9 @@
     "de"
    ],
    "score": 10.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:no-1-money-making-magnet"
   },
   {
    "id": "busines-men",
@@ -38487,8 +38523,9 @@
     "ng"
    ],
    "score": 10.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:no-1-money-making-magnet"
   },
   {
    "id": "grow-make-money",
@@ -38515,8 +38552,9 @@
     "ng"
    ],
    "score": 10.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:make-money-with-ai-no-experience"
   },
   {
    "id": "home-make-money",
@@ -38543,8 +38581,9 @@
     "ng"
    ],
    "score": 10.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:make-money-with-ai-no-experience"
   },
   {
    "id": "day-plan-week-workout",
@@ -38846,8 +38885,9 @@
     "ng"
    ],
    "score": 9.9,
-   "status": "new",
-   "added": "2026-12-27"
+   "status": "rejected",
+   "added": "2026-12-27",
+   "note": "duplicate of queue:no-1-money-making-magnet"
   },
   {
    "id": "chapt-get-gta-money",
@@ -38873,8 +38913,9 @@
     "ng"
    ],
    "score": 9.9,
-   "status": "new",
-   "added": "2026-12-27"
+   "status": "rejected",
+   "added": "2026-12-27",
+   "note": "video game brand, navigational"
   },
   {
    "id": "experience-from-home-make-money-no",
@@ -45558,8 +45599,9 @@
     "gh"
    ],
    "score": 9.6,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "overlaps live JAMB study tips guide and UTME English practice"
   },
   {
    "id": "jamb-pas-physic",
@@ -108207,8 +108249,9 @@
     "ng"
    ],
    "score": 8.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:start-a-business-in-ghana-guide"
   },
   {
    "id": "busines-open-small-uk",
@@ -122825,8 +122868,9 @@
     "ng"
    ],
    "score": 7.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "too vague to make a useful paid product"
   },
   {
    "id": "house-sell-step",
