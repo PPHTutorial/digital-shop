@@ -4,14 +4,17 @@
  * Access: either the one-time download token (hash stored on the order, 7-day
  * expiry) or a signed-in buyer who owns the order.
  *
- * Returns { url, files: [{ title, url }] } — every line item of the order, not
- * just the primary product (multi-item carts previously only delivered the
- * first file). `url` is kept for older clients.
+ * Returns { url, files: [{ title, url, slug, product_id, personal }] } — every
+ * line item of the order, not just the primary product (multi-item carts
+ * previously only delivered the first file). `url` is kept for older clients.
+ * `personal` holds the words for a personal copy; the browser puts them on the
+ * cover (js/personalise.js).
  */
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { corsHeaders, json } from '../_shared/cors.ts';
+import { fileUrl } from '../_shared/files.ts';
 
-const SELECT = 'id,status,download_expires_at,products(title,file_path),order_items(title_snapshot,products(title,file_path))';
+const SELECT = 'id,status,download_expires_at,products(id,slug,title,file_path),order_items(title_snapshot,products(id,slug,title,file_path)),order_personal_copies(product_id,fields)';
 
 async function sha256Hex(s: string) {
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
@@ -41,20 +44,14 @@ Deno.serve(async (request) => {
     }
     if (!order || order.status !== 'paid') return json({ error: 'Download unavailable' }, { status: 403 });
 
-    const lines: Array<{ title: string; file_path: string | null }> = (order.order_items || [])
-      .map((it: any) => ({ title: it.products?.title || it.title_snapshot, file_path: it.products?.file_path || null }));
-    if (!lines.length && order.products) lines.push({ title: order.products.title, file_path: order.products.file_path });
+    const lines: any[] = (order.order_items || []).map((it: any) => ({ ...it.products, title: it.products?.title || it.title_snapshot }));
+    if (!lines.length && order.products) lines.push(order.products);
+    const words = new Map((order.order_personal_copies || []).map((c: any) => [c.product_id, c.fields]));
 
-    const files: Array<{ title: string; url: string }> = [];
+    const files: Array<{ title: string; url: string; slug: string; product_id: string; personal: unknown }> = [];
     for (const line of lines) {
-      const path = line.file_path;
-      if (!path) continue;
-      if (/^https?:\/\//i.test(path)) {
-        files.push({ title: line.title, url: path.includes('download=') ? path : `${path}${path.includes('?') ? '&' : '?'}download=` });
-        continue;
-      }
-      const { data, error } = await db.storage.from('books').createSignedUrl(path.replace(/^books\//, ''), 3600, { download: true });
-      if (!error && data?.signedUrl) files.push({ title: line.title, url: data.signedUrl });
+      const url = await fileUrl(db, line.file_path);
+      if (url) files.push({ title: line.title, url, slug: line.slug, product_id: line.id, personal: words.get(line.id) || null });
     }
     if (!files.length) return json({ error: 'Your files are being prepared. Please contact support if this persists.' }, { status: 409 });
 

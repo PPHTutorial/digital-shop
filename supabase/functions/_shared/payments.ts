@@ -15,6 +15,7 @@ import type { SupabaseClient as SB } from 'https://esm.sh/@supabase/supabase-js@
 // deno-lint-ignore no-explicit-any
 export type SupabaseClient = SB<any, any, any, any, any>;
 import { PaymentError } from './flutterwave.ts';
+import { sendGiftEmail } from './gifts.ts';
 
 export type Kind = 'order' | 'funding';
 
@@ -192,6 +193,12 @@ export async function settle(db: SupabaseClient, a: Attempt, v: Verification): P
     if (!updated?.length) {
       const { data: cur } = await db.from('orders').select('status').eq('id', a.target_id).maybeSingle();
       return { state: cur?.status === 'paid' ? 'paid' : 'pending' };
+    }
+    // The order is paid whatever happens here: a gift email must never undo or delay that.
+    try {
+      await Promise.race([sendGiftEmail(db, a.target_id), new Promise((done) => setTimeout(done, 6000))]);
+    } catch (e) {
+      console.error('gift email after payment', a.target_id, e);
     }
     return { state: 'paid' };
   }
