@@ -1,6 +1,6 @@
 {
  "_doc": "Deduplicated search-demand topics for the Digistorify product factory. Managed by tools/topic-backlog.mjs — statuses: new | planned | used | rejected. Do not hand-edit statuses.",
- "updated": "2027-01-01T10:14:42.458Z",
+ "updated": "2027-01-02T09:29:42.792Z",
  "topics": [
   {
    "id": "nclex-study",
@@ -14246,8 +14246,10 @@
     "ng"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2027-01-02",
+   "slug": "ringing-ears-tinnitus-diary"
   },
   {
    "id": "llc-start-texa",
@@ -14274,8 +14276,9 @@
     "ng"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:how-to-start-an-llc-workbook"
   },
   {
    "id": "alabama-llc-start",
@@ -14302,8 +14305,9 @@
     "ng"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:how-to-start-an-llc-workbook"
   },
   {
    "id": "build-credit-federal-navy",
@@ -14331,8 +14335,9 @@
     "ng"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:build-credit-from-scratch-plan"
   },
   {
    "id": "house-pay-tax",
@@ -14360,8 +14365,9 @@
     "ng"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:how-to-pay-tax-vehicle-guide"
   },
   {
    "id": "content-creator-notion",
@@ -14389,8 +14395,9 @@
     "ng"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "brand-specific (Notion) and the buyer wants a Notion template, not a PDF"
   },
   {
    "id": "los-plan-weight-workout",
@@ -14418,8 +14425,9 @@
     "us"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:ghanaian-weight-loss-meal-plan"
   },
   {
    "id": "job-negotiate-off-salary",
@@ -14447,8 +14455,9 @@
     "ie"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:how-to-negotiate-salary-guide"
   },
   {
    "id": "interview-negotiate-salary",
@@ -14475,8 +14484,9 @@
     "ie"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:how-to-negotiate-salary-guide"
   },
   {
    "id": "busines-saturday-small-uk",
@@ -14649,8 +14659,9 @@
     "ng"
    ],
    "score": 12.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "overlaps the live Instagram growth strategy workbook, social media content calendar and social media manager kit"
   },
   {
    "id": "boutique-busines-plan",
@@ -14794,8 +14805,9 @@
     "gb"
    ],
    "score": 11.9,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "the exam name is a trademark that would have to be in the title"
   },
   {
    "id": "meet-minut",
@@ -17601,8 +17613,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "overlaps the live letter format for kids workbook"
   },
   {
    "id": "kid-writ",
@@ -17629,8 +17642,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "overlaps the live letter format for kids workbook"
   },
   {
    "id": "budget-rocky",
@@ -17657,8 +17671,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:biweekly-paycheck-budget-system"
   },
   {
    "id": "lett-write",
@@ -17712,8 +17727,9 @@
     "de"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "mostly about one brand's review box; too thin for a paid product"
   },
   {
    "id": "hustle-kid-side",
@@ -17740,8 +17756,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:side-hustle-x-guide"
   },
   {
    "id": "interview-nurse-practition-question",
@@ -18172,8 +18189,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:side-hustle-x-guide"
   },
   {
    "id": "busines-girl",
@@ -18230,8 +18248,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:how-to-register-a-business-in-uk-guide"
   },
   {
    "id": "men-plann",
@@ -18259,8 +18278,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:2027-yearly-planner-work-life"
   },
   {
    "id": "plann-student",
@@ -18288,8 +18308,9 @@
     "us"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:student-study-planner-revision-system"
   },
   {
    "id": "busines-plann",
@@ -18317,8 +18338,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:2027-yearly-planner-work-life"
   },
   {
    "id": "plann-work",
@@ -18346,8 +18368,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:2027-yearly-planner-work-life"
   },
   {
    "id": "layout-plann",
@@ -18375,8 +18398,9 @@
     "ng"
    ],
    "score": 11.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:2027-yearly-planner-work-life"
   },
   {
    "id": "experience-interview-java-question-year",
@@ -18483,8 +18507,9 @@
     "ng"
    ],
    "score": 11.4,
-   "status": "new",
-   "added": "2026-12-27"
+   "status": "rejected",
+   "added": "2026-12-27",
+   "note": "Hindi-language product; we publish in English, and it overlaps the live village business ideas 2027 book"
   },
   {
    "id": "comput-from-home-make-money",
@@ -19784,8 +19809,9 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:2027-yearly-planner-work-life"
   },
   {
    "id": "plann-sale",
@@ -19812,8 +19838,9 @@
     "ng"
    ],
    "score": 11.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:2027-yearly-planner-work-life"
   },
   {
    "id": "jamb-registration-requirement",
@@ -22719,8 +22746,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "needs the current official NEET syllabus chapter list, which cannot be checked in this run"
   },
   {
    "id": "english-language-pap-revision",
@@ -23188,8 +23216,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:40-low-capital-business-ideas-ghana"
   },
   {
    "id": "busines-cours-ghana-university",
@@ -23214,8 +23243,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "navigational: a list of university courses, not a paid PDF"
   },
   {
    "id": "busines-event-ghana",
@@ -23240,8 +23270,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:40-low-capital-business-ideas-ghana"
   },
   {
    "id": "busines-ghana-student",
@@ -23266,8 +23297,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:40-low-capital-business-ideas-ghana"
   },
   {
    "id": "busines-ghana-loan",
@@ -23292,8 +23324,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:40-low-capital-business-ideas-ghana"
   },
   {
    "id": "200k-busines-nigeria-start",
@@ -23318,8 +23351,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:start-a-business-in-ghana-guide"
   },
   {
    "id": "busines-cost-nigeria-registration",
@@ -23344,8 +23378,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:start-a-business-in-nigeria-guide"
   },
   {
    "id": "busines-ireland-regist",
@@ -23371,8 +23406,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:how-to-register-a-business-in-uk-guide"
   },
   {
    "id": "busines-canada-regist",
@@ -23398,8 +23434,9 @@
     "gh"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:how-to-register-a-business-in-uk-guide"
   },
   {
    "id": "busines-canada-ontario-regist",
@@ -23425,8 +23462,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "official registration process with fees that change; too close to legal advice, and the US one overlaps the live LLC tax product"
   },
   {
    "id": "busines-map-regist",
@@ -23453,8 +23491,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:how-to-register-a-business-in-uk-guide"
   },
   {
    "id": "busines-from-nigeria-regist-usa",
@@ -23478,8 +23517,9 @@
     "ng"
    ],
    "score": 10.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "official registration process with fees that change; too close to legal advice, and the US one overlaps the live LLC tax product"
   },
   {
    "id": "florida-llc-start",
@@ -30565,8 +30605,9 @@
     "ng"
    ],
    "score": 10.5,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "overlaps the live BECE practice questions and revision workbook"
   },
   {
    "id": "plann-stick",
@@ -31275,8 +31316,9 @@
     "ng"
    ],
    "score": 10.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:side-hustle-x-guide"
   },
   {
    "id": "dividend-fund-invest-stat-united",
@@ -37033,8 +37075,9 @@
     "us"
    ],
    "score": 10.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:side-hustle-x-guide"
   },
   {
    "id": "keyboard-save",
@@ -38944,8 +38987,9 @@
     "ng"
    ],
    "score": 9.9,
-   "status": "new",
-   "added": "2026-12-27"
+   "status": "rejected",
+   "added": "2026-12-27",
+   "note": "duplicate of queue:make-money-with-ai-no-experience"
   },
   {
    "id": "canada-from-home-make-money",
@@ -38970,8 +39014,9 @@
     "ng"
    ],
    "score": 9.9,
-   "status": "new",
-   "added": "2026-12-27"
+   "status": "rejected",
+   "added": "2026-12-27",
+   "note": "duplicate of queue:make-money-from-home-fast-cash-book"
   },
   {
    "id": "chart-organizational",
@@ -45381,8 +45426,9 @@
     "ng"
    ],
    "score": 9.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:make-money-from-home-fast-cash-book"
   },
   {
    "id": "from-home-make-money-quickly",
@@ -45408,8 +45454,9 @@
     "ng"
    ],
    "score": 9.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:make-money-from-home-fast-cash-book"
   },
   {
    "id": "budget-ireland",
@@ -45707,8 +45754,9 @@
     "de"
    ],
    "score": 9.4,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:couples-budget-planner"
   },
   {
    "id": "build-minecraft",
@@ -50020,8 +50068,9 @@
     "ng"
    ],
    "score": 9.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "navigational: a payments app brand (X Money)"
   },
   {
    "id": "apply-exam-xat",
@@ -50369,8 +50418,9 @@
     "ie"
    ],
    "score": 9.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:make-money-with-ai-no-experience"
   },
   {
    "id": "a-kid-make-money",
@@ -50396,8 +50446,9 @@
     "ng"
    ],
    "score": 9.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:make-money-with-your-phone-ghana-nigeria"
   },
   {
    "id": "13-a-make-money-old-year",
@@ -50421,8 +50472,9 @@
     "de"
    ],
    "score": 9.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "overlaps the live Business Ideas for Teens workbook"
   },
   {
    "id": "clipp-make-money-video-youtube",
@@ -51255,8 +51307,9 @@
     "ng"
    ],
    "score": 9.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:side-hustle-x-guide"
   },
   {
    "id": "at-home-hustle-side",
@@ -51282,8 +51335,9 @@
     "ng"
    ],
    "score": 9.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:side-hustle-x-guide"
   },
   {
    "id": "civil-engine-hustle-side",
@@ -51309,8 +51363,9 @@
     "ng"
    ],
    "score": 9.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:side-hustle-x-guide"
   },
   {
    "id": "full-hustle-side-time-work",
@@ -51336,8 +51391,10 @@
     "ng"
    ],
    "score": 9.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "used",
+   "added": "2026-12-18",
+   "planned": "2027-01-02",
+   "slug": "side-hustle-second-shift-planner"
   },
   {
    "id": "hustle-job-side-student",
@@ -51363,8 +51420,9 @@
     "ng"
    ],
    "score": 9.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:side-hustle-x-guide"
   },
   {
    "id": "hustle-nigeria-side-student-university",
@@ -51388,8 +51446,9 @@
     "ng"
    ],
    "score": 9.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "planned",
+   "added": "2026-12-18",
+   "planned": "2027-01-02"
   },
   {
    "id": "grocery-money-save",
@@ -77266,8 +77325,9 @@
     "us"
    ],
    "score": 9.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:side-hustle-x-guide"
   },
   {
    "id": "cash-money-save",
@@ -83576,8 +83636,9 @@
     "ng"
    ],
    "score": 8.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:side-hustle-x-guide"
   },
   {
    "id": "hustle-lawy-side-uk",
@@ -83601,8 +83662,9 @@
     "ng"
    ],
    "score": 8.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:side-hustle-x-guide"
   },
   {
    "id": "hustle-nurs-side-uk",
@@ -83626,8 +83688,9 @@
     "ng"
    ],
    "score": 8.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:side-hustle-x-guide"
   },
   {
    "id": "canada-hustle-nurs-side",
@@ -83651,8 +83714,9 @@
     "ng"
    ],
    "score": 8.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:side-hustle-x-guide"
   },
   {
    "id": "australia-hustle-nurs-side",
@@ -83676,8 +83740,9 @@
     "ng"
    ],
    "score": 8.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:side-hustle-x-guide"
   },
   {
    "id": "hustle-side-weekend",
@@ -83702,8 +83767,9 @@
     "ng"
    ],
    "score": 8.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:side-hustle-x-guide"
   },
   {
    "id": "hustle-make-side",
@@ -83728,8 +83794,9 @@
     "ng"
    ],
    "score": 8.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:side-hustle-x-guide"
   },
   {
    "id": "chapt-money-save",
@@ -111304,8 +111371,9 @@
     "ng"
    ],
    "score": 8.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:side-hustle-x-guide"
   },
   {
    "id": "money-save-verizon",
@@ -118401,8 +118469,9 @@
     "gh"
    ],
    "score": 8.1,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:side-hustle-x-guide"
   },
   {
    "id": "etf-gold-invest",
@@ -135945,8 +136014,9 @@
     "ng"
    ],
    "score": 7.8,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "planned",
+   "added": "2026-12-18",
+   "planned": "2027-01-02"
   },
   {
    "id": "hustle-nurs-side",
@@ -233622,8 +233692,9 @@
     "ng"
    ],
    "score": 7.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:couples-budget-planner"
   },
   {
    "id": "money-save-tree",
@@ -264704,8 +264775,9 @@
     "ng"
    ],
    "score": 7.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "prescription drug brand; medical advice that cannot be made safe"
   },
   {
    "id": "injection-zepbound",
@@ -319471,8 +319543,9 @@
     "ng"
    ],
    "score": 7.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:how-to-ask-for-a-raise-guide"
   },
   {
    "id": "ask-email-ov-raise",
@@ -319921,8 +319994,9 @@
     "ng"
    ],
    "score": 7.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "duplicate of queue:how-to-ask-for-a-raise-guide"
   },
   {
    "id": "ask-raise-sim",
@@ -344638,8 +344712,9 @@
     "ng"
    ],
    "score": 7.3,
-   "status": "new",
-   "added": "2026-12-18"
+   "status": "rejected",
+   "added": "2026-12-18",
+   "note": "overlaps live declutter products and Journal articles"
   },
   {
    "id": "declutt-firestick",

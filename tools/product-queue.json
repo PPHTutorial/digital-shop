@@ -6384,6 +6384,36 @@
       "short": "16 printable, fillable US Letter pages: your offer in one sentence, a profile rewrite, your first 25 names, useful comments, 12 weeks of posts, messages that do not sell, the 20-minute call, a one-page proposal, follow-ups and a people-and-weeks ledger.",
       "vendor": "xumwell-mczenith",
       "topic_id": "client-get-linkedin"
+    },
+    {
+      "slug": "ringing-ears-tinnitus-diary",
+      "title": "The Ringing Ears Diary: A Tinnitus Log and One Page for Your Doctor",
+      "subtitle": "Describe the sound, log it every evening for four weeks, test one suspected trigger at a time, copy your hearing test, and hand your doctor one clear page",
+      "category": "Printables & Planners",
+      "price": 5,
+      "format": "pack",
+      "audience": "Adults in the US (and anywhere else) with ringing, buzzing or hissing in the ears who want to find what makes it worse and get more out of a doctor or audiologist appointment",
+      "demand": ["how to stop ear ringing", "how to stop ringing in ears", "how to stop ringing in the ears", "how to stop ringing in your ears"],
+      "tags": ["tinnitus", "ringing in ears", "health log", "symptom diary", "hearing"],
+      "seo_title": "Tinnitus Diary: Ringing in Ears Log for Your Doctor (Printable)",
+      "short": "14 printable, fillable US Letter pages: describe the sound, a 0 to 10 scale, the day log, four weeks on one chart, loud places, nights and masking sounds, a two-week trigger test, jaw and medicine checks, an audiogram to copy and one page for your doctor.",
+      "vendor": "xumwell-mczenith",
+      "topic_id": "ear-ring-stop"
+    },
+    {
+      "slug": "side-hustle-second-shift-planner",
+      "title": "The Second Shift: A Side Hustle Planner for Full-Time Workers",
+      "subtitle": "Check your job contract, find your real free hours, pick a hustle that fits them, get the first paid job in 30 days, and clock every session against a weekly cap",
+      "category": "Printables & Planners",
+      "price": 6,
+      "format": "pack",
+      "audience": "People in the US (and elsewhere) with a full-time job who want a side hustle that fits around it without wrecking their sleep, family time or first job",
+      "demand": ["side hustle for full time workers", "side hustle ideas for full time workers"],
+      "tags": ["side hustle", "time management", "planner", "make money", "work life balance"],
+      "seo_title": "Side Hustle Planner for Full-Time Workers: The Second Shift",
+      "short": "13 printable, fillable US Letter pages: a job contract check, your 168 hours, an energy map, hustles that fit evenings and weekends, the first paid job in 30 days, weekly time cards with a cap, session slips, a money card, stop rules and a 3-month review.",
+      "vendor": "xumwell-mczenith",
+      "topic_id": "full-hustle-side-time-work"
     }
   ]
 }
